@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "kind": "cue",
+  "id": "arrival_hit",
+  "intent": "An open fifth swells through the arch with a brass edge and a lingering bell.",
+  "seed": 73,
+  "frames": 96000,
+  "layers": [
+    {
+      "type": "osc",
+      "wave": "saw",
+      "hz": 196,
+      "offset_frame": 0,
+      "frames": 96000,
+      "gain_db": -12,
+      "attack_frames": 8300,
+      "release_frames": 22100,
+      "decay_frames": 142000,
+      "lowpass_hz": 1430
+    },
+    {
+      "type": "osc",
+      "wave": "triangle",
+      "hz": 294,
+      "offset_frame": 0,
+      "frames": 84000,
+      "gain_db": -14,
+      "attack_frames": 10400,
+      "release_frames": 19000,
+      "decay_frames": 127000,
+      "pan": 0.32
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 784,
+      "offset_frame": 0,
+      "frames": 88000,
+      "gain_db": -16,
+      "attack_frames": 3200,
+      "release_frames": 17000,
+      "decay_frames": 96000,
+      "pan": -0.31
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 1203,
+      "offset_frame": 0,
+      "frames": 45000,
+      "gain_db": -22,
+      "attack_frames": 2400,
+      "release_frames": 11000,
+      "decay_frames": 43000
+    },
+    {
+      "type": "noise",
+      "color": "pink",
+      "offset_frame": 0,
+      "frames": 34700,
+      "gain_db": -27,
+      "attack_frames": 9600,
+      "release_frames": 25000,
+      "lowpass_hz": 2450
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "kind": "event",
+  "id": "inside",
+  "family": "weather",
+  "behavior": "bed",
+  "bus": "ambience",
+  "gain_db": 0,
+  "priority": 45,
+  "spatial": false,
+  "polyphony": 1,
+  "cooldown_frames": 0,
+  "release_frames": 24000,
+  "selection": "first",
+  "parameters": {},
+  "takes": [
+    {
+      "id": "inside_bed",
+      "cue_id": "inside_bed"
+    }
+  ]
+}
