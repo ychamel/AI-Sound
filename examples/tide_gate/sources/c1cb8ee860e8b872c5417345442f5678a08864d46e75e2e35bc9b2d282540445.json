@@ -1,0 +1,83 @@
+{
+  "channels": 1,
+  "duration_s": 5.0,
+  "frames": 480000,
+  "parents": [],
+  "pitch_hz": null,
+  "provenance": {
+    "input_hashes": [
+      "5015fa8b77174a055bfbf088276e08e05bbfa9f51b82665c8fe4b81c8f8e7332"
+    ],
+    "kind": "score",
+    "origin": "tide/music/bake.py BAKES[shore_answer]",
+    "rights": {
+      "attribution": "",
+      "evidence": [
+        "The Tide music workstream agent created shore_answer with tide.music.bake from the committed bake spec for this project. Authorized for game and standalone pack use."
+      ],
+      "game": "allow",
+      "holder": "Tide Gate project",
+      "license": "Original work, project-owned",
+      "pack": "allow"
+    },
+    "seed": 249,
+    "settings": {
+      "bpm": 96,
+      "instrument": {
+        "patch": "bronze",
+        "settings": {
+          "decay_s": 2.6,
+          "strike": 0.42
+        }
+      },
+      "kind": "score",
+      "notes": [
+        [
+          0,
+          79,
+          0.81
+        ],
+        [
+          1440,
+          74,
+          0.67
+        ],
+        [
+          2160,
+          76,
+          0.48
+        ],
+        [
+          3360,
+          72,
+          0.64
+        ],
+        [
+          4320,
+          67,
+          0.78
+        ],
+        [
+          5280,
+          74,
+          0.52
+        ]
+      ],
+      "seed": 249,
+      "ticks": 7680
+    },
+    "tools": {
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "tide.music": "0.1.0"
+    }
+  },
+  "sample_rate": 96000,
+  "source_id": "c1cb8ee860e8b872c5417345442f5678a08864d46e75e2e35bc9b2d282540445",
+  "tags": [
+    "shore_answer",
+    "bronze",
+    "performance"
+  ],
+  "version": 1
+}
