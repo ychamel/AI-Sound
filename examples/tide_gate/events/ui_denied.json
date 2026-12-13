@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "kind": "event",
+  "id": "ui_denied",
+  "family": "ui",
+  "behavior": "one_shot",
+  "bus": "ui",
+  "gain_db": 0,
+  "priority": 190,
+  "spatial": false,
+  "polyphony": 2,
+  "cooldown_frames": 7200,
+  "release_frames": 0,
+  "selection": "first",
+  "parameters": {},
+  "takes": [
+    {
+      "id": "ui_denied",
+      "cue_id": "ui_denied"
+    }
+  ]
+}

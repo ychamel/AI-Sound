@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "kind": "cue",
+  "id": "gate_motion_loop",
+  "intent": "A groaning axle and a pair of gear teeth over a steady rasp.",
+  "seed": 73,
+  "frames": 50400,
+  "layers": [
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 64,
+      "offset_frame": 0,
+      "frames": 50400,
+      "gain_db": -19,
+      "attack_frames": 960,
+      "release_frames": 0
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 131,
+      "offset_frame": 0,
+      "frames": 50400,
+      "gain_db": -24,
+      "attack_frames": 960,
+      "release_frames": 0
+    },
+    {
+      "type": "noise",
+      "color": "pink",
+      "offset_frame": 0,
+      "frames": 50400,
+      "gain_db": -25,
+      "attack_frames": 720,
+      "release_frames": 0,
+      "lowpass_hz": 1500
+    },
+    {
+      "type": "noise",
+      "color": "white",
+      "offset_frame": 9410,
+      "frames": 4500,
+      "gain_db": -15,
+      "attack_frames": 70,
+      "release_frames": 720,
+      "decay_frames": 6800,
+      "lowpass_hz": 2600
+    },
+    {
+      "type": "noise",
+      "color": "white",
+      "offset_frame": 33520,
+      "frames": 4500,
+      "gain_db": -15,
+      "attack_frames": 70,
+      "release_frames": 720,
+      "decay_frames": 6800,
+      "lowpass_hz": 2600
+    }
+  ],
+  "loop": [
+    2400,
+    50400
+  ]
+}
