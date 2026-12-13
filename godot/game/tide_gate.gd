@@ -27,8 +27,9 @@ func _ready() -> void:
 	_log_path = _option(args, "--engine-log", "build/godot/engine.json" if _auto else "")
 	if not _log_path.is_empty():
 		if _log_path.is_relative_path():
-			_log_path = ProjectSettings.globalize_path("res://").get_base_dir().path_join("../" + _log_path).simplify_path()
-		_observer = _make_observer(bank)
+			_log_path = ProjectSettings.globalize_path("res://../" + _log_path).simplify_path()
+		_observer = TideObserver.new({})
+		_engine.case_name = "walk"
 	add_child(_engine)
 	if _engine.open(bank, profile, _observer) != OK:
 		_fail("Cannot load %s (profile %s)\n%s\nUse --bank with a complete game export." % [
@@ -47,22 +48,6 @@ func _ready() -> void:
 func _option(args: PackedStringArray, key: String, fallback: String) -> String:
 	var index := args.find(key)
 	return args[index + 1] if index >= 0 and index + 1 < args.size() else fallback
-
-
-func _make_observer(bank: String) -> TideObserver:
-	var driver := AudioServer.get_driver_name()
-	var interval := AudioServer.get_time_since_last_mix() + AudioServer.get_time_to_next_mix()
-	return TideObserver.new({
-		"engine": "Godot " + Engine.get_version_info().string,
-		"driver": driver,
-		"bank_sha256": FileAccess.get_sha256(bank) if FileAccess.file_exists(bank) else "",
-		"clock": {
-			"source": "AudioStreamPlayer playback position + time since last mix",
-			"label": driver + " audio transport",
-			"audio_buffer_frames": roundi(interval * 48000),
-			"process_interval_frames": roundi(48000.0 / Engine.physics_ticks_per_second)
-		}
-	})
 
 
 func _on_level(level: int, _frame: int) -> void:
