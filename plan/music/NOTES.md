@@ -1,6 +1,6 @@
 # Music workstream notes (keep current)
 
-State: PLAN written; stubs + 157 failing acceptance tests committed on branch `mh/ejowyf4n/lead-music`... (see git log). No workers dispatched yet - waiting for orchestrator APPROVED.
+State: PLAN written; stubs + 157 failing acceptance tests committed on branch `mh/ejowyf4n/lead-music` (commit 378d18d). No workers dispatched yet - waiting for orchestrator APPROVED.
 
 Next: on APPROVED spawn T1, T2, T3 (worktree: true), merge each after its tests pass, then T4+T5, T6, T7.
 
