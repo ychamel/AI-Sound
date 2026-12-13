@@ -5,7 +5,6 @@ import {cueSheet, button} from './notes.js';
 import {draw} from './waves.js';
 
 const $ = id => document.getElementById(id);
-const canvas = document.querySelector('canvas');
 const seconds = frame => (frame/RATE).toFixed(3) + ' s';
 const pressed = (el, on) => el.setAttribute('aria-pressed', String(on));
 const report = error => { $('error').textContent = error.message; };
@@ -17,7 +16,12 @@ async function json(route, optional = false) {
   return response.json();
 }
 
+export function diagnosticEntry(diagnostics, profile, key) {
+  return diagnostics?.entries?.[profile + '.' + key];
+}
+
 function page(ctx) {
+  const canvas = document.querySelector('canvas');
   const audio = transport(ctx);
   const {state} = audio;
   let manifest, diagnostics, bounds, channels, loading = false, toast;
@@ -61,7 +65,7 @@ function page(ctx) {
   function inspect(panel, key) {
     panel.replaceChildren();
     const profile = manifest.variants.find(v => v.id === state().variant).profile;
-    const entry = diagnostics?.entries?.[profile + '_' + key];
+    const entry = diagnosticEntry(diagnostics, profile, key);
     for (const name of ['spectrogram','phase']) {
       const path = entry?.[name]?.image;
       if (!path) continue;
@@ -224,13 +228,15 @@ function page(ctx) {
   return controller;
 }
 
-try {
-  if (!window.AudioContext) throw new Error('AudioContext unavailable. Use a browser with Web Audio.');
-  const ctx = new AudioContext({sampleRate:RATE});
-  for (const event of ['pointerdown','keydown']) {
-    document.addEventListener(event, () => ctx.resume().catch(report), {once:true});
+if (typeof window !== 'undefined') {
+  try {
+    if (!window.AudioContext) throw new Error('AudioContext unavailable. Use a browser with Web Audio.');
+    const ctx = new AudioContext({sampleRate:RATE});
+    for (const event of ['pointerdown','keydown']) {
+      document.addEventListener(event, () => ctx.resume().catch(report), {once:true});
+    }
+    window.tideReview = page(ctx);
+  } catch (error) {
+    report(error);
   }
-  window.tideReview = page(ctx);
-} catch (error) {
-  report(error);
 }

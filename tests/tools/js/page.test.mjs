@@ -113,3 +113,12 @@ test('all tracks share starts, live switches preserve sources and refresh decode
   assert.equal(audio.state().frame,18000);
   assert.deepEqual(audio.state().soloed,['score']);
 });
+
+test('diagnostics resolve dotted profile keys for stems and mix', async () => {
+  const {diagnosticEntry} = await import('../../../tide/review/static/app.js');
+  const entries = {'A.score': {frames: 48000}, 'B.mix': {frames: 96000}};
+  assert.equal(diagnosticEntry({entries}, 'A', 'score'), entries['A.score']);
+  assert.equal(diagnosticEntry({entries}, 'B', 'mix'), entries['B.mix']);
+  assert.equal(diagnosticEntry({entries}, 'B', 'score'), undefined);
+  assert.equal(diagnosticEntry(null, 'A', 'mix'), undefined);
+});
