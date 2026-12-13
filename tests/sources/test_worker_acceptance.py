@@ -34,8 +34,8 @@ def served(project, monkeypatch):
         server.stop()
 
 
-def submit(sock, project, **over):
-    params = {"project": str(project), "kind": "ingredient", "prompt": "wet footstep", "seed": 7, "duration_s": 0.5, **over}
+def submit(sock, project_dir, **over):
+    params = {"project": str(project_dir), "kind": "ingredient", "prompt": "wet footstep", "seed": 7, "duration_s": 0.5, **over}
     return request("submit", params, socket=sock)
 
 
