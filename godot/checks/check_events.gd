@@ -32,6 +32,7 @@ func _run() -> void:
 	await _shot_and_bed()
 	await _budget_and_motion()
 	await _sustain()
+	await _paused_pool()
 	await _stress()
 	_events.free()
 	_check.expect_eq(AudioServer.bus_count, buses, "slot buses removed")
@@ -146,6 +147,27 @@ func _sustain() -> void:
 	_events.stop_all()
 	await create_timer(0.35).timeout
 	_check.expect(_playing() == null, "interrupted starts never resume")
+
+
+func _paused_pool() -> void:
+	_events.play("ui_denied", "open")
+	var existing := _playing()
+	_clock.set_paused(true)
+	_events.set_paused(true)
+	_check.expect(existing != null and not existing.stream_paused, "existing UI keeps playing")
+	var row: Dictionary
+	for i in 5:
+		row = _events.play("ui_accept", str(i))
+	_check.expect_eq(row.get("stolen"), "ui_accept:0", "paused UI obeys polyphony")
+	_check.expect_eq(_events.stats().active, 5, "paused UI shares voice budget")
+	var deadline := Time.get_ticks_msec() + 1000
+	while _events.stats().active > 0 and Time.get_ticks_msec() < deadline:
+		await process_frame
+	var stats := _events.stats()
+	_check.expect_eq([stats.active, stats.orphans, stats.pooled], [0, 0, stats.cap],
+			"paused UI drains after slot reuse")
+	_events.set_paused(false)
+	_clock.set_paused(false)
 
 
 func _stress() -> void:

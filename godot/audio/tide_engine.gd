@@ -17,7 +17,7 @@ var _bank: TideBank
 var _clock: TideClock
 var _events: TideEventPlayer
 var _music: TideMusicPlayer
-var _mix := TideMix.new()
+var _mix: TideMix
 var _observer: TideObserver
 var _saved: Dictionary = {}
 var _started := false
@@ -42,7 +42,7 @@ static func bank_path_from_args(args: PackedStringArray) -> String:
 
 
 func open(bank_path: String, profile := "B", observer: TideObserver = null) -> Error:
-	close()
+	_release()
 	last_error = ""
 	var bank := TideBank.open(bank_path)
 	if not bank.ok:
@@ -59,6 +59,7 @@ func open(bank_path: String, profile := "B", observer: TideObserver = null) -> E
 
 	_bank = bank
 	_observer = observer
+	_mix = TideMix.new()
 	_mix.build(mix)
 	_mix.apply_profile(profile)
 	_clock = TideClock.new()
@@ -212,7 +213,27 @@ func skip_sequence() -> void:
 	_saved.clear()
 
 
+## Releases nodes, buses and bank references synchronously. Before quitting,
+## await close() so AudioServer can consume stops and retire playback references
+## on process frames for up to two mixer intervals.
 func close() -> void:
+	var pending: Array[WeakRef] = []
+	for owner_node: Node in [_clock, _music, _events]:
+		if owner_node == null:
+			continue
+		for player: AudioStreamPlayer in owner_node.get_children():
+			if player.has_stream_playback():
+				pending.append(weakref(player.get_stream_playback()))
+	var buffer_frames := _clock.audio_buffer_frames() if _clock != null else 0
+	_release()
+	var deadline := Time.get_ticks_usec() + ceili(2.0 * buffer_frames * 1e6 / TideClock.RATE)
+	while is_inside_tree() and Time.get_ticks_usec() < deadline:
+		if not pending.any(func(ref: WeakRef) -> bool: return ref.get_ref() != null):
+			break
+		await get_tree().process_frame
+
+
+func _release() -> void:
 	_started = false
 	_saved.clear()
 	if _music != null:
@@ -221,10 +242,13 @@ func close() -> void:
 		_events.free()
 	if _clock != null:
 		_clock.free()
-	_mix.teardown()
+	if _mix != null:
+		_mix.teardown()
+		_mix = null
 	_bank = null
 	_observer = null
 
 
 func _exit_tree() -> void:
-	_mix.teardown()
+	if _mix != null:
+		_mix.teardown()

@@ -29,12 +29,14 @@ func _run() -> void:
 	_engine.start()
 	await _replay(trace)
 	await _interrupt()
-	_engine.close()
+	await _paused_ui()
+	var playback: WeakRef = weakref(_engine._clock.get_child(0).get_stream_playback())
+	await _engine.close()
+	_check.expect(playback.get_ref() == null, "mixer released transport playback")
 	_check.expect_eq(_engine.get_child_count(), 0, "no engine nodes left")
 	_check.expect_eq(AudioServer.bus_count, 1, "original bus layout restored")
 	_evidence(bank)
 	_engine.free()
-	await create_timer(0.1).timeout
 	quit(_check.finish("check_engine_smoke"))
 
 
@@ -100,6 +102,47 @@ func _interrupt() -> void:
 	await create_timer(0.3).timeout
 	_check.expect_eq(_engine.stats().active, 1, "only original bed remains after release interval")
 	_check.expect_eq(AudioServer.get_bus_volume_db(bus), 0.0, "duck restored")
+
+
+func _paused_ui() -> void:
+	_engine.play("footstep", "walker")
+	_engine.set_paused(true)
+	var frozen := _engine.frame()
+	var score: int = _engine.stats().score_frame
+	var began := Time.get_ticks_usec()
+	var row := _engine.play("ui_accept", "menu")
+	_check.expect_eq(row.frame, frozen, "menu selection uses frozen frame")
+	var ui: AudioStreamPlayer
+	var step: AudioStreamPlayer
+	for slot: TideEventPlayer.Slot in _engine._events.get_children():
+		if slot.voice_id >= 0:
+			if slot.emitter == "menu":
+				ui = slot
+			elif slot.emitter == "walker":
+				step = slot
+	var deck := _engine._music.get_child(0) as AudioStreamPlayer
+	_check.expect_eq(_engine.stats().active, 3, "bed, footstep and UI counted")
+	while ui != null and ui.get_playback_position() == 0 and Time.get_ticks_usec() - began < 100000:
+		await process_frame
+	var elapsed := Time.get_ticks_usec() - began
+	_check.expect(ui != null and ui.playing and not ui.stream_paused
+			and ui.get_playback_position() > 0 and elapsed <= 100000,
+			"paused UI cursor advanced within 100 ms (%d us)" % elapsed)
+	while _engine.stats().active > 2 and Time.get_ticks_usec() - began < 1000000:
+		await process_frame
+	var stats := _engine.stats()
+	_check.expect_eq([stats.active, stats.pooled, stats.orphans], [2, stats.cap - 2, 0],
+			"UI returns to pool while paused")
+	_check.expect(step != null and step.stream_paused and deck.stream_paused, "footstep and music held")
+	_check.expect_eq([_engine.frame(), stats.score_frame], [frozen, score], "transport and score frozen")
+	_check.expect_eq(_engine.play("footstep", "walker").get("reason"), "cooldown", "cooldown frozen")
+	_engine.set_paused(false)
+	began = Time.get_ticks_usec()
+	_check.expect(step != null and not step.stream_paused and not deck.stream_paused, "voices resume")
+	await create_timer(0.2).timeout
+	var frames := roundi((Time.get_ticks_usec() - began) * TideClock.RATE / 1e6)
+	_check.expect_near(_engine.frame() - frozen, frames, _engine._clock.audio_buffer_frames(),
+			"resume tracks wall time without pause drift")
 
 
 func _evidence(bank: TideBank) -> void:
