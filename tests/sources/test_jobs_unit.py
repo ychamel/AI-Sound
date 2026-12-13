@@ -307,9 +307,10 @@ def test_ready_line_and_shutdown(project, monkeypatch, capsys):
     monkeypatch.setenv("TIDE_INFERENCE_HOME", str(project))
     backend = FakeBackend()
 
-    def build(model_id, revision, device, models_dir):
+    def build(model_id, revision, device, models_dir, precision):
         assert model_id == MODEL and revision == catalog()[MODEL].revision
         assert device == "cpu" and models_dir == project / "models"
+        assert precision is None
         backend.model_id = model_id
         backend.revision = revision
         return backend
