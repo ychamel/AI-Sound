@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import os
+import shutil
 import stat
 import time
 from pathlib import Path
@@ -12,6 +12,7 @@ import pytest
 from tide.worker import probe
 from tide.worker.probe import device_probe
 
+SYSTEM_PATH = "/usr/bin:/bin"
 MISMATCH = "Failed to initialize NVML: Driver/library version mismatch\nNVML library version: 595.112\n"
 
 
@@ -21,7 +22,8 @@ def fake_smi(tmp_path, monkeypatch):
         bin_dir = tmp_path / "bin"
         bin_dir.mkdir(exist_ok=True)
         script = bin_dir / "nvidia-smi"
-        script.write_text(f"#!/bin/sh\nsleep {sleep}\ncat <<'EOF'\n{stdout}EOF\nexit {code}\n")
+        sleep_bin, cat_bin = shutil.which("sleep", path=SYSTEM_PATH), shutil.which("cat", path=SYSTEM_PATH)
+        script.write_text(f"#!/bin/sh\n{sleep_bin} {sleep}\n{cat_bin} <<'EOF'\n{stdout}EOF\nexit {code}\n")
         script.chmod(script.stat().st_mode | stat.S_IXUSR)
         monkeypatch.setenv("PATH", str(bin_dir))
     monkeypatch.setenv("PATH", str(tmp_path / "empty"))
