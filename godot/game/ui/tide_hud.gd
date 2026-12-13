@@ -5,7 +5,7 @@ class_name TideHud
 const INK := Color("#091e24eb")
 const FOAM := Color("#9ee9dc")
 const BRASS := Color("#ffcf88")
-const CONTROLS := "WASD / arrows   Move      Mouse   Look      1–3   Intensity      G   Gull      Esc   Pause"
+const CONTROLS := "WASD / arrows   Move     Mouse   Look     Shift   Slow     F   Gate     G   Gull     1–3   Intensity     Esc   Pause"
 
 var _telemetry: Label
 var _hint: Label
@@ -52,14 +52,15 @@ func refresh(walk: TideWalk, level: int, stats: Dictionary, frame: int) -> void:
 	var state := "open" if walk.unlocked else "locked"
 	var prompt := CONTROLS
 	if walk.unlocked:
-		prompt = CONTROLS if walk.inside else "Gate open     •     Walk through the arch"
+		if walk.in_reach():
+			prompt = "Gate open     •     Walk through the arch"
 	elif walk.progress > 0.0:
 		state = "lifting"
 		prompt = "Hold F   •   %d%%      Space   Skip" % int(walk.progress * 100)
 	elif walk.in_reach():
 		prompt = "Hold F to lift the gate"
 	_set_strip(_hint, prompt, Control.PRESET_CENTER_BOTTOM)
-	var telemetry := "Intensity %d/2     •     %s     •     Gate %s     •     Voices %d/%d     •     Frame %08d" % [
+	var telemetry := "Intensity %d/2     •     Surface %s     •     Gate %s     •     Voices %d/%d     •     Frame %08d" % [
 		level, walk.surface.replace("_", " ").capitalize(), state, stats.active, stats.cap, frame
 	]
 	_set_strip(_telemetry, telemetry, Control.PRESET_CENTER_TOP)
@@ -69,14 +70,15 @@ func _set_strip(strip: Label, content: String, anchor: Control.LayoutPreset) -> 
 	strip.text = content
 	var width := get_viewport().get_visible_rect().size.x
 	var font := strip.get_theme_font("font")
-	var text_size := font.get_string_size(content, HORIZONTAL_ALIGNMENT_LEFT, -1, strip.get_theme_font_size("font_size"))
+	var size_px := strip.get_theme_font_size("font_size")
+	var text_size := font.get_string_size(content, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px)
 	strip.size.x = minf(width, ceilf(text_size.x) + strip.get_theme_stylebox("normal").get_minimum_size().x)
 	strip.set_offsets_preset(anchor, Control.PRESET_MODE_KEEP_WIDTH)
 
 
 func pause_menu(paused: bool) -> void:
 	_overlay.visible = paused
-	_message.text = "THE TIDE GATE\n\nPaused\n\nEsc   Resume       Q   Quit"
+	_message.text = "THE TIDE GATE    /    Paused\n\nHold F to lift the gate    •    Space to skip the lift\n1 / 2 / 3    Set intensity to 0 / 1 / 2\n\nEsc   Resume       Q   Quit"
 
 
 func failure(reason: String) -> void:

@@ -94,6 +94,8 @@ func _physics_process(delta: float) -> void:
 		_down(KEY_D, KEY_RIGHT) - _down(KEY_A, KEY_LEFT),
 		_down(KEY_S, KEY_DOWN) - _down(KEY_W, KEY_UP)
 	)
+	if Input.is_key_pressed(KEY_SHIFT):
+		direction = direction.limit_length() * 0.5
 	var hold := Input.is_physical_key_pressed(KEY_F)
 	if _auto:
 		_auto.tick(_walk, delta)
