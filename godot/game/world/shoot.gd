@@ -35,8 +35,14 @@ func _capture_views() -> void:
 		{
 			"name": "spawn",
 			"position": Vector3(0.0, 2.85, 4.2),
-			"target": Vector3(0.0, 3.05, -28.0),
+			"target": Vector3(0.0, 0.15, -28.0),
 			"fov": 59.0
+		},
+		{
+			"name": "boundary",
+			"position": Vector3(0.0, 1.5, -15.0),
+			"target": Vector3(0.0, 0.0, -24.0),
+			"fov": 54.0
 		},
 		{
 			"name": "gate",
