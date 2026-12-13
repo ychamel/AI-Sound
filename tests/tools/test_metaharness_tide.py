@@ -94,14 +94,10 @@ from fakes import FakeBackend
 from tide_inference import serve
 
 assert Path(os.environ['PYTHONPATH']) == Path(__file__).resolve().parents[1]
-if '--precision' in sys.argv:
-    position = sys.argv.index('--precision')
-    assert sys.argv[position + 1] == 'fp32'
-    print('fake worker received fp32', flush=True)
-    del sys.argv[position:position + 2]
-
-def backend(model, revision, device, _models_dir):
+def backend(model, revision, device, _models_dir, precision=None):
     assert device == 'cuda'
+    if precision is not None:
+        print(f'fake worker received {precision}', flush=True)
     fake = FakeBackend(step_s=float(os.environ.get('FAKE_STEP_S', '0.01')))
     fake.model_id, fake.revision, fake.device = model, revision, device
     return fake
