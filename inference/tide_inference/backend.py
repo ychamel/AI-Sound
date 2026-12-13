@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Any, Callable, Protocol
+from typing import Any, Protocol
 
 import numpy as np
 
@@ -26,11 +27,15 @@ class GenerationSpec:
 @dataclass
 class GeneratedAudio:
     rate: int
-    audio: np.ndarray            # (frames, 2) float
-    inference_s: float           # device-synchronised generation time, excludes queueing and load
-    peak_vram_mb: float | None   # None when not measurable (CPU or double)
-    warm: bool                   # False for the first generation after load
-    settings: dict[str, Any] = field(default_factory=dict)  # fully resolved settings actually used
+    audio: np.ndarray  # (frames, 2) float
+    inference_s: (
+        float  # device-synchronised generation time, excludes queueing and load
+    )
+    peak_vram_mb: float | None  # None when not measurable (CPU or double)
+    warm: bool  # False for the first generation after load
+    settings: dict[str, Any] = field(
+        default_factory=dict
+    )  # fully resolved settings actually used
 
 
 class Backend(Protocol):
@@ -46,4 +51,9 @@ class Backend(Protocol):
 
     def tool_versions(self) -> dict[str, str]: ...
 
-    def generate(self, spec: GenerationSpec, progress: Callable[[float, str], None], cancelled: Callable[[], bool]) -> GeneratedAudio: ...
+    def generate(
+        self,
+        spec: GenerationSpec,
+        progress: Callable[[float, str], None],
+        cancelled: Callable[[], bool],
+    ) -> GeneratedAudio: ...
