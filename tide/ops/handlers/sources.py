@@ -36,14 +36,16 @@ def ingest(args: dict[str, Any]) -> dict[str, Any]:
 
 
 def _use_permissions(record: object) -> dict[str, Any]:
+    """Read game/pack permissions from a search result or a full source record."""
     provenance = _field(record, "provenance", {})
     rights = provenance.get("rights") if isinstance(provenance, Mapping) else None
     if not isinstance(rights, Mapping):
         rights = {}
-    return {
-        use: rights.get(use) if rights.get(use) is not None else "unknown"
-        for use in ("game", "pack")
-    }
+    permissions: dict[str, Any] = {}
+    for use in ("game", "pack"):
+        value = _field(record, use)
+        permissions[use] = value if value is not None else rights.get(use, "unknown")
+    return permissions
 
 
 def _matches(project: Path, records: list[object]) -> list[dict[str, Any]]:

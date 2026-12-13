@@ -171,3 +171,15 @@ def test_export_passes_rights_blocked_through(
 
     assert envelope["ok"] is False
     assert envelope["error"]["code"] == "RIGHTS_BLOCKED"
+
+
+def test_use_permissions_read_search_results_and_full_records() -> None:
+    from tide.ops.handlers.sources import _use_permissions
+
+    assert _use_permissions({"game": True, "pack": False}) == {
+        "game": True,
+        "pack": False,
+    }
+    full_record = {"provenance": {"rights": {"game": False, "pack": True}}}
+    assert _use_permissions(full_record) == {"game": False, "pack": True}
+    assert _use_permissions({}) == {"game": "unknown", "pack": "unknown"}
