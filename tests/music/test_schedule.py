@@ -140,5 +140,5 @@ def test_level_out_of_range_is_invalid_input():
 def test_requests_after_a_non_looping_section_has_ended_stay_pending():
     music = hand_music(shore_to_beyond="now", beyond_loop=False)
     rows = schedule(music, INITIAL, [section_action(0, "beyond"), level_action(4 * BAR - 1, 1), level_action(4 * BAR + 5, 2)], 3 * FRAMES)
-    assert rows[1] == decision("level", 4 * BAR - 1, 4 * BAR, 1, "applied", 4 * BAR, 2400) or rows[1]["due_frame"] == 4 * BAR
+    assert rows[1] == decision("level", 4 * BAR - 1, 4 * BAR, 1, "applied", 4 * BAR, 2400)
     assert rows[2]["status"] == "pending" and "resolved_frame" not in rows[2]
