@@ -305,18 +305,45 @@ def _with_unit(key: str, value: Any) -> Any:
     return f"{value:g} {unit}" if isinstance(value, float) else f"{value} {unit}"
 
 
+MAX_FACTS = 14
+
+
+def _is_fact(value: Any) -> bool:
+    """Short scalar values are facts; paths and long strings stay in evidence.json."""
+    if isinstance(value, str):
+        return len(value) <= 48 and not value.startswith("/")
+    return value is None or isinstance(value, (bool, int, float))
+
+
+def _facts(observed: Doc) -> list[str]:
+    """Condense an observed document: proof verdicts, then short scalar values."""
+    facts: list[str] = []
+    for key, value in sorted(observed.items()):
+        if isinstance(value, dict) and isinstance(value.get("checks"), list):
+            checks = [c for c in value["checks"] if isinstance(c, dict)]
+            failed = [str(c.get("name")) for c in checks if c.get("ok") is not True]
+            verdict = f"{key}: {value.get('status')} ({len(checks) - len(failed)}/{len(checks)} checks)"
+            facts.append(verdict + (f", failed {', '.join(failed)}" if failed else ""))
+        elif _is_fact(value):
+            facts.append(f"{key}={_with_unit(key, value)}")
+        elif isinstance(value, dict):
+            facts.extend(
+                f"{key}.{name}={_with_unit(name, item)}"
+                for name, item in sorted(value.items())
+                if _is_fact(item)
+            )
+    return facts
+
+
 def _observed_text(rows: list[Doc]) -> str:
     entries = []
     for row in rows:
-        observed = row.get("observed", {})
-        serialized = json.dumps(
-            _with_unit("", observed),
-            ensure_ascii=False,
-            sort_keys=True,
-            separators=(",", ":"),
-        )
-        entries.append(f"{row.get('id')}: {serialized}")
-    return "<br>".join(f"<code>{_escape(entry)}</code>" for entry in entries) or "—"
+        facts = _facts(row.get("observed", {}))
+        shown = facts[:MAX_FACTS]
+        if len(facts) > MAX_FACTS:
+            shown.append(f"… {len(facts) - MAX_FACTS} more in evidence.json")
+        entries.append(f"{row.get('id')}: " + "; ".join(shown or ["no scalar values"]))
+    return "<br>".join(_escape(entry) for entry in entries) or "—"
 
 
 def _commands_text(rows: list[Doc]) -> str:
@@ -333,7 +360,9 @@ def _commands_text(rows: list[Doc]) -> str:
 
 def _artifacts_text(rows: list[Doc]) -> str:
     paths = sorted({path for row in rows for path in _step_artifacts(row)})
-    return "<br>".join(f"<code>{_escape(path)}</code>" for path in paths) or "—"
+    if not paths:
+        return "—"
+    return f"{len(paths)} files; first <code>{_escape(paths[0])}</code> (full list in evidence.json)"
 
 
 def _reason_text(rows: list[Doc]) -> str:
