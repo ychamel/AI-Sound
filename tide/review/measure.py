@@ -23,7 +23,8 @@ class Thresholds:
 
     peak_warning_dbfs: float = -1.0
     peak_failure_dbfs: float = -0.1
-    dc_offset_fs: float = 0.002
+    dc_offset_warning_fs: float = 0.002
+    dc_offset_failure_fs: float = 0.02
     loop_seam_ratio: float = 6.0
     layer_sum_lsb: int = 3
     onset_frames: int = 48
@@ -201,23 +202,27 @@ def _clip_issue(report: Doc, values: np.ndarray) -> Doc:
 
 
 def dc_offset(samples: np.ndarray) -> Doc:
-    """Measure each channel's mean offset and flag offsets above the PCM limit."""
+    """Warn above 0.002 FS and fail above 0.02 FS in absolute channel mean."""
     values = _stereo(samples)
     count = len(values)
     offsets = np.mean(values, axis=0).tolist() if count else [None, None]
     report = _report("channel_mean", "FS", (0, count), offsets=offsets)
     for channel, offset in enumerate(offsets):
-        if offset is not None and abs(offset) > _LIMITS.dc_offset_fs:
-            _issues(report).append(
-                _issue(
-                    "DC_OFFSET",
-                    (0, count),
-                    abs(offset),
-                    _LIMITS.dc_offset_fs,
-                    "FS",
-                    f"channel {channel} exceeds the DC offset limit",
-                )
+        if offset is None or abs(offset) <= _LIMITS.dc_offset_warning_fs:
+            continue
+        failed = abs(offset) > _LIMITS.dc_offset_failure_fs
+        _issues(report).append(
+            _issue(
+                "DC_OFFSET" if failed else "DC_OFFSET_WARNING",
+                (0, count),
+                abs(offset),
+                _LIMITS.dc_offset_failure_fs
+                if failed
+                else _LIMITS.dc_offset_warning_fs,
+                "FS",
+                f"channel {channel} exceeds the DC offset threshold",
             )
+        )
     return report
 
 
