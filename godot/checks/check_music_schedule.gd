@@ -10,6 +10,7 @@ func _initialize() -> void:
 	_levels(c, score)
 	_sections(c, score)
 	_seek(c, score)
+	_vectors(c)
 	_parity(c)
 	quit(c.finish("check_music_schedule"))
 
@@ -89,5 +90,50 @@ func _parity(c: TideCheck) -> void:
 	for i in mini(s.decisions.size(), trace["decisions"].size()):
 		var got: Dictionary = s.decisions[i]
 		var want: Dictionary = trace["decisions"][i]
-		for k: String in ["kind", "request_frame", "due_frame", "status"]:
-			c.expect_eq(got[k], want[k], "decision %d %s" % [i, k])
+		c.expect_eq(got, _integer_fields(want), "trace decision %d" % i)
+
+## JSON decodes all numbers as floats. Decision and state fields are integral.
+func _integer_fields(row: Dictionary) -> Dictionary:
+	var result := row.duplicate()
+	for key: String in row:
+		if typeof(row[key]) == TYPE_FLOAT:
+			result[key] = int(row[key])
+	return result
+
+func _transport_frame(wall: int, pauses: Array) -> int:
+	var frame := wall
+	for pause: Dictionary in pauses:
+		frame -= clampi(wall - int(pause["at_wall"]), 0, int(pause["frames"]))
+	return frame
+
+func _vectors(c: TideCheck) -> void:
+	var path := "res://../tests/godot/vectors/transition_vectors.json"
+	var vectors: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+	c.expect(not vectors["schedule_cases"].is_empty(), "schedule vectors present")
+	for test: Dictionary in vectors["schedule_cases"]:
+		var initial: Dictionary = test["initial"]
+		var music: Dictionary = vectors["musics"][test["music"]]
+		var schedule := TideMusicSchedule.new(music, initial["section"], int(initial["level"]))
+		var label: String = test["name"]
+		var pauses: Array = test.get("pause", [])
+		var history: Array = test["requests"].duplicate(true)
+		for request: Dictionary in history:
+			request["frame"] = _transport_frame(int(request["frame"]), pauses)
+		for pause: Dictionary in pauses:
+			var wall := int(pause["at_wall"])
+			var frozen := _transport_frame(wall, pauses)
+			schedule.seek(frozen, history)
+			var before := schedule.state(frozen)
+			var resumed := _transport_frame(wall + int(pause["frames"]), pauses)
+			c.expect_eq(schedule.state(resumed), before, label + " frozen state")
+		for probe: Dictionary in test["expected_state_at"]:
+			var frame := int(probe["frame"])
+			schedule.seek(frame, history)
+			var actual := schedule.state(frame)
+			actual.erase("pending")
+			c.expect_eq(actual, _integer_fields(probe), "%s at %d" % [label, frame])
+		schedule.seek(int(test["frames"]) - 1, history)
+		var expected: Array[Dictionary] = []
+		for row: Dictionary in test["expected_decisions"]:
+			expected.append(_integer_fields(row))
+		c.expect_eq(schedule.decisions, expected, label + " decisions")
