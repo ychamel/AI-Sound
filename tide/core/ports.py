@@ -31,6 +31,10 @@ class MusicPort(Protocol):
 
     def schedule(self, music: Doc, initial: Doc, actions: list[Doc], frames: int) -> list[Doc]: ...
 
+    def music_layers(
+        self, music: Doc, stems: dict[str, np.ndarray], initial: Doc, decisions: list[Doc], frames: int
+    ) -> dict[str, np.ndarray]: ...
+
 
 @dataclass(frozen=True)
 class Ports:
@@ -71,6 +75,10 @@ class _TideMusic:
     def schedule(self, music_doc, initial, actions, frames):
         from tide import music
         return music.schedule(music_doc, initial, actions, frames)
+
+    def music_layers(self, music_doc, stems, initial, decisions, frames):
+        from tide import music
+        return music.music_layers(music_doc, stems, initial, decisions, frames)
 
 
 def default_ports(project: Path) -> Ports:
