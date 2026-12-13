@@ -17,3 +17,7 @@
 | REL-013 | Test fixtures are real tiny WAVs assembled from the bank contract (`tests/release/bankfx.py`), never mocks; `scripts/make_rights_cases.py` reuses them. | Behaviour over structure. |
 | REL-014 | `tide/release/clearance.py` (pure) answers "may this review render ship as a pack file"; used by curate. | ARC-010. |
 | REL-015 | AC6 re-proof uses the trace and expected per-frame gain (±2 LSB), mix=layer-sum (±3 LSB), decoded silence/fade checks (ARC-008); engine evidence is validated against the exported game bank hash and ARC-009 fields. | Real evidence, not file presence. |
+
+REL-016 Report observed-values column is a compact summary (proof verdicts as n/m checks, short scalars, capped at 14 facts); the complete observed documents stay in evidence.json. A 180 KB inline dump was unreadable.
+REL-017 AC4 evidence is the checked-in `tests/music/ac4_evidence.py` replay (compile, schedule, render, transport), run by the runner as step `music`; a FAIL line fails the step.
+REL-018 Every runner run works on a copy of the authored project without `.tide`, so caches start cold and the repository example stays clean.
