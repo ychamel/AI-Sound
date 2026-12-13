@@ -88,11 +88,17 @@ def installed(tool_data: Path, tmp_path: Path) -> Path:
     worker.write_text(
         """\
 import os
+import sys
 from pathlib import Path
 from fakes import FakeBackend
 from tide_inference import serve
 
 assert Path(os.environ['PYTHONPATH']) == Path(__file__).resolve().parents[1]
+if '--precision' in sys.argv:
+    position = sys.argv.index('--precision')
+    assert sys.argv[position + 1] == 'fp32'
+    print('fake worker received fp32', flush=True)
+    del sys.argv[position:position + 2]
 
 def backend(model, revision, device, _models_dir):
     assert device == 'cuda'
@@ -213,8 +219,13 @@ def test_batch_after_wheel_install_can_select_checkout(
     args = ("--project", ".", "--batch", batch_file.name)
     missing = run(consumer, "tide-generate", *args)
     assert missing.returncode == 2 and "pass --checkout" in missing.stderr
-    result = run(consumer, "tide-generate", *args, "--checkout", checkout)
+    bad_precision = run(consumer, "tide-generate", *args, "--precision", "half")
+    assert bad_precision.returncode == 2 and "invalid choice" in bad_precision.stderr
+    result = run(
+        consumer, "tide-generate", *args, "--checkout", checkout, "--precision", "fp32"
+    )
     assert result.returncode == 0, result.stderr
+    assert "fake worker received fp32" in result.stderr
     report = json.loads(result.stdout)
     assert report["ok"] is True
     assert [take["state"] for take in report["takes"]] == ["succeeded", "succeeded"]

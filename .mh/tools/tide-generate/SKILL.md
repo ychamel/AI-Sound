@@ -61,14 +61,19 @@ Use an existing Tide project directory for `--project`, such as `audio`.
 ]
 ```
 
-Call the MetaHarness `gpu_run` tool with `tool` set to `tide-generate` and
-`args` set to `["--project", "audio", "--batch", "footsteps.json"]`.
-In command form, set `command` to the following shell command and set the
-GPU run timeout to cover model startup and all takes.
+When `tide-generate` appears in your MetaHarness tool list, call `gpu_run`
+with `tool` set to `tide-generate` and `args` set to
+`["--project", "audio", "--batch", "footsteps.json"]`. If the copied tool is
+outside that list, use `gpu_run` in command form from the game project root.
+Set the GPU run timeout to cover model startup and all takes.
 
 ```bash
 .mh/tools/tide-generate/run.sh --project audio --batch footsteps.json
 ```
+
+Use `--precision fp32` on GTX 16xx-class cards. On a GTX 1660 Ti, matched
+warm Euler cases benchmarked about four times faster in fp32. The CUDA worker
+defaults to fp16, and `--precision fp16` selects it explicitly.
 
 The default model is `stable-audio-3-small-sfx-base`. Use `--model` to choose
 another installed model that supports your `kind`. Each object uses Tide's

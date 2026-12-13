@@ -63,6 +63,11 @@ def parser() -> argparse.ArgumentParser:
     cli.add_argument("--batch", type=Path, required=True, help="JSON array of takes")
     cli.add_argument("--model", default=DEFAULT_MODEL, help=f"default: {DEFAULT_MODEL}")
     cli.add_argument(
+        "--precision",
+        choices=("fp16", "fp32"),
+        help="CUDA precision (worker default: fp16)",
+    )
+    cli.add_argument(
         "--checkout", type=Path, help="AI-sound checkout for inference/serve.sh"
     )
     cli.add_argument("--attestation", type=Path, help="optional owner rights document")
@@ -94,6 +99,8 @@ def worker_command(args: argparse.Namespace, data: Path) -> tuple[list[str], Doc
     if not os.access(home / "venv/bin/python", os.X_OK):
         raise ValueError(f"missing {home}/venv/bin/python; set TIDE_INFERENCE_HOME")
     command = [str(serve), "--model", args.model, "--device", "cuda"]
+    if args.precision:
+        command.extend(["--precision", args.precision])
     if args.attestation:
         command.extend(["--attestation", str(args.attestation.resolve(strict=True))])
     # The prepared venv may refer to another checkout through an editable install.
