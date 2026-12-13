@@ -55,9 +55,9 @@
   "sample_rate": 96000,
   "source_id": "ea5b49499b9dff2bda1fe7cc7bf14483f4b7478e40d941b864022f3c3e28a214",
   "tags": [
-    "tide_bell",
+    "bell",
     "bronze",
-    "bell"
+    "tide_bell"
   ],
   "version": 1
 }
