@@ -129,6 +129,8 @@ func _finish() -> void:
 				_log_path, error_string(error)
 			])
 			return
+	# Let the mixer release stopped streams before Godot tears down the audio server.
+	await get_tree().create_timer(0.3).timeout
 	get_tree().quit()
 
 
