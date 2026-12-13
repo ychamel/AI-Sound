@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Tide Gate • Audition</title>
+  <link rel="stylesheet" href="/static/review.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<main>
+  <header><h1><span>≋</span> Tide Gate</h1><strong id="target">Loading audio…</strong></header>
+  <div id="error" role="alert"></div>
+  <section aria-label="Waveform">
+    <div class="line"><small>Amplitude (full scale)</small><small id="duration"></small></div>
+    <div id="strip"><canvas aria-label="Stereo waveform"></canvas><i id="head"></i></div>
+    <div class="line">
+      <button id="start" aria-label="Set loop start at playhead"></button>
+      <small>Loop range</small>
+      <button id="end" aria-label="Set loop end at playhead"></button>
+    </div>
+  </section>
+  <div class="line"><h2>Layers</h2><small>Peak · dBFS</small></div>
+  <div id="layers"></div>
+  <details><summary>Measured</summary><div id="metrics"></div></details>
+  <div class="line"><h2>Listening notes <span id="count"></span></h2>
+    <button id="add" aria-label="Add marker at playhead">＋ Add marker</button>
+  </div>
+  <div id="bulk"></div>
+  <div id="notes"></div>
+  <details><summary>Keyboard shortcuts</summary>
+    Space play/pause · A/B variant · ←/→ 100 ms (Shift 1 s) · L loop · M/S mute/solo focused layer · N add marker
+  </details>
+</main>
+<footer>
+  <div role="status" id="status"></div>
+  <div class="line"><output id="time"></output><small id="frame"></small></div>
+  <input id="scrub" aria-label="Seek by frame" type="range" min="0" value="0">
+  <div class="line">
+    <button id="play" aria-label="Play" aria-pressed="false">▶ Play</button>
+    <button id="A" aria-label="Variant A" aria-pressed="true">A</button>
+    <button id="B" aria-label="Variant B" aria-pressed="false">B</button>
+    <button id="loop" aria-label="Loop" aria-pressed="false">↻ Loop</button>
+  </div>
+</footer>
+</body>
+</html>
