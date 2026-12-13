@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "kind": "mix",
+  "buses": {
+    "master": {
+      "parent": null,
+      "gain_db": 0,
+      "priority": 100
+    },
+    "music": {
+      "parent": "master",
+      "gain_db": -12,
+      "priority": 115
+    },
+    "ambience": {
+      "parent": "master",
+      "gain_db": -10,
+      "priority": 40
+    },
+    "foley": {
+      "parent": "master",
+      "gain_db": -6,
+      "priority": 90
+    },
+    "signal": {
+      "parent": "master",
+      "gain_db": -4,
+      "priority": 230
+    },
+    "ui": {
+      "parent": "master",
+      "gain_db": -5,
+      "priority": 190
+    }
+  },
+  "max_voices": 24,
+  "spatial": {
+    "reference_m": 1,
+    "max_m": 40
+  },
+  "profiles": {
+    "A": [],
+    "B": [
+      {
+        "trigger": "gate_unlock",
+        "bus": "music",
+        "depth_db": -5,
+        "attack_frames": 1680,
+        "hold_frames": 18960,
+        "release_frames": 34080
+      }
+    ]
+  }
+}
