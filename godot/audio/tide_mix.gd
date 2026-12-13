@@ -76,6 +76,25 @@ func tick(frame: int) -> void:
 		AudioServer.set_bus_volume_db(_indices[id], gain)
 
 
+func snapshot(frame: int) -> Array[Dictionary]:
+	var saved := _active.duplicate()
+	for i in saved.size():
+		saved[i] = saved[i].duplicate()
+		saved[i].start -= frame
+		saved[i].end -= frame
+	return saved
+
+
+func restore(saved: Array[Dictionary], frame: int) -> void:
+	_active.clear()
+	for item in saved:
+		var envelope := item.duplicate()
+		envelope.start += frame
+		envelope.end += frame
+		_active.append(envelope)
+	tick(frame)
+
+
 func teardown() -> void:
 	if _original != null:
 		AudioServer.set_bus_layout(_original)

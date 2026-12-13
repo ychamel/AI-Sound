@@ -3,6 +3,7 @@ extends Node
 ## Samples transport time from a looping silent WAV and the current mixer phase.
 
 const RATE := 48000
+const LOOP_FRAMES := 60 * RATE
 
 var _player: AudioStreamPlayer
 var _last_position := 0.0
@@ -20,7 +21,7 @@ func start() -> void:
 		wav.format = AudioStreamWAV.FORMAT_16_BITS
 		wav.mix_rate = RATE
 		wav.loop_mode = AudioStreamWAV.LOOP_FORWARD
-		wav.loop_end = RATE
+		wav.loop_end = LOOP_FRAMES
 		var silence := PackedByteArray()
 		silence.resize(wav.loop_end * 2)
 		wav.data = silence
@@ -45,13 +46,19 @@ func _sample() -> int:
 	if position < _last_position:
 		_loops += 1
 	_last_position = position
-	return _loops * RATE + int((position + AudioServer.get_time_since_last_mix()) * RATE)
+	return _loops * LOOP_FRAMES + int((position + AudioServer.get_time_since_last_mix()) * RATE)
 
 
 func frame() -> int:
 	if _player != null and not _paused and _player.playing:
 		_frame = maxi(_frame, _sample() + _offset)
 	return _frame
+
+
+func seek(target: int) -> void:
+	_frame = maxi(0, target)
+	if _player != null:
+		_offset = _frame - _sample()
 
 
 func set_paused(paused: bool) -> void:

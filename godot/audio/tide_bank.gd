@@ -73,6 +73,26 @@ func mix() -> Dictionary:
 	var value: Variant = _data.get("mix", {})
 	return value if value is Dictionary else {}
 
+## Use the targeted scene when available, otherwise the first exported scene.
+func default_scene() -> Dictionary:
+	var scenes: Dictionary = _data.scenes
+	var target := str(_data.target).trim_prefix("scene:")
+	if scenes.has(target):
+		return scene(target)
+	return {} if scenes.is_empty() else scene(scenes.keys().front())
+
+func default_music() -> Dictionary:
+	var initial := default_scene()
+	if initial.has("music"):
+		return initial.music
+	var scores: Dictionary = _data.scores
+	if scores.is_empty():
+		return {}
+	var first := score(scores.keys().front())
+	if first.get("sections", []).is_empty():
+		return {}
+	return {"score_id": first.id, "section": first.sections[0].id, "level": 0}
+
 func scene(id: String) -> Dictionary:
 	return _lookup(_data.get("scenes", {}), id)
 
