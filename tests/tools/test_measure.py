@@ -75,9 +75,21 @@ def test_dc_offset_reports_channel_mean_and_threshold() -> None:
     shifted[:, 0] += 2000
 
     assert dc_offset(clean)["issues"] == []
+    assert dc_offset(np.array([[-0.002, 0.002]]))["issues"] == []
+    warning = dc_offset(np.array([[-0.0105, 0.02]]))
+    assert warning["offsets"] == [-0.0105, 0.02]
+    assert isinstance(warning["issues"], list)
+    assert [(i["code"], i["threshold"]) for i in warning["issues"]] == [
+        ("DC_OFFSET_WARNING", 0.002),
+        ("DC_OFFSET_WARNING", 0.002),
+    ]
     report = dc_offset(shifted)
+    assert isinstance(report["offsets"], list)
     assert report["offsets"][0] == pytest.approx(2000 / 32768, abs=0.002)
-    assert any(issue["code"] == "DC_OFFSET" for issue in report["issues"])
+    assert isinstance(report["issues"], list)
+    assert [(i["code"], i["threshold"]) for i in report["issues"]] == [
+        ("DC_OFFSET", 0.02)
+    ]
 
 
 def test_passages_merge_loud_windows_and_rms_is_labeled() -> None:

@@ -1,4 +1,4 @@
-"""Compose bank measurements, decoded replay proof and engine evidence into one report."""
+"""Report bank measurements, decoded replay proof and engine evidence."""
 
 from __future__ import annotations
 
@@ -17,6 +17,7 @@ from tide.review.proof import SPEC, prove_duck
 from tide.review.wavio import read_pcm16
 
 Doc = dict[str, Any]
+_WARNING_CODES = {"PEAK_HEADROOM", "DC_OFFSET_WARNING"}
 
 
 def _issue(
@@ -254,7 +255,7 @@ def run_checks(
     engine: Path | None,
     game_bank: Path | None = None,
 ) -> Doc:
-    """Write a deterministic report even when supplied evidence fails validation."""
+    """Report headroom and DC warnings separately from check failures."""
     issues: list[Doc] = []
     measurements: Doc = {}
     generated: Doc = {"bank_sha256": None, "review": str(review) if review else None}
@@ -307,8 +308,8 @@ def run_checks(
     proof = _proof(bank, bank_data, review, data)
     checked = check_engine(engine, game_bank)
     issues.extend(checked.get("issues", []))
-    warnings = [i for i in issues if i["code"] == "PEAK_HEADROOM"]
-    issues = [i for i in issues if i["code"] != "PEAK_HEADROOM"]
+    warnings = [i for i in issues if i["code"] in _WARNING_CODES]
+    issues = [i for i in issues if i["code"] not in _WARNING_CODES]
     report: Doc = {
         "version": 1,
         "generated_for": generated,

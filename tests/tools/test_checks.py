@@ -16,6 +16,8 @@ def make_bank(root: Path, fault: str = "") -> Path:
     if fault == "clip":
         samples[50:52] = 32767
     elif fault == "dc":
+        samples += 900
+    elif fault == "dc_warning":
         samples += 120
     elif fault == "click":
         samples[-1] = 6000
@@ -75,6 +77,12 @@ def check(
     if result["diagnostics"]:
         assert Path(result["diagnostics"]).is_file()
     return report
+
+
+def test_dc_warning_does_not_fail_check(tmp_path: Path) -> None:
+    report = check(make_bank(tmp_path, "dc_warning"))
+    assert report["passed"] and not report["issues"]
+    assert [w["code"] for w in report["warnings"]] == ["DC_OFFSET_WARNING"] * 2
 
 
 @pytest.mark.parametrize("fault", ["", "warn"])
