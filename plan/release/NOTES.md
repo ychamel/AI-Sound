@@ -1,4 +1,5 @@
 # R lead notes (keep current)
-Status: PLAN written; stubs (`tide/release/*`), `bankio.py`, `tests/release/{bankfx,test_closure,test_export,test_verify}.py` written, all acceptance tests fail on stubs (27 failed, 8 errors expected). Branch mh/ejowyf4n/lead-release has COR skeleton 2c88107 merged. Env: `.venv` via uv.
-Next: PLAN_READY → wait APPROVED → W1 dispatch (T1,T2,T5) in worktrees.
-Upstream state: C skeleton merged only. Others pending.
+Plan approved with ARC-010 corrections (applied, f950506). Branch mh/ejowyf4n/lead-release.
+Dispatched W1: rel-t1-closure, rel-t2-projection, rel-t5-evidence (worktrees, merge f950506).
+Next: merge W1 → dispatch T3 (export), T6 (runner), T10 (clearance, after T1) → W3 T4, T7, T8 → W4 end-to-end after upstream merges.
+Baseline: tests/release against stubs: 32 failed/8 errors (expected).
