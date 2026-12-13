@@ -1,0 +1,391 @@
+{
+ "assets": {
+  "27de9aabbf6e4c910cdd27d22e47bf5b2ab9fbc23d2e6287388832591dc9a772": {
+   "channels": 2,
+   "codec": "pcm_s16le",
+   "frames": 4800,
+   "lineage": [
+    {
+     "input_hashes": [
+      "61a6a09d6ae8e68cbe0f34af1a6ea3f7fe298d2c9d0abecebadf939dec16472a"
+     ],
+     "kind": "synthesis",
+     "origin": "fixture",
+     "rights": {
+      "attribution": "",
+      "evidence": [
+       "statement: made for this project"
+      ],
+      "game": "allow",
+      "holder": "Tide Gate team",
+      "license": "Original work, creator authorized",
+      "pack": "allow"
+     },
+     "settings": {},
+     "tools": {
+      "fixture": "1"
+     }
+    }
+   ],
+   "path": "audio/27de9aabbf6e4c910cdd27d22e47bf5b2ab9fbc23d2e6287388832591dc9a772.wav",
+   "sample_rate": 48000,
+   "sha256": "27de9aabbf6e4c910cdd27d22e47bf5b2ab9fbc23d2e6287388832591dc9a772",
+   "source_ids": [
+    "61a6a09d6ae8e68cbe0f34af1a6ea3f7fe298d2c9d0abecebadf939dec16472a"
+   ]
+  },
+  "ba3a470088c78b629d41862dadc4f76413a2e4bb58f3cb14b7d0853b4e369503": {
+   "channels": 2,
+   "codec": "pcm_s16le",
+   "frames": 4800,
+   "lineage": [
+    {
+     "input_hashes": [],
+     "kind": "synthesis",
+     "origin": "fixture",
+     "rights": {
+      "attribution": "",
+      "evidence": [
+       "statement: made for this project"
+      ],
+      "game": "unknown",
+      "holder": "Tide Gate team",
+      "license": "Original work, creator authorized",
+      "pack": "unknown"
+     },
+     "settings": {},
+     "tools": {
+      "fixture": "1"
+     }
+    }
+   ],
+   "path": "audio/ba3a470088c78b629d41862dadc4f76413a2e4bb58f3cb14b7d0853b4e369503.wav",
+   "sample_rate": 48000,
+   "sha256": "ba3a470088c78b629d41862dadc4f76413a2e4bb58f3cb14b7d0853b4e369503",
+   "source_ids": []
+  },
+  "cecefe96241b371fb9a1ceefc963a17c4e448f4a23834de0758510215ca8f8f7": {
+   "channels": 2,
+   "codec": "pcm_s16le",
+   "frames": 4800,
+   "lineage": [
+    {
+     "input_hashes": [
+      "d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8",
+      "ba3a470088c78b629d41862dadc4f76413a2e4bb58f3cb14b7d0853b4e369503"
+     ],
+     "kind": "synthesis",
+     "origin": "fixture",
+     "rights": {
+      "attribution": "",
+      "evidence": [
+       "statement: made for this project"
+      ],
+      "game": "allow",
+      "holder": "Tide Gate team",
+      "license": "Original work, creator authorized",
+      "pack": "allow"
+     },
+     "settings": {},
+     "tools": {
+      "fixture": "1"
+     }
+    }
+   ],
+   "path": "audio/cecefe96241b371fb9a1ceefc963a17c4e448f4a23834de0758510215ca8f8f7.wav",
+   "sample_rate": 48000,
+   "sha256": "cecefe96241b371fb9a1ceefc963a17c4e448f4a23834de0758510215ca8f8f7",
+   "source_ids": []
+  },
+  "d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8": {
+   "channels": 2,
+   "codec": "pcm_s16le",
+   "frames": 4800,
+   "lineage": [
+    {
+     "input_hashes": [],
+     "kind": "synthesis",
+     "origin": "fixture",
+     "rights": {
+      "attribution": "",
+      "evidence": [
+       "statement: made for this project"
+      ],
+      "game": "allow",
+      "holder": "Tide Gate team",
+      "license": "Original work, creator authorized",
+      "pack": "allow"
+     },
+     "settings": {},
+     "tools": {
+      "fixture": "1"
+     }
+    }
+   ],
+   "path": "audio/d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8.wav",
+   "sample_rate": 48000,
+   "sha256": "d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8",
+   "source_ids": []
+  },
+  "e79402c852ad1cac4033c9829f8c7f557895d6e9ea6469e8b08771b3a74e5631": {
+   "channels": 2,
+   "codec": "pcm_s16le",
+   "frames": 4800,
+   "lineage": [
+    {
+     "input_hashes": [
+      "d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8",
+      "27de9aabbf6e4c910cdd27d22e47bf5b2ab9fbc23d2e6287388832591dc9a772"
+     ],
+     "kind": "synthesis",
+     "origin": "fixture",
+     "rights": {
+      "attribution": "",
+      "evidence": [
+       "statement: made for this project"
+      ],
+      "game": "allow",
+      "holder": "Tide Gate team",
+      "license": "Original work, creator authorized",
+      "pack": "allow"
+     },
+     "settings": {},
+     "tools": {
+      "fixture": "1"
+     }
+    }
+   ],
+   "path": "audio/e79402c852ad1cac4033c9829f8c7f557895d6e9ea6469e8b08771b3a74e5631.wav",
+   "sample_rate": 48000,
+   "sha256": "e79402c852ad1cac4033c9829f8c7f557895d6e9ea6469e8b08771b3a74e5631",
+   "source_ids": []
+  }
+ },
+ "channels": 2,
+ "codec": "pcm_s16le",
+ "cues": {
+  "game_only_cue": {
+   "asset_id": "27de9aabbf6e4c910cdd27d22e47bf5b2ab9fbc23d2e6287388832591dc9a772",
+   "id": "game_only_cue",
+   "intent": "game_only_cue"
+  },
+  "mix_game_only_cue": {
+   "asset_id": "e79402c852ad1cac4033c9829f8c7f557895d6e9ea6469e8b08771b3a74e5631",
+   "id": "mix_game_only_cue",
+   "intent": "mix_game_only_cue"
+  },
+  "mix_unknown_cue": {
+   "asset_id": "cecefe96241b371fb9a1ceefc963a17c4e448f4a23834de0758510215ca8f8f7",
+   "id": "mix_unknown_cue",
+   "intent": "mix_unknown_cue"
+  },
+  "original_cue": {
+   "asset_id": "d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8",
+   "id": "original_cue",
+   "intent": "original_cue"
+  },
+  "unknown_cue": {
+   "asset_id": "ba3a470088c78b629d41862dadc4f76413a2e4bb58f3cb14b7d0853b4e369503",
+   "id": "unknown_cue",
+   "intent": "unknown_cue"
+  }
+ },
+ "events": {
+  "game_only_event": {
+   "behavior": "one_shot",
+   "bus": "foley",
+   "cooldown_frames": 0,
+   "family": "foley",
+   "gain_db": 0,
+   "id": "game_only_event",
+   "kind": "event",
+   "parameters": {},
+   "polyphony": 4,
+   "priority": 10,
+   "release_frames": 0,
+   "selection": "first",
+   "spatial": false,
+   "takes": [
+    {
+     "cue_id": "game_only_cue",
+     "id": "t0"
+    }
+   ],
+   "version": 1
+  },
+  "mix_game_only_event": {
+   "behavior": "one_shot",
+   "bus": "foley",
+   "cooldown_frames": 0,
+   "family": "foley",
+   "gain_db": 0,
+   "id": "mix_game_only_event",
+   "kind": "event",
+   "parameters": {},
+   "polyphony": 4,
+   "priority": 10,
+   "release_frames": 0,
+   "selection": "first",
+   "spatial": false,
+   "takes": [
+    {
+     "cue_id": "mix_game_only_cue",
+     "id": "t0"
+    }
+   ],
+   "version": 1
+  },
+  "mix_unknown_event": {
+   "behavior": "one_shot",
+   "bus": "foley",
+   "cooldown_frames": 0,
+   "family": "foley",
+   "gain_db": 0,
+   "id": "mix_unknown_event",
+   "kind": "event",
+   "parameters": {},
+   "polyphony": 4,
+   "priority": 10,
+   "release_frames": 0,
+   "selection": "first",
+   "spatial": false,
+   "takes": [
+    {
+     "cue_id": "mix_unknown_cue",
+     "id": "t0"
+    }
+   ],
+   "version": 1
+  },
+  "original_event": {
+   "behavior": "one_shot",
+   "bus": "foley",
+   "cooldown_frames": 0,
+   "family": "foley",
+   "gain_db": 0,
+   "id": "original_event",
+   "kind": "event",
+   "parameters": {},
+   "polyphony": 4,
+   "priority": 10,
+   "release_frames": 0,
+   "selection": "first",
+   "spatial": false,
+   "takes": [
+    {
+     "cue_id": "original_cue",
+     "id": "t0"
+    }
+   ],
+   "version": 1
+  },
+  "unknown_event": {
+   "behavior": "one_shot",
+   "bus": "foley",
+   "cooldown_frames": 0,
+   "family": "foley",
+   "gain_db": 0,
+   "id": "unknown_event",
+   "kind": "event",
+   "parameters": {},
+   "polyphony": 4,
+   "priority": 10,
+   "release_frames": 0,
+   "selection": "first",
+   "spatial": false,
+   "takes": [
+    {
+     "cue_id": "unknown_cue",
+     "id": "t0"
+    }
+   ],
+   "version": 1
+  }
+ },
+ "mix": {
+  "buses": {
+   "foley": {
+    "parent": "master"
+   },
+   "master": {
+    "parent": null
+   },
+   "music": {
+    "parent": "master"
+   }
+  },
+  "kind": "mix",
+  "max_voices": 16,
+  "profiles": {
+   "A": [],
+   "B": []
+  },
+  "spatial": {
+   "max_m": 30,
+   "reference_m": 1
+  },
+  "version": 1
+ },
+ "project_id": "fixture",
+ "sample_rate": 48000,
+ "scenes": {
+  "replay": {
+   "emitters": {
+    "player": [
+     0,
+     0,
+     0
+    ]
+   },
+   "frames": 4800,
+   "id": "replay",
+   "listener": [
+    0,
+    0,
+    0
+   ],
+   "markers": [],
+   "seed": 1,
+   "trace": "traces/replay.json",
+   "trace_sha256": "4803ea92665d9fb3a40bbc6df10cc2870f38141a318eef6b040f653018cf60c2"
+  }
+ },
+ "scores": {},
+ "sources": {
+  "61a6a09d6ae8e68cbe0f34af1a6ea3f7fe298d2c9d0abecebadf939dec16472a": {
+   "channels": 1,
+   "duration_s": 1.0,
+   "frames": 96000,
+   "parents": [],
+   "pitch_hz": null,
+   "provenance": {
+    "input_hashes": [],
+    "kind": "recording",
+    "origin": "fixture",
+    "rights": {
+     "attribution": "",
+     "evidence": [
+      "statement: made for this project"
+     ],
+     "game": "allow",
+     "holder": "Tide Gate team",
+     "license": "Game distribution only; no sample redistribution",
+     "pack": "deny"
+    },
+    "settings": {},
+    "tools": {
+     "fixture": "1"
+    }
+   },
+   "sample_rate": 96000,
+   "source_id": "61a6a09d6ae8e68cbe0f34af1a6ea3f7fe298d2c9d0abecebadf939dec16472a",
+   "tags": [
+    "licensed source"
+   ],
+   "version": 1
+  }
+ },
+ "target": "scene:replay",
+ "use": "review",
+ "version": 1
+}

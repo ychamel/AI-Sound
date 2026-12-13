@@ -1,0 +1,120 @@
+{
+ "assets": {
+  "d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8": {
+   "channels": 2,
+   "codec": "pcm_s16le",
+   "frames": 4800,
+   "lineage": [
+    {
+     "input_hashes": [],
+     "kind": "synthesis",
+     "origin": "fixture",
+     "rights": {
+      "attribution": "",
+      "evidence": [
+       "statement: made for this project"
+      ],
+      "game": "allow",
+      "holder": "Tide Gate team",
+      "license": "Original work, creator authorized",
+      "pack": "allow"
+     },
+     "settings": {},
+     "tools": {
+      "fixture": "1"
+     }
+    }
+   ],
+   "path": "audio/d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8.wav",
+   "sample_rate": 48000,
+   "sha256": "d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8",
+   "source_ids": []
+  }
+ },
+ "channels": 2,
+ "codec": "pcm_s16le",
+ "cues": {
+  "original_cue": {
+   "asset_id": "d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8",
+   "id": "original_cue",
+   "intent": "original_cue"
+  }
+ },
+ "events": {
+  "original_event": {
+   "behavior": "one_shot",
+   "bus": "foley",
+   "cooldown_frames": 0,
+   "family": "foley",
+   "gain_db": 0,
+   "id": "original_event",
+   "kind": "event",
+   "parameters": {},
+   "polyphony": 4,
+   "priority": 10,
+   "release_frames": 0,
+   "selection": "first",
+   "spatial": false,
+   "takes": [
+    {
+     "cue_id": "original_cue",
+     "id": "t0"
+    }
+   ],
+   "version": 1
+  }
+ },
+ "mix": {
+  "buses": {
+   "foley": {
+    "parent": "master"
+   },
+   "master": {
+    "parent": null
+   },
+   "music": {
+    "parent": "master"
+   }
+  },
+  "kind": "mix",
+  "max_voices": 16,
+  "profiles": {
+   "A": [],
+   "B": []
+  },
+  "spatial": {
+   "max_m": 30,
+   "reference_m": 1
+  },
+  "version": 1
+ },
+ "project_id": "fixture",
+ "sample_rate": 48000,
+ "scenes": {
+  "replay": {
+   "emitters": {
+    "player": [
+     0,
+     0,
+     0
+    ]
+   },
+   "frames": 4800,
+   "id": "replay",
+   "listener": [
+    0,
+    0,
+    0
+   ],
+   "markers": [],
+   "seed": 1,
+   "trace": "traces/replay.json",
+   "trace_sha256": "4803ea92665d9fb3a40bbc6df10cc2870f38141a318eef6b040f653018cf60c2"
+  }
+ },
+ "scores": {},
+ "sources": {},
+ "target": "scene:replay",
+ "use": "review",
+ "version": 1
+}

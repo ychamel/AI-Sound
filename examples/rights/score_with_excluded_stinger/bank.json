@@ -1,0 +1,291 @@
+{
+ "assets": {
+  "27de9aabbf6e4c910cdd27d22e47bf5b2ab9fbc23d2e6287388832591dc9a772": {
+   "channels": 2,
+   "codec": "pcm_s16le",
+   "frames": 4800,
+   "lineage": [
+    {
+     "input_hashes": [],
+     "kind": "synthesis",
+     "origin": "fixture",
+     "rights": {
+      "attribution": "",
+      "evidence": [
+       "statement: made for this project"
+      ],
+      "game": "allow",
+      "holder": "Tide Gate team",
+      "license": "Original work, creator authorized",
+      "pack": "allow"
+     },
+     "settings": {},
+     "tools": {
+      "fixture": "1"
+     }
+    }
+   ],
+   "path": "audio/27de9aabbf6e4c910cdd27d22e47bf5b2ab9fbc23d2e6287388832591dc9a772.wav",
+   "sample_rate": 48000,
+   "sha256": "27de9aabbf6e4c910cdd27d22e47bf5b2ab9fbc23d2e6287388832591dc9a772",
+   "source_ids": []
+  },
+  "ba3a470088c78b629d41862dadc4f76413a2e4bb58f3cb14b7d0853b4e369503": {
+   "channels": 2,
+   "codec": "pcm_s16le",
+   "frames": 4800,
+   "lineage": [
+    {
+     "input_hashes": [],
+     "kind": "synthesis",
+     "origin": "fixture",
+     "rights": {
+      "attribution": "",
+      "evidence": [
+       "statement: made for this project"
+      ],
+      "game": "unknown",
+      "holder": "Tide Gate team",
+      "license": "Original work, creator authorized",
+      "pack": "unknown"
+     },
+     "settings": {},
+     "tools": {
+      "fixture": "1"
+     }
+    }
+   ],
+   "path": "audio/ba3a470088c78b629d41862dadc4f76413a2e4bb58f3cb14b7d0853b4e369503.wav",
+   "sample_rate": 48000,
+   "sha256": "ba3a470088c78b629d41862dadc4f76413a2e4bb58f3cb14b7d0853b4e369503",
+   "source_ids": []
+  },
+  "d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8": {
+   "channels": 2,
+   "codec": "pcm_s16le",
+   "frames": 4800,
+   "lineage": [
+    {
+     "input_hashes": [],
+     "kind": "synthesis",
+     "origin": "fixture",
+     "rights": {
+      "attribution": "",
+      "evidence": [
+       "statement: made for this project"
+      ],
+      "game": "allow",
+      "holder": "Tide Gate team",
+      "license": "Original work, creator authorized",
+      "pack": "allow"
+     },
+     "settings": {},
+     "tools": {
+      "fixture": "1"
+     }
+    }
+   ],
+   "path": "audio/d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8.wav",
+   "sample_rate": 48000,
+   "sha256": "d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8",
+   "source_ids": []
+  }
+ },
+ "channels": 2,
+ "codec": "pcm_s16le",
+ "cues": {
+  "original_cue": {
+   "asset_id": "d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8",
+   "id": "original_cue",
+   "intent": "original_cue"
+  },
+  "stem_cue": {
+   "asset_id": "27de9aabbf6e4c910cdd27d22e47bf5b2ab9fbc23d2e6287388832591dc9a772",
+   "id": "stem_cue",
+   "intent": "stem_cue"
+  },
+  "stinger_cue": {
+   "asset_id": "ba3a470088c78b629d41862dadc4f76413a2e4bb58f3cb14b7d0853b4e369503",
+   "id": "stinger_cue",
+   "intent": "stinger_cue"
+  }
+ },
+ "events": {
+  "original_event": {
+   "behavior": "one_shot",
+   "bus": "foley",
+   "cooldown_frames": 0,
+   "family": "foley",
+   "gain_db": 0,
+   "id": "original_event",
+   "kind": "event",
+   "parameters": {},
+   "polyphony": 4,
+   "priority": 10,
+   "release_frames": 0,
+   "selection": "first",
+   "spatial": false,
+   "takes": [
+    {
+     "cue_id": "original_cue",
+     "id": "t0"
+    }
+   ],
+   "version": 1
+  },
+  "stem_event": {
+   "behavior": "one_shot",
+   "bus": "foley",
+   "cooldown_frames": 0,
+   "family": "foley",
+   "gain_db": 0,
+   "id": "stem_event",
+   "kind": "event",
+   "parameters": {},
+   "polyphony": 4,
+   "priority": 10,
+   "release_frames": 0,
+   "selection": "first",
+   "spatial": false,
+   "takes": [
+    {
+     "cue_id": "stem_cue",
+     "id": "t0"
+    }
+   ],
+   "version": 1
+  },
+  "stinger_event": {
+   "behavior": "one_shot",
+   "bus": "foley",
+   "cooldown_frames": 0,
+   "family": "foley",
+   "gain_db": 0,
+   "id": "stinger_event",
+   "kind": "event",
+   "parameters": {},
+   "polyphony": 4,
+   "priority": 10,
+   "release_frames": 0,
+   "selection": "first",
+   "spatial": false,
+   "takes": [
+    {
+     "cue_id": "stinger_cue",
+     "id": "t0"
+    }
+   ],
+   "version": 1
+  }
+ },
+ "mix": {
+  "buses": {
+   "foley": {
+    "parent": "master"
+   },
+   "master": {
+    "parent": null
+   },
+   "music": {
+    "parent": "master"
+   }
+  },
+  "kind": "mix",
+  "max_voices": 16,
+  "profiles": {
+   "A": [],
+   "B": []
+  },
+  "spatial": {
+   "max_m": 30,
+   "reference_m": 1
+  },
+  "version": 1
+ },
+ "project_id": "fixture",
+ "sample_rate": 48000,
+ "scenes": {
+  "replay": {
+   "emitters": {
+    "player": [
+     0,
+     0,
+     0
+    ]
+   },
+   "frames": 4800,
+   "id": "replay",
+   "listener": [
+    0,
+    0,
+    0
+   ],
+   "markers": [],
+   "music": {
+    "level": 0,
+    "score_id": "score",
+    "section": "shore"
+   },
+   "seed": 1,
+   "trace": "traces/replay.json",
+   "trace_sha256": "166fd273b70634b59af2f1c498f592c3480ae9e58069043cdf53f13733541cd2"
+  }
+ },
+ "scores": {
+  "score": {
+   "bars": [
+    0,
+    4800
+   ],
+   "beats": [
+    0,
+    4800
+   ],
+   "fade_frames": 0,
+   "frames": 4800,
+   "id": "score",
+   "level_quantize": "bar",
+   "meter": [
+    4,
+    4
+   ],
+   "ppq": 960,
+   "sections": [
+    {
+     "end_frame": 4800,
+     "id": "shore",
+     "loop": true,
+     "start_frame": 0
+    }
+   ],
+   "stems": {
+    "bed": {
+     "asset_id": "27de9aabbf6e4c910cdd27d22e47bf5b2ab9fbc23d2e6287388832591dc9a772",
+     "bus": "music",
+     "gain_db": 0,
+     "min_level": 0
+    }
+   },
+   "tempo": [
+    {
+     "bpm": 96,
+     "frame": 0,
+     "tick": 0
+    }
+   ],
+   "transitions": [
+    {
+     "fade_frames": 0,
+     "from": "shore",
+     "quantize": "bar",
+     "stinger_event_id": "stinger_event",
+     "to": "shore"
+    }
+   ]
+  }
+ },
+ "sources": {},
+ "target": "scene:replay",
+ "use": "review",
+ "version": 1
+}

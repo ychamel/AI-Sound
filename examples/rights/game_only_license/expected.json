@@ -1,0 +1,40 @@
+{
+  "game": {
+    "assets": [
+      "licensed_cue",
+      "original"
+    ],
+    "events": [
+      "licensed_event",
+      "original_event"
+    ],
+    "excluded": {},
+    "incomplete_scenes": [],
+    "scenes": [
+      "replay"
+    ],
+    "scores": []
+  },
+  "names": {
+    "licensed_cue": "27de9aabbf6e4c910cdd27d22e47bf5b2ab9fbc23d2e6287388832591dc9a772",
+    "original": "d3184135875562d832a6a9efb9074ca1ff4a09187123b9cce1461ab540a92eb8"
+  },
+  "pack": {
+    "assets": [
+      "original"
+    ],
+    "events": [
+      "original_event"
+    ],
+    "excluded": {
+      "licensed_cue": "RIGHTS_DENY"
+    },
+    "incomplete_scenes": [
+      "replay"
+    ],
+    "scenes": [
+      "replay"
+    ],
+    "scores": []
+  }
+}
