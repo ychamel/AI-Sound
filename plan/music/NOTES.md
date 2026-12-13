@@ -1,6 +1,6 @@
 # Music workstream notes (keep current)
 
-State: W1 merged (T1 clock, T2 instruments, T3 transport; 141 tests green). W2 dispatched: T4 validate+compile, T5 render. Next: T6 example+bake, T7 docs.
+State: W1+W2 merged (T1-T5; tests/music 201 pass, only T6 example tests red). T6 (mus-t6-example, codex mid) dispatched from 094bb0b. Next: merge T6, dispatch T7 docs, AC4 evidence run, listening review, WORKSTREAM_DONE.
 
 Next: on APPROVED spawn T1, T2, T3 (worktree: true), merge each after its tests pass, then T4+T5, T6, T7.
 
