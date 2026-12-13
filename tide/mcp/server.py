@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import traceback
-from typing import TextIO
+from typing import Any, TextIO
 
 from tide.mcp.protocol import handle_message
 
@@ -16,6 +16,7 @@ def _reject_json_constant(value: str) -> None:
 def serve(stdin: TextIO, stdout: TextIO, stderr: TextIO) -> int:
     """Read and answer one JSON-RPC message per line until standard input closes."""
     for line in stdin:
+        response: dict[str, Any] | None
         try:
             message = json.loads(line, parse_constant=_reject_json_constant)
         except ValueError:
@@ -36,9 +37,7 @@ def serve(stdin: TextIO, stdout: TextIO, stderr: TextIO) -> int:
                     "error": {"code": -32603, "message": "Internal error"},
                 }
         if response is not None:
-            serialized = json.dumps(
-                response, separators=(",", ":"), ensure_ascii=False
-            )
+            serialized = json.dumps(response, separators=(",", ":"), ensure_ascii=False)
             stdout.write(serialized)
             stdout.write("\n")
             stdout.flush()

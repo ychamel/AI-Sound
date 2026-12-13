@@ -185,9 +185,12 @@ def test_manifest_hashes_audio_and_refreshes_only_after_a_wav_changes(
         assert [variant["profile"] for variant in manifest["variants"]] == ["A", "B"]
         assert manifest["has_diagnostics"] is False
         assert manifest["has_metrics"] is False
-        assert manifest["revision"] == digest(
-            {key: value for key, value in manifest.items() if key != "revision"}
-        )[:12]
+        assert (
+            manifest["revision"]
+            == digest(
+                {key: value for key, value in manifest.items() if key != "revision"}
+            )[:12]
+        )
 
         for variant in manifest["variants"]:
             slot = variant["slot"]
@@ -201,7 +204,9 @@ def test_manifest_hashes_audio_and_refreshes_only_after_a_wav_changes(
             for layer, entry in variant["layers"].items():
                 path = review.parent / f"{variant['profile']}/{layer}.wav"
                 assert entry["sha256"] == _sha256(path)
-                layer_query = urllib.parse.parse_qs(urllib.parse.urlsplit(entry["url"]).query)
+                layer_query = urllib.parse.parse_qs(
+                    urllib.parse.urlsplit(entry["url"]).query
+                )
                 assert layer_query["v"] == [entry["sha256"][:12]]
 
         _, _, stable = _json_request(server, "/api/manifest")

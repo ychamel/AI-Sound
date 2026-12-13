@@ -10,8 +10,8 @@ from pathlib import Path
 from typing import Any
 
 import pytest
-
 from conftest import DRIVER, ROOT
+
 from tide import __version__
 from tide.mcp import protocol
 from tide.mcp.protocol import handle_message
@@ -167,7 +167,7 @@ def test_exception_in_tool_handler_becomes_internal_error(
 def test_serve_keeps_running_after_malformed_line_and_emits_only_json() -> None:
     stdin = StringIO(
         '{"jsonrpc":"2.0","method":"ping","id":1}\n'
-        '{malformed json}\n'
+        "{malformed json}\n"
         '{"jsonrpc":"2.0","method":"ping","id":NaN}\n'
         '{"jsonrpc":"2.0","method":"notifications/initialized"}\n'
         '{"jsonrpc":"2.0","method":"ping","id":2}\n'
@@ -199,8 +199,7 @@ def test_driver_subprocess_serves_json_rpc_until_eof(fake_libs: None) -> None:
         rpc("tools/call", {"name": "health", "arguments": {}}, request_id=4),
     ]
     payload = (
-        "\n".join(json.dumps(message) for message in messages)
-        + "\n{malformed json}\n"
+        "\n".join(json.dumps(message) for message in messages) + "\n{malformed json}\n"
     )
     completed = subprocess.run(
         [sys.executable, str(DRIVER), "mcp"],

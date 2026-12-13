@@ -11,10 +11,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[1])]
 
-import fakelib  # noqa: E402
+import fakelib
 
 fakelib.install()
 
-from tide.__main__ import main  # noqa: E402
+from tide.__main__ import main
 
 raise SystemExit(main(sys.argv[1:]))

@@ -47,11 +47,19 @@ def project(tmp_path: Path) -> Path:
     """A minimal project directory the fake core accepts."""
     root = tmp_path / "proj"
     root.mkdir()
-    (root / "palette.json").write_text(json.dumps({"version": 1, "kind": "palette", "id": "demo"}), encoding="utf-8")
+    (root / "palette.json").write_text(
+        json.dumps({"version": 1, "kind": "palette", "id": "demo"}), encoding="utf-8"
+    )
     return root
 
 
 def run_driver(*argv: str, cwd: Path | None = None) -> subprocess.CompletedProcess[str]:
     """Run `python tests/tools/driver.py argv…` with the fakes installed."""
-    return subprocess.run([sys.executable, str(DRIVER), *argv], capture_output=True, text=True,
-                          cwd=cwd or ROOT, timeout=60, check=False)
+    return subprocess.run(
+        [sys.executable, str(DRIVER), *argv],
+        capture_output=True,
+        text=True,
+        cwd=cwd or ROOT,
+        timeout=60,
+        check=False,
+    )

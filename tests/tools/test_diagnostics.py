@@ -25,7 +25,9 @@ def _write_wav(path: Path, samples: np.ndarray) -> None:
         wav.writeframes(np.asarray(samples, dtype="<i2").tobytes())
 
 
-def _write_review(directory: Path, layers: dict[str, np.ndarray], mix: np.ndarray) -> Path:
+def _write_review(
+    directory: Path, layers: dict[str, np.ndarray], mix: np.ndarray
+) -> Path:
     review_dir = directory / "review"
     files_dir = review_dir / "audio"
     profile = {"mix": "audio/mix.wav", "layers": {}}
@@ -57,13 +59,21 @@ def _png_bytes(path: Path) -> tuple[tuple[int, int], bytes]:
     compressed = bytearray()
     while position < len(data):
         size = struct.unpack_from(">I", data, position)[0]
-        kind = data[position + 4:position + 8]
-        payload = data[position + 8:position + 8 + size]
+        kind = data[position + 4 : position + 8]
+        payload = data[position + 8 : position + 8 + size]
         crc = struct.unpack_from(">I", data, position + 8 + size)[0]
         assert zlib.crc32(kind + payload) & 0xFFFFFFFF == crc
         if kind == b"IHDR":
-            width, height, depth, color_type, compression, filtering, interlace = struct.unpack(">IIBBBBB", payload)
-            assert (depth, color_type, compression, filtering, interlace) == (8, 2, 0, 0, 0)
+            width, height, depth, color_type, compression, filtering, interlace = (
+                struct.unpack(">IIBBBBB", payload)
+            )
+            assert (depth, color_type, compression, filtering, interlace) == (
+                8,
+                2,
+                0,
+                0,
+                0,
+            )
         elif kind == b"IDAT":
             compressed.extend(payload)
         position += size + 12
@@ -87,7 +97,9 @@ def _signals(frames: int = 9_600) -> tuple[dict[str, np.ndarray], np.ndarray]:
     return layers, np.zeros((frames, 2), dtype=np.int16)
 
 
-def test_review_diagnostics_cover_three_layers_and_are_deterministic(tmp_path: Path) -> None:
+def test_review_diagnostics_cover_three_layers_and_are_deterministic(
+    tmp_path: Path,
+) -> None:
     layers, mix = _signals()
     review = _write_review(tmp_path, layers, mix)
 
@@ -104,7 +116,10 @@ def test_review_diagnostics_cover_three_layers_and_are_deterministic(tmp_path: P
 
     score = result["entries"]["A.score"]
     assert score["file"] == "audio/score.wav"
-    assert score["sha256"] == hashlib.sha256((review.parent / score["file"]).read_bytes()).hexdigest()
+    assert (
+        score["sha256"]
+        == hashlib.sha256((review.parent / score["file"]).read_bytes()).hexdigest()
+    )
     assert score["frames"] == 9_600
     assert score["sample_rate"] == 48_000
     assert len(score["waveform"]["columns"]) == 8
@@ -113,16 +128,34 @@ def test_review_diagnostics_cover_three_layers_and_are_deterministic(tmp_path: P
     assert score["spectrogram"]["window"] == "hann"
     assert abs(score["spectrogram"]["dominant_hz"] - 1_000) <= 48_000 / 2_048
     assert abs(score["spectrogram"]["centroid_hz"] - 1_000) < 30
-    assert all(value is not None and abs(value - 1.0) < 1e-6 for value in score["phase"]["correlation"])
-    assert all(value is not None and abs(value + 1.0) < 1e-6 for value in result["entries"]["A.ambience"]["phase"]["correlation"])
-    assert all(value is not None and abs(value) < 0.05 for value in result["entries"]["A.pulse"]["phase"]["correlation"])
-    assert all(value is None for value in result["entries"]["A.mix"]["phase"]["correlation"])
+    assert all(
+        value is not None and abs(value - 1.0) < 1e-6
+        for value in score["phase"]["correlation"]
+    )
+    assert all(
+        value is not None and abs(value + 1.0) < 1e-6
+        for value in result["entries"]["A.ambience"]["phase"]["correlation"]
+    )
+    assert all(
+        value is not None and abs(value) < 0.05
+        for value in result["entries"]["A.pulse"]["phase"]["correlation"]
+    )
+    assert all(
+        value is None for value in result["entries"]["A.mix"]["phase"]["correlation"]
+    )
     assert score["units"]["waveform"] == "full_scale_amplitude_fraction"
     assert score["units"]["spectrogram"] == "dBFS"
     assert score["units"]["correlation"] == "dimensionless"
 
-    image_paths = [result_path.parent / entry[field]["image"] for entry in result["entries"].values() for field in ("spectrogram", "phase")]
-    image_paths.extend(result_path.parent / entry["waveform"]["image"] for entry in result["entries"].values())
+    image_paths = [
+        result_path.parent / entry[field]["image"]
+        for entry in result["entries"].values()
+        for field in ("spectrogram", "phase")
+    ]
+    image_paths.extend(
+        result_path.parent / entry["waveform"]["image"]
+        for entry in result["entries"].values()
+    )
     assert len(image_paths) == 12
     for path in image_paths:
         size, _ = _png_bytes(path)
@@ -153,5 +186,10 @@ def test_waveform_columns_preserve_ramp_extrema(tmp_path: Path) -> None:
     observed = result["entries"]["A.score"]["waveform"]["columns"]
     expected = []
     for indices in np.array_split(np.arange(len(ramp)), 4):
-        expected.append([round(int(ramp[indices].min()) / 32768, 4), round(int(ramp[indices].max()) / 32768, 4)])
+        expected.append(
+            [
+                round(int(ramp[indices].min()) / 32768, 4),
+                round(int(ramp[indices].max()) / 32768, 4),
+            ]
+        )
     assert observed == expected

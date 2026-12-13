@@ -5,7 +5,6 @@ from __future__ import annotations
 import argparse
 import json
 import math
-import sys
 from typing import Any
 
 from tide.ops.envelope import failure
@@ -105,7 +104,9 @@ def _add_schema_argument(
             help=f"Set {key.replace('_', '-')} to false.",
         )
     elif field_type == "array":
-        parser.add_argument(option, dest=key, action="append", metavar="VALUE", help=help_text)
+        parser.add_argument(
+            option, dest=key, action="append", metavar="VALUE", help=help_text
+        )
     else:
         parser.add_argument(option, dest=key, metavar="VALUE", help=help_text)
 

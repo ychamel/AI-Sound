@@ -25,7 +25,12 @@ _VIRIDIS_STOPS = np.array(
 
 
 def _chunk(kind: bytes, payload: bytes) -> bytes:
-    return struct.pack(">I", len(payload)) + kind + payload + struct.pack(">I", zlib.crc32(kind + payload) & 0xFFFFFFFF)
+    return (
+        struct.pack(">I", len(payload))
+        + kind
+        + payload
+        + struct.pack(">I", zlib.crc32(kind + payload) & 0xFFFFFFFF)
+    )
 
 
 def write_png(path: Path, rgb: np.ndarray) -> None:
@@ -38,7 +43,12 @@ def write_png(path: Path, rgb: np.ndarray) -> None:
         raise ValueError("PNG dimensions must be positive")
     rows = b"".join(b"\x00" + image[row].tobytes() for row in range(height))
     header = struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0)
-    payload = _PNG_SIGNATURE + _chunk(b"IHDR", header) + _chunk(b"IDAT", zlib.compress(rows, level=9)) + _chunk(b"IEND", b"")
+    payload = (
+        _PNG_SIGNATURE
+        + _chunk(b"IHDR", header)
+        + _chunk(b"IDAT", zlib.compress(rows, level=9))
+        + _chunk(b"IEND", b"")
+    )
     output = Path(path)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(payload)
@@ -69,5 +79,7 @@ def viridis_like(values01: np.ndarray) -> np.ndarray:
 
 def grey(values01: np.ndarray) -> np.ndarray:
     """Map normalized values to equal red, green and blue intensities."""
-    intensity = np.rint(np.clip(np.asarray(values01, dtype=np.float64), 0.0, 1.0) * 255).astype(np.uint8)
+    intensity = np.rint(
+        np.clip(np.asarray(values01, dtype=np.float64), 0.0, 1.0) * 255
+    ).astype(np.uint8)
     return np.repeat(intensity[..., np.newaxis], 3, axis=-1)

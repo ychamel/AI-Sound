@@ -9,8 +9,8 @@ from threading import Event
 from typing import Any, NoReturn
 
 import pytest
-
 from fixtures import make_replay_review, pulse_stem, write_wave
+
 from tide.common.constants import SAMPLE_RATE
 from tide.common.wav import read_wav, write_wav
 from tide.review.server import start
@@ -61,9 +61,16 @@ def _blocked(reason: str) -> NoReturn:
 
 
 def _browser(url: str, script: str, *options: str) -> dict[str, Any]:
-    command = [str(RUNNER), url, str(SCRIPTS / script), "--viewport", "390x844", *options]
+    command = [
+        str(RUNNER),
+        url,
+        str(SCRIPTS / script),
+        "--viewport",
+        "390x844",
+        *options,
+    ]
     try:
-        run = subprocess.run(command, capture_output=True, text=True, timeout=60)
+        run = subprocess.run(command, check=False, capture_output=True, text=True, timeout=60)
     except (OSError, subprocess.TimeoutExpired) as exc:
         _blocked(str(exc))
     if not run.stdout.strip() and run.returncode:

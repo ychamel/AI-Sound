@@ -229,9 +229,7 @@ def test_bad_json_and_missing_required_fields_are_operation_errors(
 
 
 def test_json_cannot_be_combined_with_operation_flags(project: Path) -> None:
-    result = run_driver(
-        "validate", "--json", "{}", "--project", str(project)
-    )
+    result = run_driver("validate", "--json", "{}", "--project", str(project))
     assert result.returncode == 1
     assert json.loads(result.stdout)["error"]["code"] == "INVALID_INPUT"
 
@@ -301,5 +299,3 @@ def test_serve_prints_url_serves_manifest_and_stops_on_sigterm(tmp_path: Path) -
         if process.poll() is None:
             process.terminate()
             process.wait(timeout=5)
-
-
