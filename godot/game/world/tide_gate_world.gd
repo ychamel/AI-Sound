@@ -37,7 +37,7 @@ func _ready() -> void:
 	_build_camera()
 
 
-## Returns stone for z=3..-18, wet_wood for z=-18..-32, and inside for z=-33..-57.
+## Maps the stone-to-wood boundary at z=-18; the boundary itself remains stone.
 ## The walkable x spans are 2.3 m either side on the causeway and 4.0 m inside.
 func surface_at(pos: Vector3) -> String:
 	var lateral_distance := absf(pos.x)
@@ -56,7 +56,7 @@ func _build_materials() -> void:
 		Color("#92968a"), Color("#747e7d"), Color("#858c83")
 	]
 	var wood_colors: Array[Color] = [
-		Color("#314b49"), Color("#3a5753"), Color("#294542"), Color("#405b56")
+		Color("#203e3c"), Color("#294643"), Color("#183835"), Color("#304c48")
 	]
 	var inside_colors: Array[Color] = [
 		Color("#aa8c69"), Color("#b79b75"), Color("#957958"),
@@ -65,7 +65,7 @@ func _build_materials() -> void:
 	for color: Color in stone_colors:
 		_stone_materials.append(_material(color, 0.62, 0.04))
 	for color: Color in wood_colors:
-		_wood_materials.append(_material(color, 0.27, 0.12))
+		_wood_materials.append(_material(color, 0.18, 0.16))
 	for color: Color in inside_colors:
 		_inside_materials.append(_material(color, 0.72, 0.02))
 	_bollard_material = _material(Color("#344b4a"), 0.52, 0.16)
@@ -156,19 +156,45 @@ func _build_causeway() -> void:
 				var mineral_length := _random.randf_range(0.24, 0.62)
 				_box(self, "SaltVein_%02d_%d" % [row, column], Vector3(0.025, 0.012, mineral_length), Vector3(center_x + _random.randf_range(-0.68, 0.68), 0.0, center_z + _random.randf_range(-0.32, 0.32)), _salt_material, "stone", _random.randf_range(-0.5, 0.5))
 
-	for row: int in range(14):
-		var center_z := -18.5 - float(row)
+	for segment: int in range(5):
+		var center_z := -19.4 - float(segment) * 2.8
 		for column: int in range(5):
 			var center_x := -1.72 + float(column) * 0.86
-			var plank := _box(self, "WetPlank_%02d_%d" % [row, column], Vector3(0.82, 0.2, 0.96), Vector3(center_x, -0.1, center_z), _wood_materials[_random.randi_range(0, _wood_materials.size() - 1)], "wet_wood")
-			plank.rotation.y = _random.randf_range(-0.008, 0.008)
-			for end_sign: int in [-1, 1]:
-				_sphere(self, "PlankNail_%02d_%d_%d" % [row, column, end_sign], 0.033, Vector3(center_x - 0.31, 0.013, center_z + float(end_sign) * 0.34), _bronze_material, Vector3(1.0, 0.45, 1.0))
-			if column == 0:
-				_box(self, "BoardSeam_%02d" % row, Vector3(0.035, 0.026, 0.78), Vector3(-2.12, -0.005, center_z), _wet_wood_material, "wet_wood")
+			var plank_material := _wood_materials[
+				_random.randi_range(0, _wood_materials.size() - 1)
+			]
+			_box(
+				self,
+				"WetPlank_%02d_%d" % [segment, column],
+				Vector3(0.82, 0.2, 2.74),
+				Vector3(center_x, -0.1, center_z),
+				plank_material,
+				"wet_wood"
+			)
+			for edge: int in range(2):
+				var edge_sign := -1.0 if edge == 0 else 1.0
+				for end: int in range(2):
+					var end_sign := -1.0 if end == 0 else 1.0
+					_sphere(
+						self,
+						"PlankNail_%02d_%d_%d_%d" % [segment, column, edge, end],
+						0.033,
+						Vector3(center_x + edge_sign * 0.3, 0.013, center_z + end_sign * 1.18),
+						_bronze_material,
+						Vector3(1.0, 0.45, 1.0)
+					)
+	for joint: int in range(1, 5):
+		_box(
+			self,
+			"BoardExpansionJoint%d" % joint,
+			Vector3(4.34, 0.025, 0.075),
+			Vector3(0.0, 0.003, -18.0 - float(joint) * 2.8),
+			_wet_wood_material,
+			"wet_wood"
+		)
 
 	var boundary := _material(Color("#d3b27c"), 0.38, 0.36)
-	_box(self, "SurfaceBoundaryInlay", Vector3(4.5, 0.035, 0.09), Vector3(0.0, 0.013, STONE_END_Z), boundary, "stone")
+	_box(self, "SurfaceBoundaryInlay", Vector3(4.5, 0.035, 0.16), Vector3(0.0, 0.013, STONE_END_Z), boundary, "stone")
 	for stud: int in range(9):
 		_sphere(self, "BoundaryStud%d" % stud, 0.055, Vector3(-2.0 + float(stud) * 0.5, 0.045, STONE_END_Z), boundary, Vector3(1.0, 0.55, 1.0))
 
@@ -196,14 +222,22 @@ func _build_gate() -> void:
 	var arch_radius := 2.52
 	var spring_y := 4.62
 	var arch_rise := 2.2
-	for block_index: int in range(13):
-		var angle := PI * float(block_index) / 12.0
+	var arch_blocks := 15
+	var keystone_index := int((arch_blocks - 1) / 2)
+	for block_index: int in range(arch_blocks):
+		var angle := PI * float(block_index) / float(arch_blocks - 1)
 		var x := -arch_radius * cos(angle)
 		var y := spring_y + arch_rise * sin(angle)
 		var block_material := light_stone if block_index % 3 == 0 else limestone
-		var voussoir := _box(gate, "ArchStone%02d" % block_index, Vector3(0.72, 0.66, 1.0), Vector3(x, y, 0.0), block_material)
-		voussoir.rotation.z = angle
-		if block_index == 6:
+		var voussoir := _box(
+			gate,
+			"ArchStone%02d" % block_index,
+			Vector3(0.58, 0.72, 1.0),
+			Vector3(x, y, 0.0),
+			block_material
+		)
+		voussoir.rotation.z = atan2(arch_rise * cos(angle), arch_radius * sin(angle))
+		if block_index == keystone_index:
 			_box(gate, "KeystoneFace", Vector3(0.44, 0.78, 0.12), Vector3(0.0, y - 0.02, 0.57), _bronze_material, "", 0.0)
 
 	var door := TideGateDoor.new()
@@ -417,7 +451,7 @@ func _build_camera() -> void:
 	camera.far = 180.0
 	camera.position = Vector3(0.0, 2.85, 4.2)
 	add_child(camera)
-	camera.look_at(Vector3(0.0, 3.1, -27.0), Vector3.UP)
+	camera.look_at(Vector3(0.0, 0.15, -28.0), Vector3.UP)
 	camera.current = true
 
 
