@@ -1,0 +1,9 @@
+{
+  "name": "md-check-tools",
+  "private": true,
+  "description": "Pinned Markdown checkers for the md-check tool; installed into $MH_TOOL_DATA/md-check, never into a project.",
+  "dependencies": {
+    "markdownlint-cli2": "0.24.2",
+    "prettier": "3.10.2"
+  }
+}
