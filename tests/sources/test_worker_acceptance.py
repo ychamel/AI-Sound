@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import socket as socketlib
-import tempfile
 import threading
 import time
 from pathlib import Path
@@ -11,11 +10,12 @@ from pathlib import Path
 import numpy as np
 import pytest
 from conftest import metadata
+from wavs import tone
 from fakes import FakeBackend
 from tide_inference.server import WorkerServer
 
 from tide.common import TideError
-from tide.store import ingest, read_native, record, search
+from tide.store import ingest, ingest_audio, lineage, read_native, record, search
 from tide.worker import request
 from tide.worker.protocol import decode, encode
 
@@ -23,19 +23,15 @@ DONE = ("cancelled", "succeeded", "failed")
 
 
 @pytest.fixture
-def served(project):
-    sock_dir = Path(tempfile.mkdtemp(prefix="tw"))  # Unix socket paths are limited to ~100 bytes
-    sock = sock_dir / "w.sock"
+def served(project, monkeypatch):
+    monkeypatch.chdir(project.parent)  # a short relative socket path avoids the AF_UNIX length limit
     backend = FakeBackend()
-    server = WorkerServer(backend, sock)
+    server = WorkerServer(backend, Path("w.sock"))
     server.start()
     try:
-        yield server, backend, str(sock), project
+        yield server, backend, "w.sock", project
     finally:
         server.stop()
-        for leftover in sock_dir.glob("*"):
-            leftover.unlink()
-        sock_dir.rmdir()
 
 
 def submit(sock, project, **over):
@@ -168,9 +164,42 @@ def test_model_failure_is_a_failed_job_and_the_worker_survives(served):
     assert wait_for(sock, submit(sock, project, prompt="fine")["job_id"])["state"] == "succeeded"
 
 
-def test_conditioning_source_is_read_from_the_store(served, make_wav):
+def test_conditioned_take_keeps_its_ancestors(served, make_wav):
     _, _, sock, project = served
-    cond = ingest(project, make_wav("cond.wav"), metadata(tags=["seed-audio"]))["source_id"]
+    root = ingest(project, make_wav("root.wav", audio=tone(48000, 0.2, 200)), metadata())["source_id"]
+    cond = ingest(project, make_wav("cond.wav"), metadata(tags=["seed-audio"], parents=[root]))["source_id"]
     done = wait_for(sock, submit(sock, project, conditioning_id=cond, settings={"init_noise_level": 0.9})["job_id"])
     assert done["state"] == "succeeded"
-    assert cond in record(project, done["source_id"])["provenance"]["input_hashes"]
+    rec = record(project, done["source_id"])
+    assert cond in rec["provenance"]["input_hashes"] and rec["parents"] == [cond]
+    assert {root, cond, done["source_id"]} == set(lineage(project, [done["source_id"]]))
+
+
+def test_cancel_crossing_promotion_never_reports_completion_of_cancelled_work(project, monkeypatch):
+    monkeypatch.chdir(project.parent)
+    entered, release = threading.Event(), threading.Event()
+    promoted: list[str] = []
+
+    def slow_promote(project_dir, rate, audio, meta):
+        entered.set()
+        release.wait(5)
+        rec = ingest_audio(project_dir, rate, audio, meta)
+        promoted.append(rec["source_id"])
+        return rec
+
+    server = WorkerServer(FakeBackend(), Path("p.sock"), promote=slow_promote)
+    server.start()
+    try:
+        job = submit("p.sock", project)
+        assert entered.wait(5)
+        after_cancel = request("cancel", {"job_id": job["job_id"]}, socket="p.sock")
+        release.set()
+        final = wait_for("p.sock", job["job_id"])
+        if final["state"] == "cancelled":
+            assert not promoted and "source_id" not in final
+            assert not (project / "sources").exists() or not list((project / "sources").glob("*"))
+        else:  # the commit point was already passed: the cancel is honestly a no-op
+            assert final["state"] == "succeeded" and promoted == [final["source_id"]]
+            assert after_cancel["state"] in ("running", "succeeded")
+    finally:
+        server.stop()

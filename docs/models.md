@@ -40,9 +40,9 @@ Sources: [Stability announcement](https://stability.ai/news-updates/meet-stable-
 | `stable-audio-3-medium-base` | `c397d9a6912dc8b1f71a80e7b9673f4d307e7f8c` | public | medium | base |
 | Large (2.7B) | n/a | **API only**, not open weights | 2.7B | out of scope (cloud fallback is prohibited) |
 
-* Unauthenticated request to a gated post-trained file returned HTTP 401 (verified). This machine has no HF
-  credentials and none were looked for. Therefore **post-trained models are inaccessible to us until the owner accepts
-  the terms and supplies a token**; the public `*-base` repos are accessible now. They are described as base models intended for
+* An anonymous request to a gated post-trained file returned HTTP 401 (verified). We did not look for or use any
+  Hugging Face credentials, so whether the owner's account has accepted the terms is **unknown**. The gated repos need
+  an authenticated account that accepted the terms; the public `*-base` repos are accessible anonymously now. They are described as base models intended for
   fine-tuning, so audio quality and speed (50 steps, CFG) differ from the post-trained models and must be judged by listening.
 * Code: MIT. Weights: **Stability AI Community License** plus **Gemma Terms of Use** for the bundled T5Gemma text encoder
   (`t5gemma-b-b-ul2`, use restrictions in Gemma Terms §3.2). Each repo ships `LICENSE.md`, `LICENSE_GEMMA.md`, `NOTICE`.
@@ -99,6 +99,6 @@ representative query set, with and without CLAP, are recorded in [sources.md](so
 ## Open items
 
 1. GPU unavailable: cold/warm latency, peak VRAM, the audible quality of dry, sustained and musical takes are all **OPEN**.
-2. Post-trained model access needs the owner to accept terms and provide a token.
+2. Post-trained model access needs an account that accepted the terms and a token; its state is unknown to us.
 3. Whether the owner qualifies under the Community License and accepts Gemma terms is an owner attestation.
 4. The small-model parameter count differs between the card (0.6B) and README (433M).

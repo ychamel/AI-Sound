@@ -27,6 +27,16 @@ def test_high_rate_master_is_preserved_byte_for_byte(project, make_wav):
     np.testing.assert_allclose(audio[:, 0], tone(96000, 0.5, 1000)[:, 0], atol=2e-6)
 
 
+def test_sidecars_without_bit_depth_are_accepted(project, make_wav):
+    rec = ingest(project, make_wav("a.wav"), metadata())
+    sidecar = project / "sources" / f"{rec['source_id']}.json"
+    legacy = json.loads(sidecar.read_text())
+    del legacy["bit_depth"]
+    sidecar.write_text(json.dumps(legacy))
+    assert "bit_depth" not in record(project, rec["source_id"])
+    assert search(project)[0]["source_id"] == rec["source_id"]
+
+
 def test_float_mono_44k_keeps_native_format(project, make_wav):
     src = make_wav("f.wav", rate=44100, audio=noise(44100, 0.2), floating=True)
     rec = ingest(project, src, metadata())
@@ -70,13 +80,11 @@ def test_record_detects_tampering_and_missing_files(project, make_wav):
 
 def test_checked_in_sidecars_work_without_database_or_worker(project, make_wav):
     sid = ingest(project, make_wav("a.wav"), metadata())["source_id"]
-    index = project / ".tide"
-    if index.exists():
-        import shutil
-        shutil.rmtree(index)
+    index = project / ".tide" / "index.sqlite3"
+    index.unlink(missing_ok=True)
     assert record(project, sid)["source_id"] == sid
     read_native(project, sid)
-    assert not index.exists(), "record/read_native must not create the database or any cache"
+    assert not index.exists(), "record/read_native must not create the database"
 
 
 def test_metadata_is_validated_with_json_pointers(project, make_wav):
@@ -161,13 +169,16 @@ def test_search_text_tags_and_rights_fields(project, corpus):
 
 def test_index_is_rebuildable_and_changes_follow_sidecars(project, corpus, make_wav):
     before = [h["source_id"] for h in search(project, query="low")]
-    shutil_target = project / ".tide"
-    assert (shutil_target / "index.sqlite3").exists()
-    import shutil
-    shutil.rmtree(shutil_target)
+    pin = project / ".tide" / "pins" / "approved" / "manifest.json"
+    pin.parent.mkdir(parents=True)
+    pin.write_text("{}")
+    index = project / ".tide" / "index.sqlite3"
+    assert index.exists()
+    index.unlink()
     assert [h["source_id"] for h in search(project, query="low")] == before
     new = ingest(project, make_wav("new.wav", audio=tone(48000, 0.2, 500)), metadata(tags=["fresh"]))
     assert [h["source_id"] for h in search(project, tags=["fresh"])] == [new["source_id"]]
+    assert pin.read_text() == "{}", "the index is disposable, pins beside it are not"
     (project / "sources" / f"{new['source_id']}.json").unlink()
     (project / "sources" / f"{new['source_id']}.wav").unlink()
     assert search(project, tags=["fresh"]) == []

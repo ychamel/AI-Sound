@@ -25,7 +25,8 @@ def fake_smi(tmp_path, monkeypatch):
         script.chmod(script.stat().st_mode | stat.S_IXUSR)
         monkeypatch.setenv("PATH", str(bin_dir))
     monkeypatch.setenv("PATH", str(tmp_path / "empty"))
-    monkeypatch.setenv("TIDE_WORKER_SOCKET", str(tmp_path / "none.sock"))
+    monkeypatch.chdir(tmp_path)  # relative socket paths keep clear of the AF_UNIX length limit
+    monkeypatch.setenv("TIDE_WORKER_SOCKET", "none.sock")
     return install
 
 
@@ -51,6 +52,13 @@ def test_missing_tool_and_hanging_tool_are_bounded(fake_smi):
     started = time.monotonic()
     state = device_probe(timeout_s=1.0)
     assert time.monotonic() - started < 5 and state["available"] is False and "timed out" in state["reason"]
+
+
+def test_overlong_socket_path_is_reported_not_raised(fake_smi, monkeypatch):
+    fake_smi(MISMATCH, code=18)
+    monkeypatch.setenv("TIDE_WORKER_SOCKET", "/" + "x" * 120 + "/w.sock")
+    health = probe()
+    assert health["available"] is False and "socket" in health["reason"].lower()
 
 
 def test_probe_without_service_returns_health_shape(fake_smi):
