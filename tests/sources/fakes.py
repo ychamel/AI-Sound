@@ -4,10 +4,9 @@ from __future__ import annotations
 
 import threading
 import time
-from typing import Callable
+from collections.abc import Callable
 
 import numpy as np
-
 from tide_inference.backend import Cancelled, GeneratedAudio, GenerationSpec
 
 
@@ -33,7 +32,12 @@ class FakeBackend:
     def tool_versions(self) -> dict[str, str]:
         return {"fake": "1"}
 
-    def generate(self, spec: GenerationSpec, progress: Callable[[float, str], None], cancelled: Callable[[], bool]) -> GeneratedAudio:
+    def generate(
+        self,
+        spec: GenerationSpec,
+        progress: Callable[[float, str], None],
+        cancelled: Callable[[], bool],
+    ) -> GeneratedAudio:
         started = time.monotonic()
         for i in range(self.steps):
             while not self.gate.wait(0.01):
@@ -51,5 +55,11 @@ class FakeBackend:
         audio = (0.2 * rng.uniform(-1, 1, (frames, 2))).astype(np.float32)
         warm = self.generations > 0
         self.generations += 1
-        return GeneratedAudio(rate=rate, audio=audio, inference_s=time.monotonic() - started, peak_vram_mb=None,
-                              warm=warm, settings={"steps": self.steps})
+        return GeneratedAudio(
+            rate=rate,
+            audio=audio,
+            inference_s=time.monotonic() - started,
+            peak_vram_mb=None,
+            warm=warm,
+            settings={"steps": self.steps},
+        )

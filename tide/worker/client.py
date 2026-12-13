@@ -36,41 +36,59 @@ def _read_line(connection: socketlib.socket, deadline: float, path: Path) -> byt
         newline = response.find(b"\n")
         if newline >= 0:
             if newline + 1 > _MAX_REPLY_BYTES:
-                _raise_error("INVALID_INPUT", str(path), "Worker reply exceeds the 1 MiB limit.")
+                _raise_error(
+                    "INVALID_INPUT", str(path), "Worker reply exceeds the 1 MiB limit."
+                )
             return bytes(response[: newline + 1])
         if len(response) >= _MAX_REPLY_BYTES:
-            _raise_error("INVALID_INPUT", str(path), "Worker reply exceeds the 1 MiB limit.")
+            _raise_error(
+                "INVALID_INPUT", str(path), "Worker reply exceeds the 1 MiB limit."
+            )
         remaining = deadline - time.monotonic()
         if remaining <= 0:
-            raise socketlib.timeout("worker reply timed out")
+            raise TimeoutError("worker reply timed out")
         connection.settimeout(remaining)
         chunk = connection.recv(min(4096, _MAX_REPLY_BYTES - len(response)))
         if not chunk:
-            _unavailable(path, "Worker closed the connection before sending a complete reply")
+            _unavailable(
+                path, "Worker closed the connection before sending a complete reply"
+            )
         response.extend(chunk)
 
 
-def request(op: str, params: Doc, *, timeout_s: float = 30.0, socket: str | None = None) -> Doc:
+def request(
+    op: str, params: Doc, *, timeout_s: float = 30.0, socket: str | None = None
+) -> Doc:
     """Make one bounded socket round trip without launching the worker."""
     if not isinstance(op, str):
         _raise_error("INVALID_INPUT", "op", "Operation must be a string.")
     if not isinstance(params, dict):
         _raise_error("INVALID_INPUT", "params", "Operation params must be an object.")
     if isinstance(timeout_s, bool) or not isinstance(timeout_s, (int, float)):
-        _raise_error("INVALID_INPUT", "timeout_s", "Timeout must be a finite positive number.")
+        _raise_error(
+            "INVALID_INPUT", "timeout_s", "Timeout must be a finite positive number."
+        )
     try:
         valid_timeout = math.isfinite(timeout_s) and timeout_s > 0
     except (OverflowError, TypeError):
         valid_timeout = False
     if not valid_timeout:
-        _raise_error("INVALID_INPUT", "timeout_s", "Timeout must be a finite positive number.")
+        _raise_error(
+            "INVALID_INPUT", "timeout_s", "Timeout must be a finite positive number."
+        )
 
-    path = socket_path({"TIDE_WORKER_SOCKET": socket}) if socket is not None else socket_path()
+    path = (
+        socket_path({"TIDE_WORKER_SOCKET": socket})
+        if socket is not None
+        else socket_path()
+    )
     request_id = uuid.uuid4().hex
     try:
         payload = encode({"version": 1, "id": request_id, "op": op, "params": params})
     except (TypeError, ValueError, OverflowError) as exc:
-        _raise_error("INVALID_INPUT", "params", f"Request cannot be encoded as JSON: {exc}")
+        _raise_error(
+            "INVALID_INPUT", "params", f"Request cannot be encoded as JSON: {exc}"
+        )
 
     deadline = time.monotonic() + float(timeout_s)
     try:
@@ -79,18 +97,20 @@ def request(op: str, params: Doc, *, timeout_s: float = 30.0, socket: str | None
             connection.connect(str(path))
             remaining = deadline - time.monotonic()
             if remaining <= 0:
-                raise socketlib.timeout("worker request timed out")
+                raise TimeoutError("worker request timed out")
             connection.settimeout(remaining)
             connection.sendall(payload)
             line = _read_line(connection, deadline, path)
-    except socketlib.timeout as exc:
+    except TimeoutError as exc:
         _unavailable(path, f"Worker request timed out: {exc or 'timed out'}")
     except OSError as exc:
         _unavailable(path, f"Could not communicate with the worker: {exc}")
 
     response = decode(line)
     if response["id"] != request_id:
-        _raise_error("INVALID_INPUT", "id", "Worker reply id does not match the request.")
+        _raise_error(
+            "INVALID_INPUT", "id", "Worker reply id does not match the request."
+        )
     if response["ok"]:
         return response["result"]
 
