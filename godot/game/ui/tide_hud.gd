@@ -35,8 +35,7 @@ func _strip(anchor: Control.LayoutPreset, color: Color, size_px: int) -> Label:
 	var strip := Label.new()
 	add_child(strip)
 	strip.set_anchors_and_offsets_preset(anchor)
-	strip.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	strip.grow_vertical = Control.GROW_DIRECTION_BEGIN if anchor == Control.PRESET_CENTER_BOTTOM else Control.GROW_DIRECTION_END
+	strip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	strip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	strip.add_theme_color_override("font_color", color)
 	strip.add_theme_font_size_override("font_size", size_px)
@@ -59,12 +58,20 @@ func refresh(walk: TideWalk, level: int, stats: Dictionary, frame: int) -> void:
 		prompt = "Hold F   •   %d%%      Space   Skip" % int(walk.progress * 100)
 	elif walk.in_reach():
 		prompt = "Hold F to lift the gate"
-	_hint.text = prompt
-	_hint.reset_size()
-	_telemetry.text = "Intensity %d/2     •     %s     •     Gate %s     •     Voices %d/%d     •     Frame %08d" % [
+	_set_strip(_hint, prompt, Control.PRESET_CENTER_BOTTOM)
+	var telemetry := "Intensity %d/2     •     %s     •     Gate %s     •     Voices %d/%d     •     Frame %08d" % [
 		level, walk.surface.replace("_", " ").capitalize(), state, stats.active, stats.cap, frame
 	]
-	_telemetry.reset_size()
+	_set_strip(_telemetry, telemetry, Control.PRESET_CENTER_TOP)
+
+
+func _set_strip(strip: Label, content: String, anchor: Control.LayoutPreset) -> void:
+	strip.text = content
+	var width := get_viewport().get_visible_rect().size.x
+	var font := strip.get_theme_font("font")
+	var text_size := font.get_string_size(content, HORIZONTAL_ALIGNMENT_LEFT, -1, strip.get_theme_font_size("font_size"))
+	strip.size.x = minf(width, ceilf(text_size.x) + strip.get_theme_stylebox("normal").get_minimum_size().x)
+	strip.set_offsets_preset(anchor, Control.PRESET_MODE_KEEP_WIDTH)
 
 
 func pause_menu(paused: bool) -> void:
