@@ -52,14 +52,14 @@ func _levels(c: TideCheck, score: Dictionary) -> void:
 
 func _sections(c: TideCheck, score: Dictionary) -> void:
 	var s := TideMusicSchedule.new(score, "shore", 1)
-	c.expect_eq(int(s.state(8 * BAR - 1)["score_offset"]), 8 * BAR - 1, "offset advances with transport")
-	c.expect_eq(int(s.state(8 * BAR + 10)["score_offset"]), 10, "looping section wraps to its start")
+	c.expect_eq(int(s.state(8 * BAR - 1)["score_frame"]), 8 * BAR - 1, "offset advances with transport")
+	c.expect_eq(int(s.state(8 * BAR + 10)["score_frame"]), 10, "looping section wraps to its start")
 	var d := s.request_section("beyond", 500000)
 	c.expect_eq(int(d["due_frame"]), 600000, "section change quantized per transition")
 	s.request_level(2, 500000)
 	s.advance(600000)
 	var st := s.state(600000)
-	c.expect_eq([st["section"], int(st["score_offset"])], ["beyond", 8 * BAR], "section entry starts at destination start")
+	c.expect_eq([st["section"], int(st["score_frame"])], ["beyond", 8 * BAR], "section entry starts at destination start")
 	c.expect_eq(st["level"], 2, "same-frame section change keeps the level")
 	var next := s.request_level(0, 600010)
 	c.expect_eq(int(next["due_frame"]), 720000, "boundaries recomputed inside the new section")

@@ -19,7 +19,7 @@ func request_section(_section: String, _frame: int) -> Dictionary:
 func advance(_frame: int) -> Array[Dictionary]:
 	return []
 
-## {section, level, score_offset, pending_level, pending_section} at a transport frame.
+## {frame, section, level, score_frame, pending:Array[Dictionary]} at a transport frame (M spec transport.md).
 func state(_frame: int) -> Dictionary:
 	return {}
 

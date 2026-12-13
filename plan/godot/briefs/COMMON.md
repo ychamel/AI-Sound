@@ -15,7 +15,7 @@ TideVoices (RefCounted): _init(max_voices:int); request(event,bus_priority:int,e
   begin_release(voice_id,frame,release_frames); end(voice_id); advance(frame)->Array[int] (ended ids); active_count()->int; active_ids_for(event_id)->Array[int]
 TideMusicSchedule (RefCounted): var decisions:Array[Dictionary] (all rows in request order, mutated in place); _init(score:Dictionary,section:String,level:int); request_level(level,frame)->Dictionary(Decision);
   request_section(section,frame)->Dictionary(Decision); advance(frame)->Array[Dictionary] (decisions applied/cancelled, in order, each with resolved_frame);
-  state(frame)->Dictionary{section,level,score_offset,pending_level,pending_section}; seek(frame,history:Array)->void
+  state(frame)->Dictionary{section,level,score_frame,pending_level,pending_section}; seek(frame,history:Array)->void
 TideSpatial (RefCounted, static): gain_db(listener:Vector3,emitter:Vector3,reference_m,max_m)->float; pan(listener,yaw:float,emitter)->float
 TideDuck (RefCounted, static): db_at(depth_db:float,attack:int,hold:int,release:int,elapsed:int)->float
 TideObserver (RefCounted): _init(meta:Dictionary); record(case,op,frame,extra:={}); write(path)->Error; summary()->Dictionary
