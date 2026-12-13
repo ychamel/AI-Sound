@@ -40,6 +40,10 @@ goes to `/tmp` and no `__pycache__`/`.pytest_cache` appears in the source tree. 
 - `-- ARGS`: passed straight to the underlying tool, e.g. `types ... -- --strict` or `lint ... -- --output-format concise`, `test ... -- -q -k name`.
 - Bad usage exits 2.
 
+**Path:** the tool lives in the main checkout at `/home/ychamel/AI-sound/.mh/tools/py-check/run.sh`.
+Goal worktrees branched before the tool was committed have no `.mh/tools/py-check/`, so call it by that
+absolute path from inside your worktree (it checks the files of the folder you run it in).
+
 Run it from the checkout root (or the package's parent folder). ruff picks up `[tool.ruff]` from the
 nearest `pyproject.toml`/`ruff.toml`, and mypy reads `mypy.ini`/`[tool.mypy]` from the current folder.
 With no config, ruff 0.17's built-in default rule set applies, and it is broad: it includes I (isort), UP, SIM,
