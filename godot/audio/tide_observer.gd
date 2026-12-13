@@ -8,7 +8,13 @@ var _invalid := false
 
 
 func _init(meta: Dictionary) -> void:
+	configure(meta)
+
+
+func configure(meta: Dictionary) -> void:
 	_meta = meta.duplicate(true)
+	if not _meta.has("clock"):
+		_meta.clock = {}
 	var clock: Dictionary = _meta.clock
 	clock.output_latency = AudioServer.get_output_latency()
 	var buffer := int(clock.get("audio_buffer_frames", _meta.get("audio_buffer_frames", 0)))
@@ -64,7 +70,8 @@ func summary() -> Dictionary:
 		peak = maxi(peak, int(row.get("voices", 0)))
 		if row.get("status") == "dropped":
 			drops += 1
-		steals += row.get("stolen", []).size()
+		var stolen: Variant = row.get("stolen", [])
+		steals += int(not stolen.is_empty()) if stolen is String else stolen.size()
 		if row.get("measured", false) and row.has("due_frame"):
 			var error := absi(int(row.error_frames))
 			errors.append(error)

@@ -15,6 +15,8 @@ class Deck:
 
 
 var case_name := "music"
+## The facade moves the shared clock itself. Standalone decks can seek independently.
+var follow_transport := false
 var _bank: TideBank
 var _clock: TideClock
 var _observer: TideObserver
@@ -113,7 +115,7 @@ func set_paused(paused: bool) -> void:
 
 
 func seek(frame: int) -> void:
-	_offset = frame - _clock.frame()
+	_offset = 0 if follow_transport else frame - _clock.frame()
 	_next_sample = frame + RATE
 	_schedule.seek(frame, _history)
 	while not _decks.is_empty():
@@ -133,8 +135,13 @@ func snapshot() -> Dictionary:
 
 
 func restore(saved: Dictionary) -> void:
+	var now := _frame()
+	for row in _schedule.decisions:
+		if row.status == "pending":
+			row.status = "cancelled"
+			row.resolved_frame = now
 	_history = saved.history.duplicate(true)
-	seek(saved.frame)
+	seek(now if follow_transport else saved.frame)
 
 
 func _advance(frame: int, ahead: int = 0) -> void:

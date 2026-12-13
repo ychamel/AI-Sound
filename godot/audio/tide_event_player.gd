@@ -2,8 +2,12 @@ class_name TideEventPlayer
 extends Node
 ## Plays bank events on a bounded pool, including spatial routing and release tails.
 
+signal voice_finished(event_id: String, emitter: String, status: String)
+
+
 class Slot extends AudioStreamPlayer:
 	var voice_id := -1
+	var sequence := 0
 	var event: Dictionary
 	var emitter: String
 	var params: Dictionary
@@ -27,6 +31,7 @@ var _joined: Dictionary[String, AudioStreamWAV] = {}
 var _listener := Vector3.ZERO
 var _yaw := 0.0
 var _paused := false
+var _sequence := 0
 var _drops := 0
 var _steals := 0
 
@@ -75,18 +80,7 @@ func play(
 		return _drop(row, budget.reason)
 	_displace(row, budget)
 	_selection.commit(event, emitter, take.id, frame)
-	var slot: Slot = _free.pop_back()
-	slot.voice_id = budget.voice_id
-	_live[slot.voice_id] = slot
-	slot.event = event
-	slot.emitter = emitter
-	slot.params = merged.params.duplicate()
-	slot.take = take
-	slot.position = position
-	slot.fade_start = -1
-	slot.tail = false
-	_route(slot)
-	_start(slot, _stream(event, take.cue_id))
+	_activate(budget.voice_id, event, emitter, merged.params, take, position)
 	_mix.trigger(event_id, frame)
 	row.merge({
 		"status": "played", "take_id": take.id, "cue_id": take.cue_id,
@@ -96,12 +90,29 @@ func play(
 	return row
 
 
+func _activate(voice_id: int, event: Dictionary, emitter: String, params: Dictionary,
+		take: Dictionary, position: Vector3) -> void:
+	var slot: Slot = _free.pop_back()
+	slot.sequence = _sequence
+	slot.voice_id = voice_id
+	_live[slot.voice_id] = slot
+	slot.event = event
+	slot.emitter = emitter
+	slot.params = params.duplicate()
+	slot.take = take
+	slot.position = position
+	slot.fade_start = -1
+	slot.tail = false
+	_route(slot)
+	_start(slot, _stream(event, take.cue_id))
+
+
 func _displace(row: Dictionary, budget: Dictionary) -> void:
 	var displaced := PackedStringArray()
 	for id: int in budget.stolen:
 		var victim := _live[id]
 		displaced.append("%s:%s" % [victim.event.id, victim.emitter])
-		_recycle(victim)
+		_recycle(victim, "stolen")
 	if not displaced.is_empty():
 		_steals += displaced.size()
 		row.stolen = ",".join(displaced)
@@ -267,12 +278,48 @@ func _finished(slot: Slot) -> void:
 		_recycle(slot)
 
 
-func _recycle(slot: Slot) -> void:
+func _recycle(slot: Slot, status := "ended") -> void:
 	_live.erase(slot.voice_id)
 	slot.voice_id = -1
 	slot.stop()
 	slot.stream = null
 	_free.append(slot)
+	voice_finished.emit(slot.event.id, slot.emitter, status)
+
+
+## A release tail retains its slot's generation even though it gets a new voice ID.
+func begin_sequence() -> Dictionary:
+	_sequence += 1
+	var beds := {}
+	for slot: Slot in _live.values():
+		if slot.event.behavior == "bed" and slot.fade_start < 0:
+			beds[slot.voice_id] = {
+				"event": slot.event, "emitter": slot.emitter, "params": slot.params,
+				"take": slot.take, "position": slot.position
+			}
+	return beds
+
+
+func cancel_sequence(beds: Dictionary) -> void:
+	for slot: Slot in _live.values():
+		if slot.sequence == _sequence or (beds.has(slot.voice_id) and slot.fade_start >= 0):
+			_voices.end(slot.voice_id)
+			_recycle(slot)
+	# Restart only displaced or stopped beds, preserving their original take and selection count.
+	for id: int in beds:
+		var bed: Dictionary = beds[id]
+		if _live.has(id):
+			var slot := _live[id]
+			slot.position = bed.position
+			slot.params = bed.params
+			slot.take = bed.take
+			_apply_take(slot)
+			continue
+		var priority := _mix.bus_priority(bed.event.bus)
+		var budget := _voices.request(bed.event, priority, bed.emitter, _clock.frame())
+		if budget.accepted:
+			_displace({}, budget)
+			_activate(budget.voice_id, bed.event, bed.emitter, bed.params, bed.take, bed.position)
 
 
 func set_paused(paused: bool) -> void:
