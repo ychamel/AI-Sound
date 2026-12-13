@@ -1,28 +1,22 @@
 # Model evaluation: Stable Audio 3.0 and CLAP
 
-Status as of 2026-12-13. **Real generation on the GPU is OPEN** (see [Device state](#device-state)).
-Everything below is labelled **verified** (observed by us on this date from the cited source or on this machine),
-**claimed** (vendor statement, not reproduced by us) or **unknown**. Nothing here is an audio-quality finding:
-no model has been run on this machine yet. Recheck commands are listed so the table can be refreshed.
+Status as of 2026-12-13. **GPU generation is MEASURED on a GTX 1660 Ti.** AC3 remains open for
+music coverage, human listening notes and an owner rights attestation. The benchmark reports
+latency, VRAM, signal measurements and CLAP prompt similarity. Nobody has listened to the
+takes. [Generation benchmark](benchmark.md)
 
 ## Device state
 
-Observed on 2026-12-13, commands run unprivileged and read-only (no driver, module or service was touched):
-
-| Check | Result |
+| Check inside `gpu_run` | Result |
 | --- | --- |
-| `nvidia-smi` | `Failed to initialize NVML: Driver/library version mismatch`, `NVML library version: 595.112` (verified) |
-| `/proc/driver/nvidia/version` | kernel module `NVIDIA UNIX Open Kernel Module 595.99.02` (verified) |
-| `/dev/nvidia0`, `nvidiactl`, `nvidia-uvm` | present (verified) |
-| VRAM total/free, GPU model | **unknown**, NVML cannot initialize |
+| `python3 -m tide.worker probe` | `gpu.available: true` |
+| Device | NVIDIA GeForce GTX 1660 Ti, 6,144 MiB VRAM |
+| Driver and kernel module | 595.112.07 |
+| AC3 native generation | `small-sfx-base` generated 1.5 s ingredient and 20 s texture pairs. Peak allocation was 1,726.5 MiB. |
 
-Exact blocker: the loaded kernel module is 595.99.02 while the user-space NVML library is 595.112. NVML refuses
-to initialize until the module is reloaded or the host restarted so both match. That is an owner action;
-this project never restarts the host or touches drivers. `tide.worker.probe()` repeats this check on every call
-and returns the reason, so the state is rechecked each time instead of cached.
-
-Rerun after the owner restarts: `python -m tide.worker probe` (or `tide.worker.probe()`), then
-`inference/evaluate/real_acceptance.sh` (see [sources.md](sources.md)).
+The ordinary shell in this environment hides the GPU. Run the probe, generation benchmark and
+AC3 acceptance inside `gpu_run`. The worker's `--precision fp32` option enables the faster
+measured mode on this GPU. The default CUDA precision remains fp16. [Benchmark and rerun commands](benchmark.md)
 
 ## Access and licensing (verified from vendor pages, 2026-12-13)
 
@@ -76,8 +70,8 @@ unless the worker was launched with an owner attestation file. Unknown rights ex
 
 Consequences for the design: the model environment is a separate Python 3.12 environment (host is 3.14.4);
 native model output is 44.1 kHz, so it is stored as a 44.1 kHz native master and resampled only by the consumer
-(native-first rule); `stable-audio-3` carries its own inference API, so the backend adapter is thin; 8 GB-class VRAM is
-the planning figure for the small models, ≥8 GB for medium, to be replaced by measurement.
+(native-first rule). Tide adapts the pinned `stable-audio-3` inference API. The 6 GiB GTX 1660 Ti
+ran the installed small SFX base checkpoint; VRAM figures for other checkpoints remain unmeasured here.
 
 ## Variant selection (decision SRC-005)
 
@@ -89,7 +83,7 @@ the planning figure for the small models, ≥8 GB for medium, to be replaced by 
 
 One worker holds one model warm. Start one worker per model when several kinds are needed on a large GPU.
 
-## CLAP evaluation (not adopted)
+## CLAP search evaluation
 
 Candidates `laion/clap-htsat-unfused` and `laion/larger_clap_general`: both Apache-2.0 and not gated (verified via HF API; revisions
 `8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a`, `ada0c23a36c4e8582805bb38fec3905903f18b41`). They need torch and transformers, so they could only run
@@ -108,7 +102,9 @@ This is a measurement on a synthetic corpus, not a listening result.
 
 CLAP beats sparse text by 0.083 P@3 but loses 0.061 MRR and trails full text on both, so it is **not adopted** (SRC-012). It would need torch and
 transformers in the isolated environment. A larger set of unlabelled recordings with human relevance judgements is the evidence that would
-change this. Rerun: `python inference/evaluate/clap_eval.py --fetch` (prints sizes, then downloads) and without `--fetch` offline.
+change this. Rerun the search evaluation offline with `python inference/evaluate/clap_eval.py` from the inference
+environment and a populated local cache. The generation benchmark uses this CLAP checkpoint for a separate
+prompt-similarity measurement. [Scoring details](benchmark.md)
 
 ## CPU smoke test (OBSERVATION, not AC3 evidence)
 
@@ -130,7 +126,7 @@ API facts that differ from the vendor README (stable-audio-3 pinned at `4007b6f2
 
 ## Open items
 
-1. GPU unavailable (CPU observation above does not close these): cold/warm latency, peak VRAM, the audible quality of dry, sustained and musical takes are all **OPEN**.
-2. Post-trained model access needs an account that accepted the terms and a token; its state is unknown to us.
-3. Whether the owner qualifies under the Community License and accepts Gemma terms is an owner attestation.
+1. AC3 still needs a worker music run, human listening notes and an owner rights attestation covering the Community License and Gemma terms.
+2. Gated post-trained weights require an authenticated account with terms accepted. Owner access remains unknown.
+3. The public small-music-base and medium-base checkpoints are absent from the local inference cache.
 4. The small-model parameter count differs between the card (0.6B) and README (433M).

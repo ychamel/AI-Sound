@@ -40,4 +40,9 @@ In another MetaHarness game project, install the
 
 ## Status
 
-The test report and per-criterion evidence are in [docs/report.md](docs/report.md); curated playable renders, exports and diagnostics are in `deliverables/`. Real GPU generation is OPEN until the host NVML/driver mismatch is fixed (a restart); see docs/sources.md. Engine timing was measured on Godot's Dummy audio driver, and no human listening review has been recorded.
+Curated playable renders, exports and diagnostics are in `deliverables/`. [Test report](docs/report.md)
+
+Stable Audio GPU generation is **MEASURED** on a 6 GiB GTX 1660 Ti for dry effects and textures. AC3
+remains open for worker music coverage, human listening notes and an owner rights attestation.
+The gated post-trained models have yet to be run. Engine timing was measured with Godot's Dummy
+audio driver. [Generation benchmark](docs/benchmark.md) · [AC3 status](docs/sources.md#real-acceptance-ac3-and-evidence-levels)
