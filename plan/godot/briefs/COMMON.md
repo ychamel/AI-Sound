@@ -13,7 +13,7 @@ TideSelection (RefCounted): _init(seed:int); merge_params(event,params)->Diction
   in_cooldown(event,emitter,frame)->bool; peek(event,emitter,params)->Dictionary{take:Dictionary,count:int}; commit(event,emitter,take_id,frame)->void
 TideVoices (RefCounted): _init(max_voices:int); request(event,bus_priority:int,emitter,frame,duration_frames:int=-1)->Dictionary{accepted,reason,stolen:Array[int],voice_id,active};
   begin_release(voice_id,frame,release_frames); end(voice_id); advance(frame)->Array[int] (ended ids); active_count()->int; active_ids_for(event_id)->Array[int]
-TideMusicSchedule (RefCounted): _init(score:Dictionary,section:String,level:int); request_level(level,frame)->Dictionary(Decision);
+TideMusicSchedule (RefCounted): var decisions:Array[Dictionary] (all rows in request order, mutated in place); _init(score:Dictionary,section:String,level:int); request_level(level,frame)->Dictionary(Decision);
   request_section(section,frame)->Dictionary(Decision); advance(frame)->Array[Dictionary] (decisions applied/cancelled, in order, each with resolved_frame);
   state(frame)->Dictionary{section,level,score_offset,pending_level,pending_section}; seek(frame,history:Array)->void
 TideSpatial (RefCounted, static): gain_db(listener:Vector3,emitter:Vector3,reference_m,max_m)->float; pan(listener,yaw:float,emitter)->float
