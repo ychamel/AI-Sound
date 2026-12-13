@@ -147,6 +147,6 @@ def test_cli_exit_codes_and_clean_mcp_shutdown(fake_libs, tmp_path: Path, mcp: M
 
 
 def test_package_has_no_import_time_side_effects() -> None:
-    probe = "import sys, tide.ops, tide.ops.cli, tide.mcp; print('tide.core' in sys.modules, 'numpy' in sys.modules)"
+    probe = "import sys, tide.ops, tide.ops.cli, tide.mcp; print('tide.core' in sys.modules, 'scipy' in sys.modules)"
     done = subprocess.run([sys.executable, "-c", probe], capture_output=True, text=True, cwd=ROOT, check=False)
-    assert done.stdout.split() == ["False", "False"], done
+    assert done.stdout.split() == ["False", "False"], done  # numpy comes with tide.common (OPS-017)
