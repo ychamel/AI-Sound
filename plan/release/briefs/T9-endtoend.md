@@ -1,0 +1,2 @@
+# T9 real end-to-end (lead + mid worker, after upstream merges)
+Scope: tests/integration/test_end_to_end.py. Marked @pytest.mark.integration; each section is OPEN (pytest.skip("OPEN: <reason>")) only for absent Godot/GPU, never for missing code. Asserts: scripts/integrate.py exit status and evidence.json statuses, every AC step verified or explicitly OPEN with reason; exported game bank loads in Godot headless when available. Brief written once upstream is merged.

@@ -1,0 +1,17 @@
+# REL decisions (workstream R) — all reversible unless noted
+
+| ID | Decision | Why |
+| --- | --- | --- |
+| REL-001 | `closure` and `projection` are pure; `bankio` is the only tree I/O; `export`/`verify` compose them. | Unit tests need no files; verify can recompute closure independently of export. |
+| REL-002 | rights.json adds `source_bank_sha256` and `incomplete_scenes`; `bank_sha256` is the exported bank.json hash. Exports also write `provenance.json` (per asset: cue/event ids, sources, contributions, rights, attribution). Contract fields unchanged, additions are additive. | Links review→export; satisfies per-asset provenance. |
+| REL-003 | Reason strings are `"<CODE>: <detail>"`, codes RIGHTS_DENY, RIGHTS_UNKNOWN, EVIDENCE_MISSING, LINEAGE_MISSING, LINEAGE_UNRESOLVED, MODEL_UNVERIFIED, INPUT_EXCLUDED; several joined with "; ". | Stable, greppable, fits contract's string `reason`. |
+| REL-004 | Cues are independent roots (kept if their asset is allowed even when their event is dropped). Allowed assets used by no kept cue or stem are dropped as orphans (listed under projection.dropped, not in `excluded`). | "Preserve unrelated roots" and "remove orphan assets". |
+| REL-005 | A scene whose trace names a removed event/asset/score is dropped and listed in `incomplete_scenes`. `verify_export(...,"game")` fails CHECK_FAILED when any exist; pack tolerates them. | Contract: fail complete-game verification. |
+| REL-006 | Bank corruption (bad hashes, missing files) is an error (INVALID_DOCUMENT/IO_ERROR), never a rights exclusion. Dangling source parent → BAD_REFERENCE, cycle → INVALID_DOCUMENT; an asset naming a missing source is excluded (LINEAGE_UNRESOLVED). | Corruption must not look like a licensing decision. |
+| REL-007 | Verify flags hard clipping as ≥4 consecutive samples at ±full scale in a decoded asset (an isolated peak at full scale is allowed). | Contract: fail overload; a single full-scale sample is a legal peak. Threshold explained by failure example in test_verify. |
+| REL-008 | Export writes a fresh tree (old `exports/<use>/` removed first), audio/traces/provenance/bank.json then rights.json last; zero surviving assets → only rights.json + RIGHTS_BLOCKED. | No stale/leaked bytes, complete manifest last. |
+| REL-009 | Evidence statuses are `verified`, `failed`, `OPEN` (not run or blocked, with reason). Listening judgments are labelled separately from measurements. | Brief: skipped hardware stays visible. |
+| REL-010 | `deliverables/` is curated, ≤ ~25 MB: report, provenance, rights reports, A/B dry mixes, cue/family/scene WAVs, diagnostics, review page, MANIFEST.json (sha256). Layer WAVs and the playable game bank are rebuilt by `scripts/integrate.py` into ignored `build/`. | Keeps the repo small; hashes prove curated files match the build. |
+| REL-011 | Integration runner is `scripts/integrate.py`; it drives the real CLI/MCP via subprocess and a tiny stdlib MCP stdio client; AC6 is re-proven numerically from decoded WAVs independently of C's comparison.json. | Independent end-to-end proof. |
+| REL-012 | Brief-to-bank walkthrough lives in `docs/release.md` ("Brief to bank to export"); README stays with the orchestrator. | R owns docs/release.md only. |
+| REL-013 | Test fixtures are real tiny WAVs assembled from the bank contract (`tests/release/bankfx.py`), never mocks; `scripts/make_rights_cases.py` reuses them. | Behaviour over structure. |
