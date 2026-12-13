@@ -9,7 +9,8 @@ from scipy.signal import resample_poly
 
 from tide.common import TideError
 from tide.core.ducking import bus_gains, duck_envelope
-from tide.core.spatial import RAMP, modulation, ramp, spatialize
+from tide.core.ports import MusicPort
+from tide.core.spatial import RAMP, modulation, spatialize
 
 __all__ = ["BankView", "MixResult", "duck_envelope", "render_scene"]
 
@@ -21,6 +22,7 @@ class BankView:
     assets: dict[str, np.ndarray]
     scores: dict[str, dict]
     mix: dict
+    music: MusicPort
 
     def audio(self, cue: str) -> np.ndarray:
         return self.assets[self.cues[cue]["asset_id"]]
@@ -161,71 +163,18 @@ def _controls(trace: dict, play: dict, index: int) -> tuple[list, list[dict]]:
     ]
 
 
-def _performance(
-    source: np.ndarray, frames: int, sections: dict, initial: str, decisions: list[dict]
-) -> np.ndarray:
-    """Read each section up to the next transition plus its outgoing fade."""
-    audio = np.zeros((frames, 2))
-    entries = [(0, initial, 0)] + [
-        (d["resolved_frame"], d["value"], d["fade_frames"])
-        for d in decisions
-        if d["kind"] == "section"
-    ]
-    # An interrupted crossfade still needs its outgoing signal during the next fade.
-    ends = [frames] * len(entries)
-    for i in range(len(entries) - 1, 0, -1):
-        start, _, fade = entries[i]
-        ends[i - 1] = min(ends[i], start + fade)
-    for (start, name, fade), end in zip(entries, ends):
-        section = sections[name]
-        offset = section["start_frame"]
-        length = section["end_frame"] - offset
-        count = end - start
-        samples = np.zeros((count, 2))
-        indices = np.arange(count)
-        if section["loop"]:
-            indices %= length
-        valid = indices < min(length, len(source) - offset)
-        samples[valid] = source[offset + indices[valid]]
-        overlap = min(count, fade)
-        if overlap:
-            weight = (np.arange(overlap) / fade)[:, None]
-            samples[:overlap] *= weight
-            samples[:overlap] += audio[start : start + overlap] * (1 - weight)
-        audio[start:end] = samples
-    return audio
-
-
 def _stems(trace: dict, view: BankView) -> Iterator[tuple[str, str, np.ndarray]]:
-    music = trace["music"]
-    score = view.scores[music["score_id"]]
-    frames = trace["frames"]
-    sections = {s["id"]: s for s in score["sections"]}
-    decisions = sorted(
-        (d for d in trace["decisions"] if d["status"] == "applied"),
-        key=lambda d: d["resolved_frame"],
-    )
-    if any(not 0 <= d["resolved_frame"] < frames for d in decisions):
-        raise TideError(
-            "INVALID_INPUT", "decisions", "Transition outside scene. Recompile the trace."
-        )
-    for name, stem in sorted(score["stems"].items()):
-        threshold = stem["min_level"]
-        level = np.full(frames, music["level"] >= threshold, dtype=float)
-        for decision in decisions:
-            if decision["kind"] == "level":
-                ramp(
-                    level,
-                    decision["resolved_frame"],
-                    decision["fade_frames"],
-                    float(decision["value"] >= threshold),
-                )
-        if np.any(level):
-            audio = _performance(
-                view.assets[stem["asset_id"]], frames, sections, music["section"], decisions
-            )
-            audio *= (level * 10 ** (stem["gain_db"] / 20))[:, None]
-            yield name, stem["bus"], audio
+    """Route audible dry layers after Music replays the saved decisions."""
+    initial = trace["music"]
+    score = view.scores[initial["score_id"]]
+    stems = score["stems"]
+    decoded = {name: view.assets[stem["asset_id"]] for name, stem in stems.items()}
+    layers = view.music.music_layers(score, decoded, initial, trace["decisions"], trace["frames"])
+    for name in sorted(stems):
+        audio = layers[name]
+        if np.any(audio):
+            stem = stems[name]
+            yield name, stem["bus"], audio * 10 ** (stem["gain_db"] / 20)
 
 
 def render_scene(

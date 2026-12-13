@@ -1,10 +1,13 @@
 """Synthetic playback and sample-exact dry mix checks."""
 
+from typing import cast
+
 import numpy as np
 import pytest
 
 from tide.common import TideError, pcm16_bytes
 from tide.core.mixer import BankView, duck_envelope, render_scene
+from tide.core.ports import MusicPort
 
 DUCK = {
     "trigger": "gate",
@@ -57,22 +60,39 @@ def scene(frames: int, behavior: str = "bed") -> tuple[dict, BankView]:
         {"body": stereo(np.array([0, 1, 2, 3]))},
         {},
         mix,
+        cast(MusicPort, FakeMusic()),
     )
     return trace, view
 
 
-def music(trace: dict, view: BankView, samples: np.ndarray, length: int) -> None:
+class FakeMusic:
+    def __init__(self) -> None:
+        self.layers: dict[str, np.ndarray] = {}
+        self.calls: list[tuple] = []
+
+    def music_layers(
+        self,
+        music: dict,
+        stems: dict[str, np.ndarray],
+        initial: dict,
+        decisions: list[dict],
+        frames: int,
+    ) -> dict[str, np.ndarray]:
+        self.calls.append((music, stems, initial, decisions, frames))
+        return self.layers
+
+
+def music(trace: dict, view: BankView) -> FakeMusic:
     trace["music"] = {"score_id": "song", "level": 0, "section": "intro"}
-    stems = {
-        name: {"bus": "child", "gain_db": 0, "min_level": i, "asset_id": "song"}
-        for i, name in enumerate(["score", "pulse", "crest"])
-    }
-    sections = [
-        {"id": "intro", "start_frame": 0, "end_frame": length, "loop": True},
-        {"id": "verse", "start_frame": length, "end_frame": len(samples), "loop": True},
-    ]
-    view.scores["song"] = {"stems": stems, "sections": sections}
-    view.assets["song"] = stereo(samples)
+    stems = {}
+    port = cast(FakeMusic, view.music)
+    for i, name in enumerate(["score", "pulse", "crest"]):
+        asset = f"asset-{i}"
+        stems[name] = {"bus": "child", "gain_db": 0, "min_level": i, "asset_id": asset}
+        view.assets[asset] = stereo(np.arange(16) + i)
+        port.layers[name] = np.zeros((trace["frames"], 2), np.float32)
+    view.scores["song"] = {"stems": stems}
+    return port
 
 
 def test_duck() -> None:
@@ -89,13 +109,19 @@ def test_replay() -> None:
     trace, view = scene(960000, "one_shot")
     trace["plays"][0]["frame"] = 480000
     trace["plays"].append(dict(trace["plays"][0], frame=1, status="dropped"))
-    music(trace, view, np.full(20, 0.25), 10)
+    port = music(trace, view)
+    port.layers["score"].fill(0.25)
+    view.scores["song"]["stems"]["score"]["gain_db"] = -4
+    for bus in view.mix["buses"].values():
+        bus["gain_db"] = -2
+    expected = 0.25 * 10 ** (-10 / 20)
     a = render_scene(trace, view, "A")
     b = render_scene(trace, view, "B")
     assert set(a.layers) == {"score", "gate"}
     np.testing.assert_array_equal(a.layers["gate"], b.layers["gate"])
     np.testing.assert_array_equal(a.pre_duck["score"], b.pre_duck["score"])
-    np.testing.assert_allclose(b.layers["score"][:, 0], 0.25 * b.duck_gain["child"])
+    np.testing.assert_allclose(a.layers["score"], expected)
+    np.testing.assert_allclose(b.layers["score"][:, 0], expected * b.duck_gain["child"])
     assert b.duck_gain["child"][481680] == pytest.approx(10 ** (-5 / 20))
     for x, y in [(a.mix, b.mix), (a.layers["score"], b.layers["score"])]:
         assert x.dtype == y.dtype == np.float32
@@ -110,24 +136,33 @@ def test_replay() -> None:
             assert 480000 < diff[0] < diff[-1] < 534720
 
 
-def test_sections_and_level() -> None:
+def test_saved_decisions_and_dry_layers() -> None:
     trace, view = scene(28)
     trace["plays"] = []
-    x = np.arange(8)
-    a, b = np.sin(x * np.pi / 4), np.sin(x * np.pi / 2)
-    music(trace, view, np.r_[a, b], 8)
+    port = music(trace, view)
     trace["decisions"] = [
-        {"kind": kind, "status": "applied", "value": value, "resolved_frame": t, "fade_frames": 4}
-        for kind, value, t in [("section", "verse", 10), ("level", 1, 5), ("level", 0, 7)]
+        {"kind": "section", "status": "applied", "value": "verse", "resolved_frame": 10},
+        {"kind": "level", "status": "cancelled", "value": 1, "resolved_frame": 5},
     ]
+    expected = stereo(np.r_[np.full(10, 0.25), np.full(18, -0.5)])
+    port.layers["score"] = expected.copy()
+    port.layers["pulse"].fill(0.125)
     result = render_scene(trace, view, "A")
-    expected = np.r_[a, a[:2], np.resize(b, 18)]
-    expected[10:14] += (a[2:6] - b[:4]) * (1 - np.arange(4) / 4)
-    np.testing.assert_allclose(result.layers["score"][:, 0], expected, atol=1e-7)
-    level = np.interp(np.arange(28), [5, 7, 11], [0, 0.5, 0])
-    np.testing.assert_allclose(result.layers["pulse"][:, 0], expected * level, atol=1e-7)
+    ((score, stems, initial, decisions, frames),) = port.calls
+    assert (score, initial, decisions, frames) == (
+        view.scores["song"],
+        trace["music"],
+        trace["decisions"],
+        28,
+    )
+    assert set(stems) == set(score["stems"])
+    for name, stem in score["stems"].items():
+        assert stems[name] is view.assets[stem["asset_id"]]
+    np.testing.assert_array_equal(result.layers["score"], expected)
+    np.testing.assert_array_equal(result.mix, expected + 0.125)
+    assert set(result.layers) == {"score", "pulse"}
     for _ in range(2):
-        view.scores["song"]["stems"] = dict(reversed(view.scores["song"]["stems"].items()))
+        score["stems"] = dict(reversed(score["stems"].items()))
         np.testing.assert_array_equal(result.mix, render_scene(trace, view, "A").mix)
 
 
@@ -212,14 +247,22 @@ def test_pitched_one_shot_and_static_chain() -> None:
     np.testing.assert_array_equal(audio[600:], 0)
 
 
-def test_nonlooping_section_and_level_entry() -> None:
-    trace, view = scene(10)
-    trace["plays"] = []
-    music(trace, view, np.arange(12), 6)
-    trace["music"]["section"] = "verse"
-    view.scores["song"]["sections"][1]["loop"] = False
+def test_port_level_entry_and_single_stinger() -> None:
+    trace, view = scene(10, "one_shot")
+    trace["plays"][0].update(frame=1, layer="stinger")
+    port = music(trace, view)
     trace["decisions"] = [
-        {"kind": "level", "status": "applied", "value": 1, "resolved_frame": 1, "fade_frames": 2}
+        {
+            "kind": "level",
+            "status": "applied",
+            "value": 1,
+            "resolved_frame": 1,
+            "fade_frames": 2,
+            "stinger_event_id": "gate",
+        }
     ]
-    pulse = render_scene(trace, view, "A").layers["pulse"]
-    np.testing.assert_array_equal(pulse[:, 0], [0, 0, 4, 9, 10, 11, 0, 0, 0, 0])
+    samples = [0, 0, 4, 9, 10, 11, 0, 0, 0, 0]
+    port.layers["pulse"] = stereo(np.array(samples))
+    result = render_scene(trace, view, "A")
+    np.testing.assert_array_equal(result.layers["pulse"][:, 0], samples)
+    np.testing.assert_array_equal(result.layers["stinger"][:, 0], [0, 0, 1, 2, 3, 0, 0, 0, 0, 0])
