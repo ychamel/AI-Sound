@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "kind": "palette",
+  "id": "tide_gate",
+  "mood": "A salt-worn stone causeway at low tide. A quiet crossing interrupted by one decisive strike.",
+  "instruments": [
+    "glass float bell",
+    "cast bronze bell",
+    "muted brass",
+    "low strings",
+    "wooden mallet"
+  ],
+  "motifs": [
+    "A rising fifth for passage",
+    "Paired knocks for a catch that won't turn"
+  ],
+  "materials": [
+    "granite with loose grit",
+    "wet planks on iron fasteners",
+    "bronze clapper",
+    "glass rim"
+  ],
+  "spaces": [
+    "open parapet above breaking water",
+    "narrow stone vault with a humming sluice"
+  ],
+  "priorities": [
+    "Keep the bolt audible over the pulse",
+    "Let the heel land through the surf",
+    "Reserve the high ringing tail for passage"
+  ],
+  "references": [
+    "Wind through a drain at low water",
+    "The short scrape after a boot lands on a slipway"
+  ],
+  "avoid": [
+    "spoken voice",
+    "bright stock chimes",
+    "continuous gull chatter"
+  ]
+}
