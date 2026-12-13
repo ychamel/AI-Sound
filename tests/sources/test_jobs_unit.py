@@ -328,3 +328,27 @@ def test_ready_line_and_shutdown(project, monkeypatch, capsys):
         "load_s": 0.001,
     }
     assert not Path("ready.sock").exists()
+
+
+def test_preview_publish_failure_keeps_committed_result(project, monkeypatch, caplog):
+    monkeypatch.chdir(project)
+    source_id = "b" * 64
+
+    def fail_publish(staging, target):
+        assert staging.is_file() and target.name == f"{source_id}.wav"
+        raise OSError("cache unavailable")
+
+    def promote(*args):
+        return {"source_id": source_id}
+
+    monkeypatch.setattr(Path, "replace", fail_publish)
+    server = WorkerServer(FakeBackend(step_s=0), Path("publish.sock"), promote=promote)
+    server.start()
+    try:
+        job = server._submit({**PARAMS, "project": str(project)})
+        done = finish(server._queue, job["job_id"])
+        assert done["state"] == "succeeded" and done["source_id"] == source_id
+        assert done["preview"] is None and source_id in caplog.text
+        assert not list(project.rglob("*.wav"))
+    finally:
+        server.stop()

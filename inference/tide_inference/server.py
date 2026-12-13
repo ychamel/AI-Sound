@@ -305,7 +305,13 @@ class WorkerServer:
                 )
                 preview_path = None
         finally:
-            staging.unlink(missing_ok=True)
+            try:
+                staging.unlink(missing_ok=True)
+            except OSError:
+                # A cache I/O failure must not obscure the outcome of promotion.
+                logging.getLogger(__name__).warning(
+                    "Cannot remove staged preview for %s", job_id
+                )
         return {
             "source_id": source_id,
             "record": str(project / "sources" / f"{source_id}.json"),
