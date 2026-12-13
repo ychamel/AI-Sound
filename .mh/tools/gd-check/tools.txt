@@ -1,0 +1,3 @@
+# gdtoolkit (gdformat + gdlint) for Godot 4 GDScript, installed into $MH_TOOL_DATA/gd-check/venv.
+gdtoolkit==4.8.0
+lark==1.2.2
