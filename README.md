@@ -21,6 +21,10 @@ uv venv .venv && uv pip install --python .venv/bin/python -e ".[test]"
 
 Walkthrough from brief to bank: [docs/release.md](docs/release.md). Play the game: [docs/godot.md](docs/godot.md).
 
+In another MetaHarness game project, install the
+[Tide CPU tool](.mh/tools/tide/SKILL.md) and use
+[Tide generate](.mh/tools/tide-generate/SKILL.md) for local CUDA batches.
+
 ## Map
 
 | Topic | Doc |
