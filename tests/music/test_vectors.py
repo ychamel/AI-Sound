@@ -10,7 +10,11 @@ import pytest
 
 from tide.music import MusicTransport, music_layers, schedule, state_at
 
-VECTORS = json.loads((Path(__file__).parent / "vectors" / "transition_vectors.json").read_text(encoding="utf-8"))
+VECTORS = json.loads(
+    (Path(__file__).parent / "vectors" / "transition_vectors.json").read_text(
+        encoding="utf-8"
+    )
+)
 MUSICS = VECTORS["musics"]
 SCHEDULE = VECTORS["schedule_cases"]
 PLAIN = [c for c in SCHEDULE if "pause" not in c]
@@ -37,7 +41,9 @@ def test_schedule_vector_decisions_and_state(case):
     rows = schedule(music, case["initial"], actions(case), case["frames"])
     assert rows == case["expected_decisions"]
     for want in case["expected_state_at"]:
-        assert state_at(music, case["initial"], rows, want["frame"]) == {k: want[k] for k in ("section", "level", "score_frame")}
+        assert state_at(music, case["initial"], rows, want["frame"]) == {
+            k: want[k] for k in ("section", "level", "score_frame")
+        }
 
 
 @pytest.mark.parametrize("case", PLAIN, ids=[c["name"] for c in PLAIN])
@@ -54,7 +60,9 @@ def test_transport_vector_matches_the_scheduler(case):
             transport.cancel(r["target"])
     transport.advance(case["frames"] - 1 - transport.frame)
     decided = transport.decisions()
-    assert [d for d in decided if d["status"] != "pending"] == [d for d in case["expected_decisions"] if d["status"] != "pending"]
+    assert [d for d in decided if d["status"] != "pending"] == [
+        d for d in case["expected_decisions"] if d["status"] != "pending"
+    ]
 
 
 @pytest.mark.parametrize("case", PAUSED, ids=[c["name"] for c in PAUSED])
@@ -66,7 +74,9 @@ def test_pause_vector(case):
     for r in sorted(case["requests"], key=lambda r: r["frame"]):
         transport.advance(r["frame"] - wall)
         wall = r["frame"]
-        (transport.request_level if r["op"] == "level" else transport.request_section)(r["value"])
+        (transport.request_level if r["op"] == "level" else transport.request_section)(
+            r["value"]
+        )
     for at, frames in sorted(pauses.items()):
         transport.advance(at - wall)
         transport.pause()
@@ -83,7 +93,9 @@ def test_pause_vector(case):
             fresh.request_level(r["value"])
         fresh.advance(want["frame"] - fresh.frame)
         state = fresh.state()
-        assert {k: state[k] for k in ("section", "level", "score_frame")} == {k: want[k] for k in ("section", "level", "score_frame")}
+        assert {k: state[k] for k in ("section", "level", "score_frame")} == {
+            k: want[k] for k in ("section", "level", "score_frame")
+        }
 
 
 GAINS = [pytest.param(c, id=c["name"]) for c in VECTORS["gain_cases"]]
@@ -97,6 +109,8 @@ def test_gain_vectors_on_constant_stems(case):
     layers = music_layers(music, ones, case["initial"], case["decisions"], frames)
     for probe in case["probes"]:
         voices = probe.get("expected_voice_gains")
-        want = probe["expected_gate_gain"] * (sum(v["gain"] for v in voices) if voices is not None else 1.0)
+        want = probe["expected_gate_gain"] * (
+            sum(v["gain"] for v in voices) if voices is not None else 1.0
+        )
         got = float(layers[probe["stem"]][probe["frame"], 0])
         assert got == pytest.approx(want, abs=2e-6), probe

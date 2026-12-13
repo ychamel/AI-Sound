@@ -124,9 +124,11 @@ def _record(name: str, spec: Doc, source_id: str, frames: int) -> Doc:
                 "holder": "Tide Gate project",
                 "license": "Original work, project-owned",
                 "evidence": [
-                    f"The Tide music workstream agent created {name} with tide.music.bake "
-                    "from the committed bake spec for this project. Authorized for game "
-                    "and standalone pack use."
+                    (
+                        f"The Tide music workstream agent created {name} with "
+                        "tide.music.bake from the committed bake spec for this project. "
+                        "Authorized for game and standalone pack use."
+                    )
                 ],
                 "game": "allow",
                 "pack": "allow",

@@ -61,7 +61,10 @@ def resolve_pitch(chord: Doc, degree: int, transpose_st: int = 0) -> int:
             "root_midi must be an integer",
             "Use an integer MIDI note number for the chord root.",
         )
-    if any(not isinstance(interval, int) or isinstance(interval, bool) for interval in intervals):
+    if any(
+        not isinstance(interval, int) or isinstance(interval, bool)
+        for interval in intervals
+    ):
         raise TideError(
             "INVALID_INPUT",
             "chord#/intervals",
