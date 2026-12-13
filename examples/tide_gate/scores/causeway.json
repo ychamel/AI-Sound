@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "kind": "score",
+  "id": "causeway",
+  "seed": 329,
+  "ppq": 960,
+  "meter": [4, 4],
+  "tempo": [{"tick": 0, "bpm": 96}],
+  "length_ticks": 46080,
+  "harmony": [
+    {"tick": 0, "root_midi": 50, "intervals": [0, 2, 7, 10]},
+    {"tick": 7680, "root_midi": 48, "intervals": [0, 2, 7, 9]},
+    {"tick": 15360, "root_midi": 46, "intervals": [0, 4, 7, 11]},
+    {"tick": 23040, "root_midi": 50, "intervals": [0, 3, 7, 10]},
+    {"tick": 30720, "root_midi": 43, "intervals": [0, 3, 7, 10]},
+    {"tick": 38400, "root_midi": 45, "intervals": [0, 1, 7, 10]}
+  ],
+  "instruments": {
+    "gut": {"patch": "pluck", "settings": {"brightness": 0.36, "decay_s": 2.4, "pan": -0.16}},
+    "vault": {"patch": "bronze", "settings": {"strike": 0.25, "decay_s": 4.6}},
+    "mist": {"patch": "pad", "settings": {"attack_s": 0.75, "release_s": 1.4, "detune_cents": 5, "brightness": 0.22}},
+    "step": {"patch": "sub", "settings": {"attack_s": 0.008, "release_s": 0.23, "drive": 0.32}},
+    "bell": {
+      "patch": "sampler",
+      "source_id": "ea5b49499b9dff2bda1fe7cc7bf14483f4b7478e40d941b864022f3c3e28a214",
+      "root_midi": 81,
+      "settings": {"pan": 0.28, "attack_s": 0.002, "release_s": 0.7}
+    }
+  },
+  "motifs": {
+    "theme": {
+      "ticks": 7680,
+      "notes": [
+        {"tick": 0, "duration_ticks": 1200, "degree": 0, "velocity": 0.76, "articulation": "normal"},
+        {"tick": 1440, "duration_ticks": 480, "degree": 2, "velocity": 0.64, "articulation": "normal"},
+        {"tick": 1920, "duration_ticks": 720, "degree": 3, "velocity": 0.59, "articulation": "soft"},
+        {"tick": 3120, "duration_ticks": 1440, "degree": 2, "velocity": 0.71, "articulation": "normal"},
+        {"tick": 5040, "duration_ticks": 480, "degree": 1, "velocity": 0.5, "articulation": "soft"},
+        {"tick": 5760, "duration_ticks": 1440, "degree": 0, "velocity": 0.6, "articulation": "normal"}
+      ]
+    },
+    "drift": {
+      "ticks": 7680,
+      "notes": [
+        {"tick": 0, "duration_ticks": 6720, "degree": 0, "velocity": 0.52, "articulation": "normal"},
+        {"tick": 2880, "duration_ticks": 4320, "degree": 2, "velocity": 0.36, "articulation": "soft"}
+      ]
+    },
+    "tread": {
+      "ticks": 3840,
+      "notes": [
+        {"tick": 0, "duration_ticks": 360, "degree": 0, "velocity": 0.78, "articulation": "accent"},
+        {"tick": 1680, "duration_ticks": 240, "degree": 2, "velocity": 0.42, "articulation": "staccato"},
+        {"tick": 2400, "duration_ticks": 360, "degree": 0, "velocity": 0.58, "articulation": "normal"}
+      ]
+    },
+    "glint": {
+      "ticks": 7680,
+      "notes": [
+        {"tick": 960, "duration_ticks": 1440, "degree": 4, "velocity": 0.74, "articulation": "normal"},
+        {"tick": 3840, "duration_ticks": 960, "degree": 3, "velocity": 0.68, "articulation": "normal"},
+        {"tick": 4560, "duration_ticks": 1680, "degree": 2, "velocity": 0.58, "articulation": "normal"}
+      ]
+    }
+  },
+  "stems": {
+    "score": {
+      "bus": "music", "min_level": 0, "gain_db": -3,
+      "parts": [
+        {"tick": 0, "motif": "theme", "instrument": "gut", "transpose_st": 12, "gain_db": -3},
+        {"tick": 7680, "motif": "theme", "instrument": "gut", "transpose_st": 12, "gain_db": -6},
+        {"tick": 15360, "motif": "theme", "instrument": "gut", "transpose_st": 12, "gain_db": -3},
+        {"tick": 23040, "motif": "theme", "instrument": "gut", "transpose_st": 12, "gain_db": -4},
+        {"tick": 30720, "motif": "theme", "instrument": "vault", "transpose_st": 0, "gain_db": -3},
+        {"tick": 38400, "motif": "theme", "instrument": "vault", "transpose_st": 0, "gain_db": -5},
+        {"tick": 0, "motif": "drift", "instrument": "mist", "transpose_st": 0, "gain_db": -9},
+        {"tick": 7680, "motif": "drift", "instrument": "mist", "transpose_st": 0, "gain_db": -9},
+        {"tick": 15360, "motif": "drift", "instrument": "mist", "transpose_st": 0, "gain_db": -9},
+        {"tick": 23040, "motif": "drift", "instrument": "mist", "transpose_st": 0, "gain_db": -9},
+        {"tick": 30720, "motif": "drift", "instrument": "mist", "transpose_st": 0, "gain_db": -9},
+        {"tick": 38400, "motif": "drift", "instrument": "mist", "transpose_st": 0, "gain_db": -9}
+      ],
+      "performances": []
+    },
+    "pulse": {
+      "bus": "music", "min_level": 1, "gain_db": -7,
+      "parts": [
+        {"tick": 0, "motif": "tread", "instrument": "step", "transpose_st": -12, "gain_db": -6},
+        {"tick": 3840, "motif": "tread", "instrument": "step", "transpose_st": -12, "gain_db": -6},
+        {"tick": 7680, "motif": "tread", "instrument": "step", "transpose_st": -12, "gain_db": -6},
+        {"tick": 11520, "motif": "tread", "instrument": "step", "transpose_st": -12, "gain_db": -6},
+        {"tick": 15360, "motif": "tread", "instrument": "step", "transpose_st": -12, "gain_db": -6},
+        {"tick": 19200, "motif": "tread", "instrument": "step", "transpose_st": -12, "gain_db": -6},
+        {"tick": 23040, "motif": "tread", "instrument": "step", "transpose_st": -12, "gain_db": -6},
+        {"tick": 26880, "motif": "tread", "instrument": "step", "transpose_st": -12, "gain_db": -6},
+        {"tick": 30720, "motif": "tread", "instrument": "step", "transpose_st": -12, "gain_db": -6},
+        {"tick": 34560, "motif": "tread", "instrument": "step", "transpose_st": -12, "gain_db": -6},
+        {"tick": 38400, "motif": "tread", "instrument": "step", "transpose_st": -12, "gain_db": -6},
+        {"tick": 42240, "motif": "tread", "instrument": "step", "transpose_st": -12, "gain_db": -6}
+      ],
+      "performances": []
+    },
+    "crest": {
+      "bus": "music", "min_level": 2, "gain_db": -5,
+      "parts": [
+        {"tick": 0, "motif": "glint", "instrument": "bell", "transpose_st": 12, "gain_db": -4},
+        {"tick": 15360, "motif": "glint", "instrument": "bell", "transpose_st": 12, "gain_db": -4},
+        {"tick": 23040, "motif": "glint", "instrument": "bell", "transpose_st": 12, "gain_db": -4},
+        {"tick": 30720, "motif": "glint", "instrument": "bell", "transpose_st": 0, "gain_db": -4},
+        {"tick": 38400, "motif": "glint", "instrument": "bell", "transpose_st": 0, "gain_db": -4}
+      ],
+      "performances": [
+        {
+          "source_id": "c1cb8ee860e8b872c5417345442f5678a08864d46e75e2e35bc9b2d282540445",
+          "start_native": 0, "end_native": 480000, "tick": 7680, "gain_db": -6
+        }
+      ]
+    }
+  },
+  "sections": [
+    {"id": "shore", "start_tick": 0, "end_tick": 30720, "loop": true},
+    {"id": "beyond", "start_tick": 30720, "end_tick": 46080, "loop": true}
+  ],
+  "transitions": [
+    {"from": "shore", "to": "beyond", "quantize": "bar", "fade_frames": 24000, "stinger_event_id": "arrival"},
+    {"from": "beyond", "to": "shore", "quantize": "bar", "fade_frames": 24000}
+  ],
+  "level_quantize": "bar",
+  "fade_frames": 2400
+}

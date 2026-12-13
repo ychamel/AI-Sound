@@ -116,9 +116,8 @@ its median absolute step was 0.029 for coast, 1.867 inside and 0.059 for the
 winch. Profile A with decoded assets and music omitted peaked at 0.3472 in
 replay (33 steps) and 0.4442 in stress (14 dropped retries).
 
-### Headroom estimate
+### Headroom (measured on the integrated example)
 
-If each of the two active replay stems peaks at or below unity after stem
-gain, the music bus at −12 dB adds at most 0.5024. Even coincident peaks
-then sum to at most 0.8496 in either profile. The causeway score was absent
-in this checkout. Measure both complete mixes after integration.
+`scene:replay` with the real `causeway` score: full dry mix peak A -8.83 dBFS, B -9.11 dBFS (no overload samples);
+RMS A -32.08 dBFS, B -32.17 dBFS (plain RMS over 20 s, not a loudness standard). Crest stem is inaudible through the
+replay and is reported as a silent layer. Listening judgments of the scored scene remain open.
