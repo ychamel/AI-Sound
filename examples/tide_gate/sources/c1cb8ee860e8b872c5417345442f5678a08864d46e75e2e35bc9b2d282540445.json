@@ -75,9 +75,9 @@
   "sample_rate": 96000,
   "source_id": "c1cb8ee860e8b872c5417345442f5678a08864d46e75e2e35bc9b2d282540445",
   "tags": [
-    "shore_answer",
     "bronze",
-    "performance"
+    "performance",
+    "shore_answer"
   ],
   "version": 1
 }
