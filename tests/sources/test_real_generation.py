@@ -1,7 +1,7 @@
 """Opt-in real generation on the local GPU. Skips with a precise blocker record; never fakes success.
 
 Rerun: TIDE_REAL_GPU=1 python -m pytest tests/sources/test_real_generation.py -s
-Evidence is written to build/sources/real_generation.json (status: OPEN | VERIFIED | FAILED).
+Evidence is written to build/sources/real_generation.json.
 """
 
 from __future__ import annotations
@@ -17,6 +17,18 @@ from tide.worker.probe import device_probe
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / "build" / "sources" / "real_generation.json"
 RERUN = "TIDE_REAL_GPU=1 inference/evaluate/real_acceptance.sh --model <model-id>"
+
+
+def test_explicit_sfx_model_can_be_measured_without_music(tmp_path, monkeypatch):
+    from tide_inference.evaluate_real import _models
+
+    model = "stable-audio-3-small-sfx-base"
+    monkeypatch.setenv("TIDE_REAL_MODELS", model)
+    plan = _models(tmp_path)
+    assert {kind: entry.model_id for kind, entry in plan.items()} == {
+        "ingredient": model,
+        "texture": model,
+    }
 
 
 def test_real_generation_on_gpu():

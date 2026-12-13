@@ -64,7 +64,7 @@ def _models(home: Path) -> dict[str, ModelEntry]:
             raise ValueError(f"Unknown model {name}. Select a catalog id.")
         for kind in entries[name].kinds:
             plan.setdefault(kind, entries[name])
-    if missing := CASES.keys() - plan.keys():
+    if not selected and (missing := CASES.keys() - plan.keys()):
         raise ValueError(f"Add models supporting {sorted(missing)}")
     return plan
 
@@ -195,6 +195,7 @@ def _pair(
     kind: str,
     evidence: Doc,
     owner: Path | None,
+    cancel_duration_s: float | None = None,
 ) -> None:
     duration, prompt = CASES[kind]
     device = evidence["device"]
@@ -236,15 +237,22 @@ def _pair(
                 "peak_vram_mb": peak,
                 "source_id": job["source_id"],
             }
-        if kind == "music":
+        if cancel_duration_s is not None:
             sources = project / "sources"
             before = set(sources.iterdir())
             cancelled = _job(
-                socket, {**params, "seed": 3, "duration_s": 90}, cancel=True
+                socket,
+                {**params, "seed": 3, "duration_s": cancel_duration_s},
+                cancel=True,
             )
             if cancelled.get("source_id") or before != set(sources.iterdir()):
                 raise ValueError("Cancelled job promoted a source")
-            evidence["cancel"] = {"state": "cancelled", "promoted": False}
+            evidence["cancel"] = {
+                "state": "cancelled",
+                "promoted": False,
+                "kind": kind,
+                "duration_s": cancel_duration_s,
+            }
     for label in ("cold", "warm"):
         _measure(project, pair[label])
     pair["reopened_after_shutdown"] = True
@@ -287,12 +295,22 @@ def run_real_acceptance(
         try:
             evidence["rights_attestation"] = load_attestation(owner)
             plan = _models(home)
+            evidence["missing_kinds"] = [kind for kind in CASES if kind not in plan]
             project.mkdir()
+            cancel_kind = next(kind for kind in reversed(CASES) if kind in plan)
             for kind in CASES:
-                _pair(home, project, plan[kind], kind, evidence, owner)
+                if kind not in plan:
+                    continue
+                cancel_duration = (
+                    {"ingredient": 12.0, "texture": 60.0, "music": 90.0}[kind]
+                    if kind == cancel_kind
+                    else None
+                )
+                _pair(home, project, plan[kind], kind, evidence, owner, cancel_duration)
             evidence["status"] = "OBSERVATION" if allow_cpu else "MEASURED"
             if (
                 not allow_cpu
+                and not evidence["missing_kinds"]
                 and evidence["listening_notes"]
                 and evidence["rights_attestation"]
             ):
