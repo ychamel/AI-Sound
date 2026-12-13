@@ -195,17 +195,13 @@ def test_manifest_hashes_audio_and_refreshes_only_after_a_wav_changes(
             relative_mix = f"{variant['profile']}/mix.wav"
             assert mix["sha256"] == _sha256(review.parent / relative_mix)
             assert mix["url"].startswith(f"/files/{slot}/{relative_mix}?")
-            mix_query = urllib.parse.parse_qs(
-                urllib.parse.urlsplit(mix["url"]).query
-            )
+            mix_query = urllib.parse.parse_qs(urllib.parse.urlsplit(mix["url"]).query)
             assert mix_query["v"] == [mix["sha256"][:12]]
             assert list(variant["layers"]) == list(_LAYER_ORDER)
             for layer, entry in variant["layers"].items():
                 path = review.parent / f"{variant['profile']}/{layer}.wav"
                 assert entry["sha256"] == _sha256(path)
-                layer_query = urllib.parse.parse_qs(
-                    urllib.parse.urlsplit(entry["url"]).query
-                )
+                layer_query = urllib.parse.parse_qs(urllib.parse.urlsplit(entry["url"]).query)
                 assert layer_query["v"] == [entry["sha256"][:12]]
 
         _, _, stable = _json_request(server, "/api/manifest")
