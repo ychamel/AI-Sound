@@ -22,10 +22,10 @@ installed. The tool reads `TIDE_INFERENCE_HOME`, defaulting to
 if yours is elsewhere. For environment setup, see `docs/sources.md` in the
 AI-sound checkout. The worker loads weights offline.
 
-The tool starts `inference/serve.sh` from the checkout recorded at CPU
-installation. Pass `--checkout /path/to/AI-sound` if you installed a wheel
-or moved the checkout. A compatible CPU package and worker checkout should
-come from the same Tide version.
+The tool starts `inference/serve.sh` and loads Tide's worker-side code from
+the checkout recorded at CPU installation. Pass `--checkout /path/to/AI-sound`
+if you installed a wheel or moved the checkout. Use a CPU package and worker
+checkout from the same Tide version.
 
 ## Generate three footstep takes
 

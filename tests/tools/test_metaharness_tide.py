@@ -88,8 +88,11 @@ def installed(tool_data: Path, tmp_path: Path) -> Path:
     worker.write_text(
         """\
 import os
+from pathlib import Path
 from fakes import FakeBackend
 from tide_inference import serve
+
+assert Path(os.environ['PYTHONPATH']) == Path(__file__).resolve().parents[1]
 
 def backend(model, revision, device, _models_dir):
     assert device == 'cuda'

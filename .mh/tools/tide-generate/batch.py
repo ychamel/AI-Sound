@@ -84,7 +84,8 @@ def worker_command(args: argparse.Namespace, data: Path) -> tuple[list[str], Doc
         if not recorded:
             raise ValueError("pass --checkout when Tide was installed from a wheel")
         checkout = Path(recorded)
-    serve = checkout.resolve() / "inference" / "serve.sh"
+    checkout = checkout.resolve()
+    serve = checkout / "inference" / "serve.sh"
     if not os.access(serve, os.X_OK):
         raise ValueError(f"cannot execute {serve}; supply an AI-sound --checkout")
     home = Path(
@@ -95,7 +96,12 @@ def worker_command(args: argparse.Namespace, data: Path) -> tuple[list[str], Doc
     command = [str(serve), "--model", args.model, "--device", "cuda"]
     if args.attestation:
         command.extend(["--attestation", str(args.attestation.resolve(strict=True))])
-    return command, {**os.environ, "TIDE_INFERENCE_HOME": str(home)}
+    # The prepared venv may refer to another checkout through an editable install.
+    return command, {
+        **os.environ,
+        "TIDE_INFERENCE_HOME": str(home),
+        "PYTHONPATH": str(checkout),
+    }
 
 
 def ready(
