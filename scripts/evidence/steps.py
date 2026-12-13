@@ -209,10 +209,14 @@ class Step:
                 arg.replace("{bank}", str(bank)).replace("{out}", str(out))
                 for arg in shlex.split(command)
             ]
-        elif shutil.which("godot") and (ROOT / "godot").is_dir():
+        elif (godot := os.environ.get("GODOT") or shutil.which("godot")) and (
+            ROOT / "godot"
+        ).is_dir():
             argv = [
-                "godot",
+                godot,
                 "--headless",
+                "--audio-driver",
+                "Dummy",
                 "--path",
                 "godot",
                 "-s",
@@ -226,6 +230,14 @@ class Step:
         for key, value in (("bank", bank), ("out", out)):
             if "{" + key + "}" not in (command or ""):
                 argv.extend(["--" + key, str(value)])
+        xdg = self.work / "xdg"
+        for key, name in (
+            ("CACHE", "c"),
+            ("CONFIG", "f"),
+            ("DATA", "d"),
+            ("STATE", "s"),
+        ):
+            self.env[f"XDG_{key}_HOME"] = str(xdg / name)
         self.process(argv)
         report = out / "engine.json"
         if not report.is_file():
