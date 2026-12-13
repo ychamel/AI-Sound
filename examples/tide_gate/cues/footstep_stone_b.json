@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "kind": "cue",
+  "id": "footstep_stone_b",
+  "intent": "Heel on granite, then a short scrape of grit under the toe.",
+  "seed": 73,
+  "frames": 7296,
+  "layers": [
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 147,
+      "offset_frame": 0,
+      "frames": 4608,
+      "gain_db": -11,
+      "attack_frames": 94,
+      "release_frames": 700,
+      "decay_frames": 6200,
+      "end_hz": 79
+    },
+    {
+      "type": "noise",
+      "color": "white",
+      "offset_frame": 0,
+      "frames": 3010,
+      "gain_db": -10,
+      "attack_frames": 32,
+      "release_frames": 160,
+      "decay_frames": 4020,
+      "lowpass_hz": 5300
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 1046,
+      "offset_frame": 0,
+      "frames": 1850,
+      "gain_db": -22,
+      "attack_frames": 28,
+      "release_frames": 240,
+      "decay_frames": 2300
+    },
+    {
+      "type": "noise",
+      "color": "pink",
+      "offset_frame": 2880,
+      "frames": 4416,
+      "gain_db": -18,
+      "attack_frames": 410,
+      "release_frames": 1550,
+      "decay_frames": 6200,
+      "lowpass_hz": 3700
+    }
+  ]
+}

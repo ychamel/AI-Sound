@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "kind": "cue",
+  "id": "coast_bed",
+  "intent": "Wind below the parapet with overlapping breakers washing left to right.",
+  "seed": 73,
+  "frames": 288000,
+  "layers": [
+    {
+      "type": "noise",
+      "color": "brown",
+      "offset_frame": 0,
+      "frames": 288000,
+      "gain_db": -27,
+      "attack_frames": 480,
+      "release_frames": 0,
+      "lowpass_hz": 380
+    },
+    {
+      "type": "noise",
+      "color": "pink",
+      "offset_frame": 0,
+      "frames": 288000,
+      "gain_db": -29,
+      "attack_frames": 720,
+      "release_frames": 0,
+      "pan": 0.28,
+      "lowpass_hz": 2600
+    },
+    {
+      "type": "noise",
+      "color": "white",
+      "offset_frame": 9200,
+      "frames": 171000,
+      "gain_db": -18,
+      "attack_frames": 48000,
+      "release_frames": 114000,
+      "pan": -0.65,
+      "lowpass_hz": 3200
+    },
+    {
+      "type": "noise",
+      "color": "pink",
+      "offset_frame": 125000,
+      "frames": 147000,
+      "gain_db": -25,
+      "attack_frames": 56000,
+      "release_frames": 83000,
+      "pan": 0.66,
+      "lowpass_hz": 4300
+    },
+    {
+      "type": "noise",
+      "color": "white",
+      "offset_frame": 179000,
+      "frames": 95400,
+      "gain_db": -21,
+      "attack_frames": 27100,
+      "release_frames": 67100,
+      "pan": 0.28,
+      "lowpass_hz": 4900
+    }
+  ],
+  "loop": [
+    2400,
+    288000
+  ]
+}

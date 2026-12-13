@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "kind": "event",
+  "id": "gate_unlock_bronze",
+  "family": "script",
+  "behavior": "one_shot",
+  "bus": "signal",
+  "gain_db": 0,
+  "priority": 240,
+  "spatial": false,
+  "polyphony": 2,
+  "cooldown_frames": 24000,
+  "release_frames": 0,
+  "selection": "first",
+  "parameters": {},
+  "takes": [
+    {
+      "id": "gate_chime_bronze",
+      "cue_id": "gate_chime_bronze"
+    }
+  ]
+}
