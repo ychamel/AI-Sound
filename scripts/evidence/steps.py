@@ -218,6 +218,8 @@ class Step:
                 "-s",
                 "res://driver/stress_driver.gd",
                 "--",
+                "--case",
+                "all",
             ]
         else:
             raise Unavailable("Godot executable or project unavailable")
