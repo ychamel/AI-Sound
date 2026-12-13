@@ -1,0 +1,121 @@
+{
+  "cancel": {
+    "duration_s": 60.0,
+    "kind": "texture",
+    "promoted": false,
+    "state": "cancelled"
+  },
+  "criterion": "AC3 real local generation",
+  "device": "cuda",
+  "gpu": {
+    "available": true,
+    "driver": "595.112.07",
+    "free_vram_mb": 5743,
+    "gpu": "NVIDIA GeForce GTX 1660 Ti",
+    "kernel_module": "595.112.07",
+    "next_action": null,
+    "nvml": null,
+    "reason": null,
+    "total_vram_mb": 6144
+  },
+  "listening_notes": [],
+  "missing_kinds": [
+    "music"
+  ],
+  "opt_in": true,
+  "project": "real-33378c8ba06f40d9bc5b2546c4defebc",
+  "rerun": "TIDE_REAL_GPU=1 inference/evaluate/real_acceptance.sh",
+  "rights_attestation": null,
+  "status": "MEASURED",
+  "takes": {
+    "ingredient": {
+      "cold": {
+        "dc_offset": -0.0030670941341668367,
+        "duration_s": 1.5,
+        "elapsed_s": 30.650800680999964,
+        "inference_s": 30.633531372000107,
+        "load_s": 14.919095682000261,
+        "measured_duration_s": 1.5,
+        "model": "stable-audio-3-small-sfx-base",
+        "peak": 1.0,
+        "peak_vram_mb": 1692.2529296875,
+        "prompt": "One dry wooden block impact, close microphone, no reverb",
+        "queue_position": 1.0,
+        "reopened_after_shutdown": true,
+        "revision": "b332479a012f83c24c4381f331ce594284ec8a81",
+        "rms_dbfs": -8.088266079794105,
+        "seed": 1,
+        "silence_ratio": 0.00016628873771730915,
+        "source_id": "601102e3c7cc5300dfcac11600ac58b33b977fc47e28e530a24bf89a492f0128",
+        "submit_to_running_observed_s": 0.006255178000174055
+      },
+      "peak_vram_mb": 1694.3447265625,
+      "reopened_after_shutdown": true,
+      "warm": {
+        "dc_offset": -0.022565672174096107,
+        "duration_s": 1.5,
+        "elapsed_s": 29.22963198599973,
+        "inference_s": 29.220454751000034,
+        "load_s": 14.919095682000261,
+        "measured_duration_s": 1.5,
+        "model": "stable-audio-3-small-sfx-base",
+        "peak": 1.0,
+        "peak_vram_mb": 1694.3447265625,
+        "prompt": "One dry wooden block impact, close microphone, no reverb",
+        "queue_position": 1.0,
+        "reopened_after_shutdown": true,
+        "revision": "b332479a012f83c24c4381f331ce594284ec8a81",
+        "rms_dbfs": -3.513849891384942,
+        "seed": 2,
+        "silence_ratio": 0.0,
+        "source_id": "309cb7210d44a27fc5ca4109837f1bb4b948101f2ce60036000e522d05e8dcdb",
+        "submit_to_running_observed_s": 0.006120014000771334
+      }
+    },
+    "texture": {
+      "cold": {
+        "dc_offset": 0.0001927240373333916,
+        "duration_s": 20,
+        "elapsed_s": 56.3805585250002,
+        "inference_s": 56.28047157600031,
+        "load_s": 10.99674361399957,
+        "measured_duration_s": 20.0,
+        "model": "stable-audio-3-small-sfx-base",
+        "peak": 0.360595703125,
+        "peak_vram_mb": 1726.47900390625,
+        "prompt": "Continuous gentle surf washing across a pebble beach, no music",
+        "queue_position": 1.0,
+        "reopened_after_shutdown": true,
+        "revision": "b332479a012f83c24c4381f331ce594284ec8a81",
+        "rms_dbfs": -30.221455617802704,
+        "seed": 1,
+        "silence_ratio": 0.04456235827664399,
+        "source_id": "2c58f7e3805cadcf90882856c8548c3d335678efdccc9c7040662b7fa9f1f333",
+        "submit_to_running_observed_s": 0.006061434000002919
+      },
+      "peak_vram_mb": 1726.47900390625,
+      "reopened_after_shutdown": true,
+      "warm": {
+        "dc_offset": 5.2758929086849093e-05,
+        "duration_s": 20,
+        "elapsed_s": 55.829734474999896,
+        "inference_s": 55.73595868099983,
+        "load_s": 10.99674361399957,
+        "measured_duration_s": 20.0,
+        "model": "stable-audio-3-small-sfx-base",
+        "peak": 0.53857421875,
+        "peak_vram_mb": 1724.69091796875,
+        "prompt": "Continuous gentle surf washing across a pebble beach, no music",
+        "queue_position": 1.0,
+        "reopened_after_shutdown": true,
+        "revision": "b332479a012f83c24c4381f331ce594284ec8a81",
+        "rms_dbfs": -26.58133370134374,
+        "seed": 2,
+        "silence_ratio": 0.03331292517006803,
+        "source_id": "dab822b2cfa3c74a040122181be1773935da0bc64994d85d6a7e4aa41fdae876",
+        "submit_to_running_observed_s": 0.006150721999802045
+      }
+    }
+  },
+  "version": 1
+}

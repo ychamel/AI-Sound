@@ -60,7 +60,7 @@ JSON over a Unix socket; socket paths must be at most 100 bytes, SRC-011). The s
 ```
 inference/setup.sh                                                    # env, several GB, no weights
 $TIDE_INFERENCE_HOME/venv/bin/python -m tide_inference.fetch --model <id> [--dry-run]   # explicit weight download (SRC-013)
-inference/serve.sh --model <id> [--device cuda|cpu] [--socket PATH] [--attestation FILE]
+inference/serve.sh --model <id> [--device cuda|cpu] [--precision fp16|fp32] [--socket PATH] [--attestation FILE]
 python -m tide.worker probe                                           # one JSON line, see below
 ```
 
@@ -74,13 +74,17 @@ models and pins revisions. Jobs: submit, status, cancel, shutdown. Cancel is hon
 the instant before promotion into the store; after it the job ends `succeeded` (SRC-014). A take generated
 from `conditioning_id` records `parents=[conditioning_id]`.
 
+The CUDA worker defaults to fp16. Use `--precision fp32` to load a full-precision diffusion
+model. The CPU worker uses fp32. The chosen precision is recorded in the generated source's
+provenance. On the GTX 1660 Ti, fp32 used up to 2,954 MiB reserved and was 4.3–4.6× faster
+for matched warm Euler cases. [Benchmark measurements](benchmark.md#measured-performance)
+
 ### Probe
 
 `python -m tide.worker probe` prints one JSON line with `service` (`running` or not), `gpu` (available,
 driver, VRAM, kernel module, reason, next action) and `next_action`. It works with no worker running and no
-GPU, and it never raises. Reason text depends on what the process can see: from a normal shell a
-driver/library mismatch reads "NVML 595.112 vs kernel module 595.99.02", while inside a sandbox `nvidia-smi`
-may only report "exit status 9, couldn't communicate with the NVIDIA driver". Both mean the GPU is unusable.
+GPU, and it never raises. Inside `gpu_run` it reported `gpu.available: true` for the GTX 1660 Ti
+with driver 595.112.07 and 6,144 MiB VRAM. The ordinary shell in this environment hides the GPU.
 
 ### Rights policy (SRC-004)
 
@@ -92,12 +96,14 @@ release rights. See `docs/models.md` for the licence details.
 ## Real acceptance (AC3) and evidence levels
 
 `TIDE_REAL_GPU=1 inference/evaluate/real_acceptance.sh --model <id>` generates real takes, ingests them, and
-writes `build/sources/real_generation.json` with queue, load and generation timing. Without `TIDE_REAL_GPU`
+writes `build/sources/real_generation.json` with queue, load and generation timing. An explicit model selection
+measures the worker kinds supported by those models and records omitted kinds in `missing_kinds`.
+Without `TIDE_REAL_GPU`
 (or with an unhealthy device probe) the test skips, does no network access, and writes the same file with
 `status: OPEN`, the blocker and the rerun command (SRC-010). Statuses (SRC-015):
 
-- `VERIFIED`: GPU run with non-empty listening notes and a rights attestation. Only this closes AC3.
-- `MEASURED`: GPU run without listening notes or attestation.
+- `VERIFIED`: GPU run covering all acceptance kinds, with non-empty listening notes and a rights attestation. This closes AC3.
+- `MEASURED`: GPU timings and successful checks exist for the recorded kinds. Review `missing_kinds`, listening notes and attestation for outstanding evidence.
 - `OBSERVATION`: CPU run (`--allow-cpu`). Never AC3 evidence (SRC-006).
 
 ## Tests
@@ -111,9 +117,9 @@ Exactly one test skips by default: the real generation test.
 
 ## Open items
 
-- **AC3 is OPEN**: the NVIDIA driver and library versions mismatch and only the owner can reload the module.
-  Rerun the command above once `python -m tide.worker probe` reports `gpu.available: true`.
-- Gated post-trained Stable Audio 3 repositories answered 401 anonymously; whether the owner's account has
-  access is unknown. The ungated `*-base` models are the catalog fallback.
-- Listening notes and a rights attestation are required from a person before any evidence is `VERIFIED`.
+- **AC3 is MEASURED and remains open.** The real GPU run reopened both cold/warm ingredient and texture pairs
+  after worker shutdown and cancelled a running texture generation without promoting a source.
+  Music worker coverage, human listening notes and a rights attestation are outstanding. [Benchmark and acceptance evidence](benchmark.md)
+- Gated post-trained Stable Audio 3 repositories returned HTTP 401 anonymously. Owner access remains unknown.
+  Only small-sfx-base was installed. Public small-music-base and medium-base remain unmeasured.
 - `store.lineage` and `search(like=)` are additive API (SRC-008); T may expose `like` and the probe extras.

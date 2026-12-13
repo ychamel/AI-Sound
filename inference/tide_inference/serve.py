@@ -13,16 +13,25 @@ from typing import cast
 from tide.common import TideError
 from tide.worker.protocol import socket_path
 from tide_inference.backend import Backend
-from tide_inference.catalog import catalog
+from tide_inference.catalog import PRECISIONS, catalog
 from tide_inference.rights import load_attestation
 from tide_inference.server import WorkerServer
 
 
-def _backend(model_id: str, revision: str, device: str, models_dir: Path) -> Backend:
+def _backend(
+    model_id: str,
+    revision: str,
+    device: str,
+    models_dir: Path,
+    precision: str | None = None,
+) -> Backend:
     from tide_inference.sa3_backend import StableAudio3Backend
 
     return cast(
-        Backend, StableAudio3Backend(model_id, revision, device, str(models_dir))
+        Backend,
+        StableAudio3Backend(
+            model_id, revision, device, str(models_dir), precision=precision
+        ),
     )
 
 
@@ -35,6 +44,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--model", required=True, choices=entries)
     parser.add_argument("--revision")
     parser.add_argument("--device", choices=("cuda", "cpu"), default="cuda")
+    parser.add_argument(
+        "--precision",
+        choices=PRECISIONS,
+        help="model precision (default: fp16 on CUDA, fp32 on CPU)",
+    )
     parser.add_argument("--socket", type=Path)
     parser.add_argument("--attestation", type=Path)
     parser.add_argument("--models-dir", type=Path, default=home / "models")
@@ -50,7 +64,9 @@ def main(argv: list[str] | None = None) -> int:
             )
         path = args.socket or socket_path()
         owner = load_attestation(args.attestation)
-        backend = _backend(args.model, revision.lower(), args.device, args.models_dir)
+        backend = _backend(
+            args.model, revision.lower(), args.device, args.models_dir, args.precision
+        )
         server = WorkerServer(backend, path, attestation=owner)
         server.start()
         try:

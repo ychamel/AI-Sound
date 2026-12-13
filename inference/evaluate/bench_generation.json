@@ -1,0 +1,63 @@
+{
+  "model": "stable-audio-3-small-sfx-base",
+  "prompts": {
+    "dry-short": {
+      "kind": "ingredient",
+      "text": "Dry wooden block hit",
+      "reference": "One dry wooden block impact, close microphone, no reverb"
+    },
+    "dry-detailed": {
+      "kind": "ingredient",
+      "text": "One dry wooden block impact, close microphone, no reverb",
+      "reference": "One dry wooden block impact, close microphone, no reverb"
+    },
+    "texture-short": {
+      "kind": "texture",
+      "text": "Gentle waves on a pebble beach",
+      "reference": "Continuous gentle surf washing across a pebble beach, steady perspective, no voices or music"
+    },
+    "texture-detailed": {
+      "kind": "texture",
+      "text": "Continuous gentle surf washing across a pebble beach, steady perspective, no voices or music",
+      "reference": "Continuous gentle surf washing across a pebble beach, steady perspective, no voices or music"
+    },
+    "music-short": {
+      "kind": "music",
+      "text": "Soft solo piano melody",
+      "reference": "Soft solo piano playing a slow instrumental melody with clearly spaced notes, no vocals or percussion"
+    },
+    "music-detailed": {
+      "kind": "music",
+      "text": "Soft solo piano playing a slow instrumental melody with clearly spaced notes, no vocals or percussion",
+      "reference": "Soft solo piano playing a slow instrumental melody with clearly spaced notes, no vocals or percussion"
+    }
+  },
+  "defaults": {
+    "duration_s": 2,
+    "steps": 25,
+    "cfg": 7,
+    "sampler": "euler",
+    "seeds": [47, 83],
+    "precisions": ["fp16"]
+  },
+  "cases": {
+    "dry-base": {"prompt": "dry-detailed", "precisions": ["fp16", "fp32"]},
+    "dry-short": {"prompt": "dry-short"},
+    "dry-steps8": {"prompt": "dry-detailed", "steps": 8},
+    "dry-steps50": {"prompt": "dry-detailed", "steps": 50, "precisions": ["fp16", "fp32"]},
+    "dry-cfg3": {"prompt": "dry-detailed", "cfg": 3},
+    "dry-cfg10": {"prompt": "dry-detailed", "cfg": 10},
+    "dry-pingpong": {"prompt": "dry-detailed", "sampler": "pingpong"},
+    "dry-dpmpp": {"prompt": "dry-detailed", "sampler": "dpmpp"},
+    "dry-rk4": {"prompt": "dry-detailed", "sampler": "rk4", "seeds": [47], "precisions": ["fp16", "fp32"]},
+    "dry-init": {"prompt": "dry-detailed", "init_case": "dry-base", "init_noise_level": 0.5},
+    "dry-duration10": {"prompt": "dry-detailed", "duration_s": 10, "seeds": [47]},
+    "texture-base": {"prompt": "texture-detailed", "duration_s": 10, "precisions": ["fp16", "fp32"]},
+    "texture-short": {"prompt": "texture-short", "duration_s": 10},
+    "texture-steps50": {"prompt": "texture-detailed", "duration_s": 10, "steps": 50},
+    "music-base": {"prompt": "music-detailed", "duration_s": 10, "precisions": ["fp16", "fp32"]},
+    "music-short": {"prompt": "music-short", "duration_s": 10},
+    "music-steps50": {"prompt": "music-detailed", "duration_s": 10, "steps": 50},
+    "dry-third-seed": {"prompt": "dry-detailed", "seeds": [109]}
+  }
+}

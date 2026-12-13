@@ -3,6 +3,7 @@
 import json
 import os
 from collections.abc import Callable
+from functools import partial
 from importlib import import_module
 from importlib.metadata import version
 from pathlib import Path
@@ -14,12 +15,12 @@ import numpy as np
 from tide.common import TideError
 from tide.worker.probe import device_probe
 from tide_inference.backend import Cancelled, GeneratedAudio, GenerationSpec
-from tide_inference.catalog import catalog
+from tide_inference.catalog import PRECISIONS, catalog
 
 _MIB = 1024**2
 
 
-def _local_model(directory: Path, device: str) -> Any:
+def _local_model(directory: Path, device: str, *, half: bool) -> Any:
     """Mirror upstream from_pretrained without its unpinned Hub resolution."""
     library = import_module("stable_audio_3")
     loading = import_module("stable_audio_3.loading_utils")
@@ -28,7 +29,6 @@ def _local_model(directory: Path, device: str) -> Any:
         if conditioner["type"] == "t5gemma":
             # Base configs also reference the gated post-trained repo by default.
             conditioner["config"]["model_path"] = str(directory.resolve())
-    half = device == "cuda"
     model = loading.load_diffusion_cond(
         config, str(directory / "model.safetensors"), device=device, model_half=half
     )
@@ -77,14 +77,31 @@ class StableAudio3Backend:
         device: str,
         models_dir: str,
         *,
-        loader: Callable[[Path, str], Any] = _local_model,
+        precision: str | None = None,
+        loader: Callable[[Path, str], Any] | None = None,
     ) -> None:
         self.model_id = model_id
         self.revision = revision
         self.device = device
+        self.precision = (
+            ("fp16" if device == "cuda" else "fp32") if precision is None else precision
+        )
+        if self.precision not in PRECISIONS or (
+            device == "cpu" and self.precision == "fp16"
+        ):
+            raise TideError(
+                "INVALID_INPUT",
+                "precision",
+                f"Unsupported precision {self.precision} for {device}.",
+                "Use fp32 on CPU or choose fp16 or fp32 on CUDA.",
+            )
         self._entry = catalog()[model_id]
         self._directory = Path(models_dir) / model_id
-        self._loader = loader
+        self._loader = (
+            partial(_local_model, half=self.precision == "fp16")
+            if loader is None
+            else loader
+        )
         self._cuda: Any = None
         self._model: Any = None
         self._warm = False
@@ -218,6 +235,7 @@ class StableAudio3Backend:
                 "Check the model configuration.",
             )
         warm, self._warm = self._warm, True
+        settings["precision"] = self.precision
         return GeneratedAudio(
             self._entry.sample_rate, audio, elapsed, peak, warm, settings
         )

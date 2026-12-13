@@ -1,0 +1,196 @@
+{
+  "version": 1,
+  "run_id": "2026-12-13-gtx1660ti",
+  "samples": {
+    "dry-fp32.wav": {
+      "take_id": "dry-base-83",
+      "precision": "fp32",
+      "native_wav": "fp32/sources/bd4ef7a1331e937284176226ff36b8176bd1b432c08632dc5e808eaff2913352.wav",
+      "native_sidecar": "fp32/sources/bd4ef7a1331e937284176226ff36b8176bd1b432c08632dc5e808eaff2913352.json",
+      "source_id": "bd4ef7a1331e937284176226ff36b8176bd1b432c08632dc5e808eaff2913352",
+      "provenance": {
+        "input_hashes": [],
+        "kind": "model",
+        "model": "stable-audio-3-small-sfx-base",
+        "origin": "stabilityai/stable-audio-3-small-sfx-base",
+        "prompt": "One dry wooden block impact, close microphone, no reverb",
+        "revision": "b332479a012f83c24c4381f331ce594284ec8a81",
+        "rights": {
+          "attribution": "Powered by Stability AI (Stability AI Community License and Gemma Terms of Use)",
+          "evidence": [
+            "stabilityai/stable-audio-3-small-sfx-base@b332479a012f83c24c4381f331ce594284ec8a81 (Stability AI Community License and Gemma Terms of Use, LICENSE.md, LICENSE_GEMMA.md)"
+          ],
+          "game": "unknown",
+          "holder": "unknown",
+          "license": "Stability AI Community License and Gemma Terms of Use",
+          "pack": "unknown"
+        },
+        "seed": 83,
+        "settings": {
+          "cfg_scale": 7,
+          "device": "cuda",
+          "duration_s": 2,
+          "kind": "ingredient",
+          "peak_vram_reserved_mb": 2880.0,
+          "precision": "fp32",
+          "sampler": "euler",
+          "sampler_steps_observed": 25,
+          "steps": 25
+        },
+        "tools": {
+          "numpy": "2.5.5",
+          "stable-audio-3": "0.1.0",
+          "tide_inference": "0.1.0",
+          "torch": "2.7.1+cu126",
+          "torchaudio": "2.7.1+cu126",
+          "transformers": "5.27.1"
+        }
+      },
+      "pcm16_sha256": "35729ace5700d353d532f7629b9ea9ed2762f6790d8d7d3e23481d7c6bebd465",
+      "frames": 88200,
+      "sample_rate": 44100
+    },
+    "dry-cfg10-fp16.wav": {
+      "take_id": "dry-cfg10-47",
+      "precision": "fp16",
+      "native_wav": "fp16/sources/47e26fe9f04ff4254886060a3dd1a33f96eb427e5d1f9a66ab5cbed720de6e83.wav",
+      "native_sidecar": "fp16/sources/47e26fe9f04ff4254886060a3dd1a33f96eb427e5d1f9a66ab5cbed720de6e83.json",
+      "source_id": "47e26fe9f04ff4254886060a3dd1a33f96eb427e5d1f9a66ab5cbed720de6e83",
+      "provenance": {
+        "input_hashes": [],
+        "kind": "model",
+        "model": "stable-audio-3-small-sfx-base",
+        "origin": "stabilityai/stable-audio-3-small-sfx-base",
+        "prompt": "One dry wooden block impact, close microphone, no reverb",
+        "revision": "b332479a012f83c24c4381f331ce594284ec8a81",
+        "rights": {
+          "attribution": "Powered by Stability AI (Stability AI Community License and Gemma Terms of Use)",
+          "evidence": [
+            "stabilityai/stable-audio-3-small-sfx-base@b332479a012f83c24c4381f331ce594284ec8a81 (Stability AI Community License and Gemma Terms of Use, LICENSE.md, LICENSE_GEMMA.md)"
+          ],
+          "game": "unknown",
+          "holder": "unknown",
+          "license": "Stability AI Community License and Gemma Terms of Use",
+          "pack": "unknown"
+        },
+        "seed": 47,
+        "settings": {
+          "cfg_scale": 10,
+          "device": "cuda",
+          "duration_s": 2,
+          "kind": "ingredient",
+          "peak_vram_reserved_mb": 2618.0,
+          "precision": "fp16",
+          "sampler": "euler",
+          "steps": 25
+        },
+        "tools": {
+          "numpy": "2.5.5",
+          "stable-audio-3": "0.1.0",
+          "tide_inference": "0.1.0",
+          "torch": "2.7.1+cu126",
+          "torchaudio": "2.7.1+cu126",
+          "transformers": "5.27.1"
+        }
+      },
+      "pcm16_sha256": "a4c201c3195782e55830d43d7467bc6570c7059f9d12dc02bd560c47e847f319",
+      "frames": 88200,
+      "sample_rate": 44100
+    },
+    "surf-fp32.wav": {
+      "take_id": "texture-base-83",
+      "precision": "fp32",
+      "native_wav": "fp32/sources/6a42d0d63397a998b4c4854d9cbc82c2bbb41c9ec87e98c181f43154e3b0ba94.wav",
+      "native_sidecar": "fp32/sources/6a42d0d63397a998b4c4854d9cbc82c2bbb41c9ec87e98c181f43154e3b0ba94.json",
+      "source_id": "6a42d0d63397a998b4c4854d9cbc82c2bbb41c9ec87e98c181f43154e3b0ba94",
+      "provenance": {
+        "input_hashes": [],
+        "kind": "model",
+        "model": "stable-audio-3-small-sfx-base",
+        "origin": "stabilityai/stable-audio-3-small-sfx-base",
+        "prompt": "Continuous gentle surf washing across a pebble beach, steady perspective, no voices or music",
+        "revision": "b332479a012f83c24c4381f331ce594284ec8a81",
+        "rights": {
+          "attribution": "Powered by Stability AI (Stability AI Community License and Gemma Terms of Use)",
+          "evidence": [
+            "stabilityai/stable-audio-3-small-sfx-base@b332479a012f83c24c4381f331ce594284ec8a81 (Stability AI Community License and Gemma Terms of Use, LICENSE.md, LICENSE_GEMMA.md)"
+          ],
+          "game": "unknown",
+          "holder": "unknown",
+          "license": "Stability AI Community License and Gemma Terms of Use",
+          "pack": "unknown"
+        },
+        "seed": 83,
+        "settings": {
+          "cfg_scale": 7,
+          "device": "cuda",
+          "duration_s": 10,
+          "kind": "texture",
+          "peak_vram_reserved_mb": 2954.0,
+          "precision": "fp32",
+          "sampler": "euler",
+          "sampler_steps_observed": 25,
+          "steps": 25
+        },
+        "tools": {
+          "numpy": "2.5.5",
+          "stable-audio-3": "0.1.0",
+          "tide_inference": "0.1.0",
+          "torch": "2.7.1+cu126",
+          "torchaudio": "2.7.1+cu126",
+          "transformers": "5.27.1"
+        }
+      },
+      "pcm16_sha256": "6dad37c69f4d24c4bb816f9d6248006317e5c63e656a51bb8f29955f7f7fbce6",
+      "frames": 441000,
+      "sample_rate": 44100
+    },
+    "piano-prompt-fp16.wav": {
+      "take_id": "music-short-83",
+      "precision": "fp16",
+      "native_wav": "fp16/sources/fa6bf9cf8df159f2e3e0b11c364feccc8583398209431ff7b6b9b628ca335fbf.wav",
+      "native_sidecar": "fp16/sources/fa6bf9cf8df159f2e3e0b11c364feccc8583398209431ff7b6b9b628ca335fbf.json",
+      "source_id": "fa6bf9cf8df159f2e3e0b11c364feccc8583398209431ff7b6b9b628ca335fbf",
+      "provenance": {
+        "input_hashes": [],
+        "kind": "model",
+        "model": "stable-audio-3-small-sfx-base",
+        "origin": "stabilityai/stable-audio-3-small-sfx-base",
+        "prompt": "Soft solo piano melody",
+        "revision": "b332479a012f83c24c4381f331ce594284ec8a81",
+        "rights": {
+          "attribution": "Powered by Stability AI (Stability AI Community License and Gemma Terms of Use)",
+          "evidence": [
+            "stabilityai/stable-audio-3-small-sfx-base@b332479a012f83c24c4381f331ce594284ec8a81 (Stability AI Community License and Gemma Terms of Use, LICENSE.md, LICENSE_GEMMA.md)"
+          ],
+          "game": "unknown",
+          "holder": "unknown",
+          "license": "Stability AI Community License and Gemma Terms of Use",
+          "pack": "unknown"
+        },
+        "seed": 83,
+        "settings": {
+          "cfg_scale": 7,
+          "device": "cuda",
+          "duration_s": 10,
+          "kind": "music",
+          "peak_vram_reserved_mb": 2622.0,
+          "precision": "fp16",
+          "sampler": "euler",
+          "steps": 25
+        },
+        "tools": {
+          "numpy": "2.5.5",
+          "stable-audio-3": "0.1.0",
+          "tide_inference": "0.1.0",
+          "torch": "2.7.1+cu126",
+          "torchaudio": "2.7.1+cu126",
+          "transformers": "5.27.1"
+        }
+      },
+      "pcm16_sha256": "b73669ac1254f54d2face866231f5b3f26ad29afb2e2cf655815b843814ffe76",
+      "frames": 441000,
+      "sample_rate": 44100
+    }
+  }
+}
