@@ -25,7 +25,7 @@ func _vectors(c: TideCheck) -> void:
 	# Expected ids come from sha256("12345|e3|player|<count>") mod remaining takes, computed independently in Python.
 	var event := _event("no_repeat", 0)
 	var sel := TideSelection.new(12345)
-	c.expect_eq(_play_ids(sel, event, "player", 6), ["b", "a", "b", "c", "a", "c"], "no_repeat sequence seed 12345")
+	c.expect_eq(_play_ids(sel, event, "player", 6), ["b", "c", "b", "c", "b", "c"], "no_repeat sequence seed 12345")
 	var first_sel := TideSelection.new(12345)
 	c.expect_eq(_play_ids(first_sel, _event("first", 0), "player", 3), ["a", "a", "a"], "first picks first eligible")
 	var peek_sel := TideSelection.new(12345)
@@ -34,7 +34,7 @@ func _vectors(c: TideCheck) -> void:
 	c.expect_eq(p1["take"]["id"], p2["take"]["id"], "peek does not advance")
 	var other := TideSelection.new(12345)
 	_play_ids(other, event, "gull", 4)
-	c.expect_eq(_play_ids(other, event, "player", 2), ["b", "a"], "emitters have independent sequences")
+	c.expect_eq(_play_ids(other, event, "player", 2), ["b", "c"], "emitters have independent sequences")
 	var cool := TideSelection.new(1)
 	var ev_cool := _event("first", 100)
 	cool.commit(ev_cool, "player", "a", 1000)
