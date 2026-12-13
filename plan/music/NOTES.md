@@ -1,6 +1,6 @@
 # Music workstream notes (keep current)
 
-State: W1 dispatched (mus-t1-clock, mus-t2-instruments, mus-t3-transport) from commit 2b6c9ae after orchestrator APPROVED (ARC-012 conditions: arbitrary native lengths via rounding, non-loop silence, sampler + performance both in T6, transition vectors published at shared/plan/music/vectors). Next: merge W1, then T4+T5, T6, T7.
+State: W1 merged (T1 clock, T2 instruments, T3 transport; 141 tests green). W2 dispatched: T4 validate+compile, T5 render. Next: T6 example+bake, T7 docs.
 
 Next: on APPROVED spawn T1, T2, T3 (worktree: true), merge each after its tests pass, then T4+T5, T6, T7.
 
