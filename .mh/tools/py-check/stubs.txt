@@ -1,0 +1,6 @@
+# Typing stubs for libraries the project uses, installed --no-deps into $MH_TOOL_DATA/py-check/stubs
+# and put on the target interpreter's path, so the target venv itself is never modified.
+types-jsonschema==4.26.0.20261006
+scipy-stubs==1.18.1.1
+optype==0.19.0
+numpy-typing-compat==20261209.2.6
