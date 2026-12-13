@@ -61,8 +61,9 @@ def test_game_export_keeps_game_only_and_drops_unknown(world):
     assert [d["trigger"] for d in bank["mix"]["profiles"]["B"]] == ["gate_unlock"]
     assert res["affected_events"] == ["fire"]
     assert res["included"] == len(bank["assets"]) and res["excluded"] == 1  # crackle only
-    # scene "camp" needs the unresolved crackle: the export is incomplete for the game
-    assert load(Path(res["report"]))["incomplete_scenes"] == ["camp"]
+    # event "fire" is gone: every scene of a full scene bank is incomplete for the game (ARC-010),
+    # even "replay" whose trace never names it; only "camp" is also removed (its trace needs fire)
+    assert load(Path(res["report"]))["incomplete_scenes"] == ["camp", "replay", "wet"]
     with pytest.raises(TideError) as err:
         verify_export(Path(res["bank"]), "game")
     assert err.value.code == "CHECK_FAILED" and "camp" in err.value.message
@@ -100,7 +101,7 @@ def test_rights_report_names_reasons_and_dependents(world):
     assert rows[ids["crackle"]]["score_ids"] == ["dark"]
     assert rows[ids["crackle"]]["scene_ids"] == ["camp"]
     assert sorted(report["included"]) == sorted(load(Path(res["bank"]))["assets"])
-    assert "camp" in report["incomplete_scenes"]
+    assert report["incomplete_scenes"] == ["camp", "replay", "wet"]
 
 
 def test_exported_audio_is_byte_identical_and_review_bank_untouched(world):
@@ -183,3 +184,19 @@ def test_attributions_and_provenance_are_exported(tmp_path: Path):
     prov = load(root / "provenance.json")
     assert prov["assets"][a]["cue_ids"] == ["a"] and prov["assets"][a]["source_ids"] == [s]
     assert s in prov["sources"]
+
+
+@pytest.mark.parametrize("live_only", ["gull", "gate_motion"])
+def test_excluded_live_only_event_fails_game_even_with_intact_trace(tmp_path: Path, live_only: str):
+    b = BankBuilder(tmp_path / "review")
+    step, live = b.asset("step"), b.asset(live_only, rights_=rights(**UNKNOWN))
+    b.cue("step", step); b.cue(live_only, live)
+    b.event("footstep", ["step"]); b.event(live_only, [live_only])
+    b.scene("replay", [("footstep", step)])  # trace never names the live-only event
+    res = export_bank(b.write(), tmp_path / "out", "game")
+    bank = load(Path(res["bank"]))
+    assert "replay" in bank["scenes"] and live_only not in bank["events"]
+    assert load(Path(res["report"]))["incomplete_scenes"] == ["replay"]
+    with pytest.raises(TideError) as err:
+        verify_export(Path(res["bank"]), "game")
+    assert err.value.code == "CHECK_FAILED" and "replay" in err.value.message
