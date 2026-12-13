@@ -11,3 +11,4 @@ build/
 inference/.venv/
 tests/tools/browser/out/
 .pylib/
+.tide/
