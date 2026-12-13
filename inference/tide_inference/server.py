@@ -85,12 +85,14 @@ class WorkerServer:
         """Load once, then accept requests on an owner-only socket."""
         if self._listener is not None:
             return
-        if len(os.fsencode(self.socket)) > 100 or "\0" in str(self.socket):
+        if len(
+            os.fsencode(self.socket)
+        ) > protocol.MAX_SOCKET_PATH_BYTES or "\0" in str(self.socket):
             raise TideError(
                 "INVALID_INPUT",
                 "socket",
                 "Invalid socket path.",
-                "Use a short relative path (<=100 bytes).",
+                f"Use a short relative path (<={protocol.MAX_SOCKET_PATH_BYTES} bytes).",
             )
         self.load_s = self.backend.load()
         dispatch = self._handle
