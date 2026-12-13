@@ -1,5 +1,5 @@
 # R lead notes (keep current)
-Plan approved with ARC-010 corrections (applied, f950506). Branch mh/ejowyf4n/lead-release.
-Dispatched W1: rel-t1-closure, rel-t2-projection, rel-t5-evidence (worktrees, merge f950506).
-Next: merge W1 → dispatch T3 (export), T6 (runner), T10 (clearance, after T1) → W3 T4, T7, T8 → W4 end-to-end after upstream merges.
-Baseline: tests/release against stubs: 32 failed/8 errors (expected).
+Plan approved with ARC-010 corrections. Branch mh/ejowyf4n/lead-release @ a091e89 (T1 closure f958cf6 + T2 projection cb855c7 merged; 28 tests pass).
+Run tests: `uv run --no-sync python -m pytest tests/release -q --tb=no` (direct .venv/bin/python and `2>&1 | tail` pipes are refused by the sandbox hook).
+In flight: rel-t5-evidence (W1), rel-t3-export, rel-t10-clearance (W2).
+Next: merge → T6 runner (after T5), T4 verify (after T3), T7 report/curate (after T6,T10), T8 rights cases (after T3), then W4 end-to-end after upstream merges.
