@@ -139,3 +139,25 @@ def test_stem_buffers_must_match_the_score_length_and_all_stems_present():
     del missing["crest"]
     with pytest.raises(TideError):
         music_layers(hand_music(), missing, INITIAL, [], 1000)
+
+
+def test_a_non_looping_section_is_silent_after_its_end_and_never_reads_the_next():
+    music = hand_music(beyond_loop=False)
+    rows = [decision("section", 0, 120_000, "beyond", "applied", 120_000, 0)]
+    out = music_layers(music, stems(), INITIAL, rows, 8 * BAR)["score"][:, 0]
+    s = stems()["score"][:, 0]
+    end = 120_000 + 4 * BAR
+    assert out[end - 1] == s[12 * BAR - 1]
+    assert not out[end:].any()
+    assert state_at(music, INITIAL, rows, end + 10)["score_frame"] == 12 * BAR      # position reported capped at the end
+
+
+def test_a_non_looping_voice_fading_out_is_silent_after_its_own_end():
+    music = hand_music(beyond_loop=False)
+    rows = [decision("section", 0, 120_000, "beyond", "applied", 120_000, 0),
+            decision("section", 0, 120_000 + 4 * BAR - 1_000, "shore", "applied", 120_000 + 4 * BAR - 1_000, 24_000)]
+    out = music_layers(music, stems(), INITIAL, rows, 8 * BAR)["score"][:, 0]
+    t = 120_000 + 4 * BAR + 2_000                      # beyond ended 1 000 frames ago, shore fading in 3 000 frames
+    s = stems()["score"][:, 0]
+    u = 3_000 / 24_000
+    assert out[t] == pytest.approx(s[(t - (120_000 + 4 * BAR - 1_000)) % (8 * BAR)] * math.sin(math.pi / 2 * u), abs=2e-6)

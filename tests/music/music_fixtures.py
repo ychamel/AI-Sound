@@ -15,6 +15,7 @@ BAR_TICKS = 3_840
 SID_SAMPLE = "a1" * 32     # native bell sample used by the sampler patch
 SID_PERF = "b2" * 32       # native performance placed on the crest stem
 SAMPLE_RATE_NATIVE = 96_000
+SID_44K = "d4" * 32          # 44.1 kHz take with an awkward length (no whole-frame ratio)
 
 
 def base_score() -> Doc:
@@ -82,7 +83,8 @@ def source_record(source_id: str, rate: int, frames: int, channels: int = 1) -> 
 
 def records() -> dict[str, Doc]:
     return {SID_SAMPLE: source_record(SID_SAMPLE, SAMPLE_RATE_NATIVE, SAMPLE_RATE_NATIVE),
-            SID_PERF: source_record(SID_PERF, SAMPLE_RATE_NATIVE, 4 * SAMPLE_RATE_NATIVE)}
+            SID_PERF: source_record(SID_PERF, SAMPLE_RATE_NATIVE, 4 * SAMPLE_RATE_NATIVE),
+            SID_44K: source_record(SID_44K, 44_100, 44_100)}
 
 
 BUSES = ["master", "music", "ambience", "foley", "signal", "ui"]
@@ -105,14 +107,16 @@ def native_sources() -> dict[str, tuple[int, np.ndarray]]:
     perf = np.zeros(4 * SAMPLE_RATE_NATIVE, np.float32)
     n = np.arange(-200, 201)
     perf[10_000 - 200:10_000 + 201] = (0.8 * np.exp(-0.5 * (n / 30.0) ** 2)).astype(np.float32)
-    return {SID_SAMPLE: (SAMPLE_RATE_NATIVE, tones[:, None]), SID_PERF: (SAMPLE_RATE_NATIVE, perf[:, None])}
+    flat = np.full(44_100, 0.5, np.float32)
+    return {SID_SAMPLE: (SAMPLE_RATE_NATIVE, tones[:, None]), SID_PERF: (SAMPLE_RATE_NATIVE, perf[:, None]),
+            SID_44K: (44_100, flat[:, None])}
 
 
 def read_source(source_id: str):
     return native_sources()[source_id]
 
 
-def hand_music(*, level_quantize: str = "bar", shore_to_beyond: str = "bar") -> Doc:
+def hand_music(*, level_quantize: str = "bar", shore_to_beyond: str = "bar", beyond_loop: bool = True) -> Doc:
     """Compiled-music document written by hand (bars/beats are exact at 96 BPM) for transport tests."""
     frames = 12 * BAR
     return {
@@ -120,7 +124,7 @@ def hand_music(*, level_quantize: str = "bar", shore_to_beyond: str = "bar") -> 
         "tempo": [{"tick": 0, "bpm": 96, "frame": 0}],
         "beats": list(range(0, frames + 1, BEAT)), "bars": list(range(0, frames + 1, BAR)),
         "sections": [{"id": "shore", "start_frame": 0, "end_frame": 8 * BAR, "loop": True},
-                     {"id": "beyond", "start_frame": 8 * BAR, "end_frame": 12 * BAR, "loop": True}],
+                     {"id": "beyond", "start_frame": 8 * BAR, "end_frame": 12 * BAR, "loop": beyond_loop}],
         "transitions": [
             {"from": "shore", "to": "beyond", "quantize": shore_to_beyond, "fade_frames": 24000, "stinger_event_id": "arrival"},
             {"from": "beyond", "to": "shore", "quantize": "bar", "fade_frames": 24000}],

@@ -73,7 +73,6 @@ FULL_CASES = [
     ("sampler_without_root", lambda s: s["instruments"]["bell"].pop("root_midi"), "INVALID_DOCUMENT", "/instruments/bell/root_midi"),
     ("performance_unknown_source", _set(["stems", "crest", "performances", 0, "source_id"], "c3" * 32), "MISSING_SOURCE", "/stems/crest/performances/0/source_id"),
     ("performance_past_native_end", _set(["stems", "crest", "performances", 0, "end_native"], 4 * fx.SAMPLE_RATE_NATIVE + 2), "INVALID_DOCUMENT", "/stems/crest/performances/0/end_native"),
-    ("performance_not_whole_delivery_frames", _set(["stems", "crest", "performances", 0, "end_native"], 95_999), "INVALID_DOCUMENT", "/stems/crest/performances/0/end_native"),
     ("performance_past_timeline", _set(["stems", "crest", "performances", 0, "tick"], 11 * 3840 + 3000), "INVALID_DOCUMENT", "/stems/crest/performances/0/tick"),
     ("performance_crosses_section_end", _set(["stems", "crest", "performances", 0, "tick"], 7 * 3840 + 2880), "INVALID_DOCUMENT", "/stems/crest/performances/0/tick"),
 ]
@@ -98,6 +97,20 @@ def test_source_defect_is_reported_with_code_and_pointer(name, edit, code, point
         check(score)
     assert exc.value.code == code
     assert pointer in exc.value.path and exc.value.hint
+
+
+@pytest.mark.parametrize("end_native", [1, 95_999, 77_777])
+def test_any_native_length_is_accepted_without_divisibility_rules(end_native):
+    score = _full(fx.base_score())
+    score["stems"]["crest"]["performances"][0]["end_native"] = end_native
+    check(score)
+
+
+def test_a_44k_performance_of_awkward_length_is_valid():
+    score = fx.base_score()
+    score["stems"]["crest"]["performances"] = [
+        {"source_id": fx.SID_44K, "start_native": 1, "end_native": 44_099, "tick": 3 * 3840, "gain_db": 0}]
+    check(score)
 
 
 def test_validation_does_not_mutate_the_score():

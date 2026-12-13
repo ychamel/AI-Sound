@@ -105,6 +105,8 @@ def test_score_uses_the_native_sampler_and_the_baked_performance(score, records)
     assert sampler and all(i["source_id"] in records for i in sampler)
     performances = score["stems"]["crest"]["performances"]
     assert performances and all(p["source_id"] in records for p in performances)
+    used = {part["instrument"] for stem in score["stems"].values() for part in stem["parts"]}
+    assert any(score["instruments"][name]["patch"] == "sampler" for name in used)
 
 
 def test_stems_are_aligned_full_length_and_have_headroom(stems, music):

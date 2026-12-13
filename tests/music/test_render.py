@@ -111,6 +111,18 @@ def test_performance_lands_exactly_on_its_tick_after_the_native_rate_conversion(
     assert not audio[:start - 100].any() and not audio[start + 6000:].any()
 
 
+@pytest.mark.parametrize("end_native,frames", [(1000, 1088), (1050, 1143), (44_100, 48_000)])
+def test_44k_performance_length_is_the_exact_ratio_rounded_to_the_nearest_frame(end_native, frames):
+    score = fx.base_score()
+    score["stems"]["crest"]["parts"] = []
+    score["stems"]["crest"]["performances"] = [
+        {"source_id": fx.SID_44K, "start_native": 0, "end_native": end_native, "tick": 3 * BAR_TICKS, "gain_db": 0}]
+    audio = render(score, "crest")
+    start = tick_to_frame(score, 3 * BAR_TICKS)
+    assert audio[start + frames - 1, 0] != 0 and audio[start + frames, 0] == 0 and not audio[:start].any()
+    assert audio[start + frames // 2, 0] == pytest.approx(0.5, abs=0.01)
+
+
 def looped_pair(patch_decay: float = 3.0):
     """Same single note rendered in a looping 4-bar section and in an 8-bar reference where its tail is intact."""
     def mk(bars: int, loop: bool) -> dict:
