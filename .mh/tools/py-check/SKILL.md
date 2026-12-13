@@ -1,6 +1,6 @@
 ---
 name: py-check
-description: "Lint, format-check and type-check Python files: ruff check, ruff format --check and mypy on given files or dirs, with imports resolved against an existing venv (default $MH_TOOL_DATA/sources-venv) without modifying it. Use for a per-file lint/type gate."
+description: "Python checks without installing anything into your venv: ruff lint, ruff format --check, mypy, byte-compile and pytest on given files, resolving imports against an existing venv (default $MH_TOOL_DATA/sources-venv). Caches/temp files go under tool data, not the source tree or /tmp."
 made_by: toolsmith
 asked_by: src-s4-inference
 why: S4 needs type check and lint/format, and neither ruff nor mypy/pyright is on PATH or in sources-venv
@@ -13,13 +13,14 @@ They are installed with uv on first use, and reinstalled when `tools.txt` or `st
 mypy runs with `--python-executable <target venv>/bin/python`, so `numpy`, `scipy`, `jsonschema`,
 `pytest` and the rest resolve from the target venv. Typing stubs (`types-jsonschema`, `scipy-stubs`
 and its deps) live in `$MH_TOOL_DATA/py-check/stubs` and are put on the target interpreter's path
-through PYTHONPATH. **Nothing is installed into the target venv.** Temp files and caches stay under
-`$MH_TOOL_DATA/py-check/` (no `/tmp`).
+through PYTHONPATH. **Nothing is installed into the target venv.** Temp files, caches, pytest
+basetemp and `.pyc` files (PYTHONPYCACHEPREFIX) stay under `$MH_TOOL_DATA/py-check/`, so nothing
+goes to `/tmp` and no `__pycache__`/`.pytest_cache` appears in the source tree. Only `--fix` writes sources.
 
 ## Run
 
 ```
-.mh/tools/py-check/run.sh <lint|format|types|all|version> [--venv PATH] [--src DIR]... [--fix] FILE_OR_DIR... [-- EXTRA_ARGS...]
+.mh/tools/py-check/run.sh <lint|format|types|compile|test|all|version> [--venv PATH] [--src DIR]... [--fix] FILE_OR_DIR... [-- EXTRA_ARGS...]
 ```
 
 | command | runs | exit |
@@ -27,18 +28,22 @@ through PYTHONPATH. **Nothing is installed into the target venv.** Temp files an
 | `lint` | `ruff check` (`--fix` applies fixes) | ruff's |
 | `format` | `ruff format --check --diff` (`--fix` rewrites the files) | ruff's |
 | `types` | `mypy` | mypy's |
-| `all` | all three, every one runs even after a failure; last line `py-check: lint ok, format FAIL, types ok` | 1 if any failed |
+| `compile` | byte-compiles with the target interpreter (`compileall`): the "build" check for scripts | 0 ok, 1 syntax error |
+| `test` | the target venv's `pytest -p no:cacheprovider --basetemp <tool data>` | pytest's |
+| `all` | compile, lint, format, types; every one runs even after a failure; last line `py-check: compile ok, lint ok, format FAIL, types ok` | 1 if any failed |
 | `version` | prints ruff, mypy and target-python versions | 0 |
 
-- `--venv PATH`: the venv whose packages mypy resolves imports from. Default `$MH_TOOL_DATA/sources-venv`, or set `PY_CHECK_VENV`.
-- `--src DIR` (repeatable): extra first-party import roots for mypy (MYPYPATH), e.g. the repo root
+- `--venv PATH`: the venv mypy resolves imports from and that `compile`/`test` run in.
+  It must already have what the code needs (sources-venv has numpy, scipy, jsonschema, pytest). Default `$MH_TOOL_DATA/sources-venv`, or set `PY_CHECK_VENV`.
+- `--src DIR` (repeatable): extra first-party import roots (MYPYPATH for mypy, PYTHONPATH for `test`), e.g. the repo root
   when you check `inference/tide_inference/*.py`, which imports `tide.*`.
-- `-- ARGS`: passed straight to the underlying tool, e.g. `types ... -- --strict` or `lint ... -- --select E,F,I,B,UP`.
+- `-- ARGS`: passed straight to the underlying tool, e.g. `types ... -- --strict` or `lint ... -- --output-format concise`, `test ... -- -q -k name`.
 - Bad usage exits 2.
 
 Run it from the checkout root (or the package's parent folder). ruff picks up `[tool.ruff]` from the
 nearest `pyproject.toml`/`ruff.toml`, and mypy reads `mypy.ini`/`[tool.mypy]` from the current folder.
-With no config, ruff's defaults (E4, E7, E9, F) and mypy's defaults apply.
+With no config, ruff 0.17's built-in default rule set applies, and it is broad: it includes I (isort), UP, SIM,
+FURB, PTH and more. A project that wants a narrower gate sets `[tool.ruff.lint] select = [...]`.
 
 ## Worked example (S4 inference package)
 
@@ -62,6 +67,14 @@ Success: no issues found in 8 source files
 py-check: lint FAIL, format FAIL, types ok        (exit 1)
 
 $ .mh/tools/py-check/run.sh format --fix tide_inference/catalog.py   # apply formatting
+```
+
+Tests and a build check (G1 fixture scripts; T1 tests, from the checkout root):
+
+```
+$ .mh/tools/py-check/run.sh compile tests/godot/fixture/make_bank.py tests/godot/fixture/test_make_bank.py
+compiled 2 path(s) with Python 3.14.4
+$ .mh/tools/py-check/run.sh test tests/tools/test_ops_registry.py tests/tools/test_ops_project.py -- -q
 ```
 
 Without `--src ..`, mypy reports `Cannot find implementation or library stub for module named "tide.common"`.
