@@ -92,7 +92,7 @@ def wav_format(path: Path) -> dict[str, int | str]:
     if channels < 1 or rate < 1:
         raise _invalid(path, "channel count and sample rate must be positive")
     if tag == _PCM:
-        supported_depths = (8, 16, 24, 32)
+        supported_depths: tuple[int, ...] = (8, 16, 24, 32)
         format_name = "pcm"
     elif tag == _FLOAT:
         supported_depths = (32, 64)

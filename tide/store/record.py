@@ -151,7 +151,7 @@ def validate_metadata(metadata: Doc) -> Doc:
     provenance = metadata["provenance"]
     if not isinstance(provenance, Mapping):
         raise _invalid(["provenance"], "must be an object")
-    provenance_path = ["provenance"]
+    provenance_path: list[object] = ["provenance"]
     _required(
         provenance,
         ("kind", "origin", "input_hashes", "settings", "tools", "rights"),
@@ -212,7 +212,7 @@ def validate_metadata(metadata: Doc) -> Doc:
         normalized_tools[tool_name.strip()] = version_text
 
     rights = provenance["rights"]
-    rights_path = [*provenance_path, "rights"]
+    rights_path: list[object] = [*provenance_path, "rights"]
     if not isinstance(rights, Mapping):
         raise _invalid(rights_path, "must be an object")
     _required(
@@ -408,11 +408,9 @@ def validate_record(record: Doc, *, path: str) -> None:
             {key: record[key] for key in ("tags", "pitch_hz", "provenance", "parents")}
         )
     except TideError as exc:
-        pointer = (
-            exc.path.removeprefix("metadata").lstrip("/").split("/")
-            if exc.path.startswith("metadata/")
-            else []
-        )
+        pointer: list[object] = []
+        if exc.path.startswith("metadata/"):
+            pointer.extend(exc.path.removeprefix("metadata").lstrip("/").split("/"))
         raise _document_error(path, pointer, exc.message) from exc
     supplied = {
         key: record[key] for key in ("tags", "pitch_hz", "provenance", "parents")
