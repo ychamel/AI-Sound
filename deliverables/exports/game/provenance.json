@@ -1,0 +1,1076 @@
+{
+  "assets": {
+    "0a263454c0586f2c1a2dac746d148738e8cea67026129ed66219599c9b097968": {
+      "cue_ids": [
+        "footstep_wood_a"
+      ],
+      "event_ids": [
+        "footstep"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:footstep_wood_a",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:footstep_wood_a SHA-256 778c9815d985abe41527c86afec8ae5386a3474657f1ba36cd1ad7582227414b",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "778c9815d985abe41527c86afec8ae5386a3474657f1ba36cd1ad7582227414b",
+            "frames": 7836,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "140ab3588e3881663f299a0460e1f481bd04b7f3a02b584da8c4d589ac0beb19": {
+      "cue_ids": [
+        "footstep_wood_b"
+      ],
+      "event_ids": [
+        "footstep"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:footstep_wood_b",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:footstep_wood_b SHA-256 4e8d6e70055d0498559225cde3d6ef5db0aca2dcd0f6eff3b7a5386f55f45fa3",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "4e8d6e70055d0498559225cde3d6ef5db0aca2dcd0f6eff3b7a5386f55f45fa3",
+            "frames": 8700,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "14fc0f140cae1a9ae0d68b4194ece0eebac60ec6435fa12c7d24684f3f58cacb": {
+      "cue_ids": [],
+      "event_ids": [],
+      "lineage": [
+        {
+          "input_hashes": [
+            "c1cb8ee860e8b872c5417345442f5678a08864d46e75e2e35bc9b2d282540445",
+            "ea5b49499b9dff2bda1fe7cc7bf14483f4b7478e40d941b864022f3c3e28a214"
+          ],
+          "kind": "score",
+          "origin": "stem:causeway/crest",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "stem:causeway/crest SHA-256 1a0cef969f4da8d5bd2ddeb16004270230a91c950589480c8f0f32e8ff2710f6",
+              "sources/c1cb8ee860e8b872c5417345442f5678a08864d46e75e2e35bc9b2d282540445.json#/provenance/rights",
+              "sources/ea5b49499b9dff2bda1fe7cc7bf14483f4b7478e40d941b864022f3c3e28a214.json#/provenance/rights"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Derived work subject to all input licenses",
+            "pack": "allow"
+          },
+          "seed": 329,
+          "settings": {
+            "document_sha256": "1a0cef969f4da8d5bd2ddeb16004270230a91c950589480c8f0f32e8ff2710f6",
+            "frames": 1440000,
+            "renderer": "tide-v1",
+            "seed": 329
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Derived work subject to all input licenses"
+      },
+      "score_ids": [
+        "causeway"
+      ],
+      "source_ids": [
+        "c1cb8ee860e8b872c5417345442f5678a08864d46e75e2e35bc9b2d282540445",
+        "ea5b49499b9dff2bda1fe7cc7bf14483f4b7478e40d941b864022f3c3e28a214"
+      ]
+    },
+    "2871a5bd6c5fb61b22078e0488e5a075483910232c8324128ba6c3167bd6f72c": {
+      "cue_ids": [
+        "footstep_stone_c"
+      ],
+      "event_ids": [
+        "footstep"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:footstep_stone_c",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:footstep_stone_c SHA-256 1c232dffa857843e9e6c671f0c7033a5408d7cc5976e512c2680e70a5afd064f",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "1c232dffa857843e9e6c671f0c7033a5408d7cc5976e512c2680e70a5afd064f",
+            "frames": 6768,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "36c3360005215761c33bbd4d39d02735288468575dbf657d44bbd7984ee9242b": {
+      "cue_ids": [
+        "gull_a"
+      ],
+      "event_ids": [
+        "gull"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:gull_a",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:gull_a SHA-256 2d436d4217bc680c11e65feaad0aab58f8920644a0593d1aead7ba0d1a3070ab",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "2d436d4217bc680c11e65feaad0aab58f8920644a0593d1aead7ba0d1a3070ab",
+            "frames": 21330,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "4992f4348410789a1aea8238e6de07c699870b461716ba9ab566c305e2bbd68d": {
+      "cue_ids": [
+        "footstep_stone_a"
+      ],
+      "event_ids": [
+        "footstep"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:footstep_stone_a",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:footstep_stone_a SHA-256 6c368a212069d225edade0cdff3037f6d56bcf1566b0a21a6e89d8b5cc4104b4",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "6c368a212069d225edade0cdff3037f6d56bcf1566b0a21a6e89d8b5cc4104b4",
+            "frames": 6432,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "55c4b1290ed7fc7770863cfbe762aca3e2ce0d0435f28512c71275696a7cdd36": {
+      "cue_ids": [
+        "gull_b"
+      ],
+      "event_ids": [
+        "gull"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:gull_b",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:gull_b SHA-256 84cb344909eeae1671527ef673b1150d613abbb0142b0b0c2cdd6ba6c50fe237",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "84cb344909eeae1671527ef673b1150d613abbb0142b0b0c2cdd6ba6c50fe237",
+            "frames": 23260,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "9d22ad7c30e37eff057bc612c68e628907ae14c5677d635fadc88ecd581bd565": {
+      "cue_ids": [
+        "ui_denied"
+      ],
+      "event_ids": [
+        "ui_denied"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:ui_denied",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:ui_denied SHA-256 6d8901c130f4cd307b0d26db5fe56bc8c64d9af16600849d79331b36775e6b96",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "6d8901c130f4cd307b0d26db5fe56bc8c64d9af16600849d79331b36775e6b96",
+            "frames": 9110,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "9da795d94ebe48ba7f80378625a2befd35a31f2a33cc3a2306783f2dfc2b19e7": {
+      "cue_ids": [
+        "ui_accept"
+      ],
+      "event_ids": [
+        "ui_accept"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:ui_accept",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:ui_accept SHA-256 7386f9562136125b7153c9216782f86843f7b65b8bd99c6fd64565f8034c1246",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "7386f9562136125b7153c9216782f86843f7b65b8bd99c6fd64565f8034c1246",
+            "frames": 9000,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "a39289c502c5ae2e1fa0ab3591f323a2aa0efa84516340f86ef7ed91a7641e17": {
+      "cue_ids": [
+        "gate_motion_release"
+      ],
+      "event_ids": [
+        "gate_motion"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:gate_motion_release",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:gate_motion_release SHA-256 7b5d5be53f85f5869b66a29e441f64bae7edd9ba766f2cf4924a26bb8b500bd3",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "7b5d5be53f85f5869b66a29e441f64bae7edd9ba766f2cf4924a26bb8b500bd3",
+            "frames": 12000,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "aa0d6f5caf779ff4c32cb633029a3462b23ba35c232bcc15fa27f1cd013adf81": {
+      "cue_ids": [],
+      "event_ids": [],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "score",
+          "origin": "stem:causeway/pulse",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "stem:causeway/pulse SHA-256 1a0cef969f4da8d5bd2ddeb16004270230a91c950589480c8f0f32e8ff2710f6",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 329,
+          "settings": {
+            "document_sha256": "1a0cef969f4da8d5bd2ddeb16004270230a91c950589480c8f0f32e8ff2710f6",
+            "frames": 1440000,
+            "renderer": "tide-v1",
+            "seed": 329
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [
+        "causeway"
+      ],
+      "source_ids": []
+    },
+    "aa6f251e4f7237bbb1fe23e29ecabe46ffbd0f998680fb59bbb944f13ef6e55b": {
+      "cue_ids": [
+        "coast_bed"
+      ],
+      "event_ids": [
+        "coast"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:coast_bed",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:coast_bed SHA-256 0009b81df76701a1bae655a645fdb87df55c98882fc088711cc34e1e354cfa54",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "0009b81df76701a1bae655a645fdb87df55c98882fc088711cc34e1e354cfa54",
+            "frames": 288000,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "ad0d23fbc643bccaee8223bcf390edc45df608d00d717e5df41fa40e7f47341b": {
+      "cue_ids": [
+        "gate_chime"
+      ],
+      "event_ids": [
+        "gate_unlock"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:gate_chime",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:gate_chime SHA-256 a5ab98001ebf3c18987871157f8b2825ab9b756f0a65f8e0f3f8aabde0a1098a",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "a5ab98001ebf3c18987871157f8b2825ab9b756f0a65f8e0f3f8aabde0a1098a",
+            "frames": 72000,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "b29db2abec6da93f6ce088bf0e5a8808bbff81622c4caa2eb878423cf928a858": {
+      "cue_ids": [
+        "gate_chime_bronze"
+      ],
+      "event_ids": [
+        "gate_unlock_bronze"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:gate_chime_bronze",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:gate_chime_bronze SHA-256 6b10741c9437f0ee5282e52b96f9ab76b60013a497bee6dd5db02fe6842b7296",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "6b10741c9437f0ee5282e52b96f9ab76b60013a497bee6dd5db02fe6842b7296",
+            "frames": 72000,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "ba861bbf25bf3dcce62dbc780be4c8b4a940080335cc5a4b97aaeefc69a44d19": {
+      "cue_ids": [
+        "arrival_hit"
+      ],
+      "event_ids": [
+        "arrival"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:arrival_hit",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:arrival_hit SHA-256 17a583fadcae2e6040b3e2d22c29981c8c270e98bffe8e67e8f9987060a0e4d3",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "17a583fadcae2e6040b3e2d22c29981c8c270e98bffe8e67e8f9987060a0e4d3",
+            "frames": 96000,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "c32089b5064b0f6a83b24f8b2ff10adf7a792a213363a698a18f121976f316d4": {
+      "cue_ids": [
+        "footstep_stone_b"
+      ],
+      "event_ids": [
+        "footstep"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:footstep_stone_b",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:footstep_stone_b SHA-256 911948f88d456f97bab3c1ce35a9c8db9be90b8928792a853e38f965c6a6fffa",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "911948f88d456f97bab3c1ce35a9c8db9be90b8928792a853e38f965c6a6fffa",
+            "frames": 7296,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "d7af10ed97c6408ddb6ced3353243f482776d8ad2d527abfebe7249bc3a47083": {
+      "cue_ids": [],
+      "event_ids": [],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "score",
+          "origin": "stem:causeway/score",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "stem:causeway/score SHA-256 1a0cef969f4da8d5bd2ddeb16004270230a91c950589480c8f0f32e8ff2710f6",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 329,
+          "settings": {
+            "document_sha256": "1a0cef969f4da8d5bd2ddeb16004270230a91c950589480c8f0f32e8ff2710f6",
+            "frames": 1440000,
+            "renderer": "tide-v1",
+            "seed": 329
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [
+        "causeway"
+      ],
+      "source_ids": []
+    },
+    "e3be24b7a0f936b145c5ce16311e7aa942a7aeff84a7095e7c2c5594c1c1abb3": {
+      "cue_ids": [
+        "gate_motion_loop"
+      ],
+      "event_ids": [
+        "gate_motion"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:gate_motion_loop",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:gate_motion_loop SHA-256 46a969d53b19c257a661eacffb269f376cef9aeb0515a0ff081a66716a96339e",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "46a969d53b19c257a661eacffb269f376cef9aeb0515a0ff081a66716a96339e",
+            "frames": 50400,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "ec7b6c49c0b4fb1dc5a6c8497421477a2c11bee3a2dd27d1bbdf68d9fa94f90a": {
+      "cue_ids": [
+        "gate_motion_start"
+      ],
+      "event_ids": [
+        "gate_motion"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:gate_motion_start",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:gate_motion_start SHA-256 5f0736779ccfb6d2697dc5953971dfb09edcc31f49302f49996899ba8c5f50f6",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "5f0736779ccfb6d2697dc5953971dfb09edcc31f49302f49996899ba8c5f50f6",
+            "frames": 7800,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "f6ea2d4b3cda9ddbbc4c5c280f027a05550e738aed2fd9a3eeeebe66935bb358": {
+      "cue_ids": [
+        "inside_bed"
+      ],
+      "event_ids": [
+        "inside"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:inside_bed",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:inside_bed SHA-256 3d12787c4aede5b61ed8fd6b408ebe5b5b9eb6fa65268627005230b8e8539211",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "3d12787c4aede5b61ed8fd6b408ebe5b5b9eb6fa65268627005230b8e8539211",
+            "frames": 192000,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    },
+    "f85df3400037634fbf96347cee1ada4f428e4ef0c46e9f71ee507ad4478ad24a": {
+      "cue_ids": [
+        "footstep_wood_c"
+      ],
+      "event_ids": [
+        "footstep"
+      ],
+      "lineage": [
+        {
+          "input_hashes": [],
+          "kind": "synthesis",
+          "origin": "cue:footstep_wood_c",
+          "rights": {
+            "attribution": "Tide Gate project authors",
+            "evidence": [
+              "cue:footstep_wood_c SHA-256 2e73bb825aedffdb5ba225ca346934dca59698d7eb0911afef7687c30c652b49",
+              "docs/authoring.md#rights (creator authorization for game and pack use)"
+            ],
+            "game": "allow",
+            "holder": "Tide Gate project authors",
+            "license": "Original work, no third-party audio input",
+            "pack": "allow"
+          },
+          "seed": 73,
+          "settings": {
+            "document_sha256": "2e73bb825aedffdb5ba225ca346934dca59698d7eb0911afef7687c30c652b49",
+            "frames": 8172,
+            "renderer": "tide-v1",
+            "seed": 73
+          },
+          "tools": {
+            "numpy": "2.5.5",
+            "scipy": "1.18.1",
+            "tide": "0.1.0"
+          }
+        }
+      ],
+      "rights_summary": {
+        "attribution": "Tide Gate project authors",
+        "holder": "Tide Gate project authors",
+        "license": "Original work, no third-party audio input"
+      },
+      "score_ids": [],
+      "source_ids": []
+    }
+  },
+  "sources": {
+    "c1cb8ee860e8b872c5417345442f5678a08864d46e75e2e35bc9b2d282540445": {
+      "parents": [],
+      "provenance": {
+        "input_hashes": [
+          "5015fa8b77174a055bfbf088276e08e05bbfa9f51b82665c8fe4b81c8f8e7332"
+        ],
+        "kind": "score",
+        "origin": "tide/music/bake.py BAKES[shore_answer]",
+        "rights": {
+          "attribution": "",
+          "evidence": [
+            "The Tide music workstream agent created shore_answer with tide.music.bake from the committed bake spec for this project. Authorized for game and standalone pack use."
+          ],
+          "game": "allow",
+          "holder": "Tide Gate project",
+          "license": "Original work, project-owned",
+          "pack": "allow"
+        },
+        "seed": 249,
+        "settings": {
+          "bpm": 96,
+          "instrument": {
+            "patch": "bronze",
+            "settings": {
+              "decay_s": 2.6,
+              "strike": 0.42
+            }
+          },
+          "kind": "score",
+          "notes": [
+            [
+              0,
+              79,
+              0.81
+            ],
+            [
+              1440,
+              74,
+              0.67
+            ],
+            [
+              2160,
+              76,
+              0.48
+            ],
+            [
+              3360,
+              72,
+              0.64
+            ],
+            [
+              4320,
+              67,
+              0.78
+            ],
+            [
+              5280,
+              74,
+              0.52
+            ]
+          ],
+          "seed": 249,
+          "ticks": 7680
+        },
+        "tools": {
+          "numpy": "2.3.5",
+          "scipy": "1.16.3",
+          "tide.music": "0.1.0"
+        }
+      }
+    },
+    "ea5b49499b9dff2bda1fe7cc7bf14483f4b7478e40d941b864022f3c3e28a214": {
+      "parents": [],
+      "provenance": {
+        "input_hashes": [
+          "08e5e9d7310263fa7d1cf446d94c8eba0a27a1237f58e5fe8107c13f7b2509e6"
+        ],
+        "kind": "synthesis",
+        "origin": "tide/music/bake.py BAKES[tide_bell]",
+        "rights": {
+          "attribution": "",
+          "evidence": [
+            "The Tide music workstream agent created tide_bell with tide.music.bake from the committed bake spec for this project. Authorized for game and standalone pack use."
+          ],
+          "game": "allow",
+          "holder": "Tide Gate project",
+          "license": "Original work, project-owned",
+          "pack": "allow"
+        },
+        "seed": 153,
+        "settings": {
+          "bpm": 96,
+          "instrument": {
+            "patch": "bronze",
+            "settings": {
+              "decay_s": 1.35,
+              "strike": 0.8
+            }
+          },
+          "kind": "synthesis",
+          "notes": [
+            [
+              0,
+              81,
+              1.0
+            ]
+          ],
+          "partials_hz": [
+            26230,
+            31720,
+            38280
+          ],
+          "seed": 153,
+          "ticks": 2304
+        },
+        "tools": {
+          "numpy": "2.3.5",
+          "scipy": "1.16.3",
+          "tide.music": "0.1.0"
+        }
+      }
+    }
+  },
+  "use": "game",
+  "version": 1
+}
