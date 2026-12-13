@@ -17,7 +17,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.command != "probe":
         return 2
-    print(json.dumps(probe(), ensure_ascii=False, allow_nan=False, separators=(",", ":")))
+    print(
+        json.dumps(probe(), ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    )
     return 0
 
 

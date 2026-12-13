@@ -8,17 +8,23 @@ from pathlib import Path
 import numpy as np
 
 
-def tone(rate: int, seconds: float, hz: float, channels: int = 1, amp: float = 0.5) -> np.ndarray:
-    t = np.arange(int(round(rate * seconds))) / rate
+def tone(
+    rate: int, seconds: float, hz: float, channels: int = 1, amp: float = 0.5
+) -> np.ndarray:
+    t = np.arange(round(rate * seconds)) / rate
     return np.repeat((amp * np.sin(2 * np.pi * hz * t))[:, None], channels, axis=1)
 
 
-def noise(rate: int, seconds: float, seed: int = 1, channels: int = 1, amp: float = 0.3) -> np.ndarray:
+def noise(
+    rate: int, seconds: float, seed: int = 1, channels: int = 1, amp: float = 0.3
+) -> np.ndarray:
     rng = np.random.default_rng(seed)
-    return amp * rng.uniform(-1, 1, (int(round(rate * seconds)), channels))
+    return amp * rng.uniform(-1, 1, (round(rate * seconds), channels))
 
 
-def write_pcm_wav(path: Path, rate: int, audio: np.ndarray, bits: int = 16, floating: bool = False) -> Path:
+def write_pcm_wav(
+    path: Path, rate: int, audio: np.ndarray, bits: int = 16, floating: bool = False
+) -> Path:
     channels = audio.shape[1]
     if floating:
         raw, tag, bits = audio.astype("<f4").tobytes(), 3, 32
@@ -31,6 +37,14 @@ def write_pcm_wav(path: Path, rate: int, audio: np.ndarray, bits: int = 16, floa
         raw, tag = np.round(audio * 2147483647).astype("<i4").tobytes(), 1
     block = channels * bits // 8
     fmt = struct.pack("<HHIIHH", tag, channels, rate, rate * block, block, bits)
-    body = b"WAVE" + b"fmt " + struct.pack("<I", 16) + fmt + b"data" + struct.pack("<I", len(raw)) + raw
+    body = (
+        b"WAVE"
+        + b"fmt "
+        + struct.pack("<I", 16)
+        + fmt
+        + b"data"
+        + struct.pack("<I", len(raw))
+        + raw
+    )
     path.write_bytes(b"RIFF" + struct.pack("<I", len(body)) + body)
     return path

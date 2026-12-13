@@ -12,7 +12,8 @@ from pathlib import Path
 import pytest
 
 from tide.common import TideError
-from tide.worker import client, probe as worker_probe
+from tide.worker import client
+from tide.worker import probe as worker_probe
 from tide.worker.probe import device_probe
 from tide.worker.protocol import (
     MAX_SEED,
@@ -27,7 +28,9 @@ from tide.worker.protocol import (
 probe_module = import_module("tide.worker.probe")
 
 
-def _serve_once(path: Path, respond: Callable[[dict], bytes | dict | None]) -> tuple[threading.Thread, list[dict]]:
+def _serve_once(
+    path: Path, respond: Callable[[dict], bytes | dict | None]
+) -> tuple[threading.Thread, list[dict]]:
     listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     listener.bind(str(path))
     listener.listen(1)
@@ -75,9 +78,13 @@ def _valid_submit(**overrides: object) -> dict:
 
 
 def test_socket_path_precedence_length_and_fallback() -> None:
-    selected = socket_path({"TIDE_WORKER_SOCKET": "relative.sock", "XDG_RUNTIME_DIR": "/run/user/1000"})
+    selected = socket_path(
+        {"TIDE_WORKER_SOCKET": "relative.sock", "XDG_RUNTIME_DIR": "/run/user/1000"}
+    )
     assert selected == Path("relative.sock")
-    assert socket_path({"XDG_RUNTIME_DIR": "/run/user/1000"}) == Path("/run/user/1000/tide-worker.sock")
+    assert socket_path({"XDG_RUNTIME_DIR": "/run/user/1000"}) == Path(
+        "/run/user/1000/tide-worker.sock"
+    )
     assert socket_path({"XDG_RUNTIME_DIR": "x" * 101}) == Path(".tide/worker.sock")
     with pytest.raises(TideError) as caught:
         socket_path({"TIDE_WORKER_SOCKET": "/" + "x" * 101})
@@ -91,8 +98,12 @@ def test_encode_decode_roundtrip_and_envelope_errors() -> None:
     assert encode(request).endswith(b"\n")
     assert b" " not in encode(request)
     assert decode(encode(request)) == request
-    assert decode(encode(success("abc-1", {"available": True}))) == success("abc-1", {"available": True})
-    failed = failure("abc-1", {"code": "INVALID_INPUT", "path": "params.x", "message": "bad"})
+    assert decode(encode(success("abc-1", {"available": True}))) == success(
+        "abc-1", {"available": True}
+    )
+    failed = failure(
+        "abc-1", {"code": "INVALID_INPUT", "path": "params.x", "message": "bad"}
+    )
     assert decode(encode(failed))["ok"] is False
 
     invalid_messages = (
@@ -114,13 +125,24 @@ def test_encode_decode_roundtrip_and_envelope_errors() -> None:
 
 
 def test_check_params_rejects_structural_errors_and_accepts_valid_values() -> None:
-    valid = _valid_submit(seed=MAX_SEED, conditioning_id="a" * 64, tags=["rain"], settings={"variation": 0.3})
+    valid = _valid_submit(
+        seed=MAX_SEED,
+        conditioning_id="a" * 64,
+        tags=["rain"],
+        settings={"variation": 0.3},
+    )
     assert check_params("submit", valid) is valid
     params = {"job_id": "job-1"}
     assert check_params("status", params) is params
 
     invalid_cases = (
-        ({"project": "relative", **{k: v for k, v in _valid_submit().items() if k != "project"}}, "params.project"),
+        (
+            {
+                "project": "relative",
+                **{k: v for k, v in _valid_submit().items() if k != "project"},
+            },
+            "params.project",
+        ),
         (_valid_submit(prompt=""), "params.prompt"),
         (_valid_submit(prompt="  "), "params.prompt"),
         (_valid_submit(seed=True), "params.seed"),
@@ -147,13 +169,20 @@ def test_check_params_rejects_structural_errors_and_accepts_valid_values() -> No
     assert health.value.path == "params.unexpected"
 
 
-def test_client_passes_unknown_string_ops_to_server(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_client_passes_unknown_string_ops_to_server(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     monkeypatch.chdir(tmp_path)
     path = Path("worker.sock")
+
     def reject_unknown(request: dict) -> dict:
         return failure(
             request["id"],
-            {"code": "INVALID_INPUT", "path": "op", "message": "Unknown worker operation."},
+            {
+                "code": "INVALID_INPUT",
+                "path": "op",
+                "message": "Unknown worker operation.",
+            },
         )
 
     thread, received = _serve_once(path, reject_unknown)
@@ -161,10 +190,14 @@ def test_client_passes_unknown_string_ops_to_server(monkeypatch: pytest.MonkeyPa
         client.request("mystery", {"custom": [1, 2]}, socket=str(path))
     _join(thread, path)
     assert caught.value.code == "INVALID_INPUT"
-    assert received[0]["op"] == "mystery" and received[0]["params"] == {"custom": [1, 2]}
+    assert received[0]["op"] == "mystery" and received[0]["params"] == {
+        "custom": [1, 2]
+    }
 
 
-def test_client_rejects_bad_reply_ids_and_truncated_replies(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_client_rejects_bad_reply_ids_and_truncated_replies(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     monkeypatch.chdir(tmp_path)
     path = Path("worker.sock")
     thread, _ = _serve_once(path, lambda request: success("wrong-id", {}))
@@ -178,17 +211,21 @@ def test_client_rejects_bad_reply_ids_and_truncated_replies(monkeypatch: pytest.
         client.request("health", {}, socket=str(path))
     _join(thread, path)
     assert truncated.value.code == "WORKER_UNAVAILABLE"
-    assert str(path) in truncated.value.message and truncated.value.hint == "inference/serve.sh --model <id>"
+    assert (
+        str(path) in truncated.value.message
+        and truncated.value.hint == "inference/serve.sh --model <id>"
+    )
 
 
-def test_client_timeout_is_bounded_with_stub_server_thread(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_client_timeout_is_bounded_with_stub_server_thread(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
     monkeypatch.chdir(tmp_path)
     path = Path("slow.sock")
     release = threading.Event()
 
     def wait_for_release(request: dict) -> None:
         release.wait(timeout=2)
-        return None
 
     thread, _ = _serve_once(path, wait_for_release)
     try:
@@ -202,7 +239,9 @@ def test_client_timeout_is_bounded_with_stub_server_thread(monkeypatch: pytest.M
         _join(thread, path)
 
 
-def _fake_smi(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, body: str | None) -> None:
+def _fake_smi(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, body: str | None
+) -> None:
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir(exist_ok=True)
     if body is not None:
@@ -213,11 +252,16 @@ def _fake_smi(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, body: str | None)
     monkeypatch.setattr(probe_module, "_kernel_module_version", lambda: "595.99.02")
 
 
-def test_device_probe_missing_timeout_and_driver_mismatch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_device_probe_missing_timeout_and_driver_mismatch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     _fake_smi(tmp_path, monkeypatch, None)
     missing = device_probe()
     assert missing["available"] is False
-    assert "nvidia-smi" in missing["reason"] and "no NVIDIA driver tooling on PATH" in missing["reason"]
+    assert (
+        "nvidia-smi" in missing["reason"]
+        and "no NVIDIA driver tooling on PATH" in missing["reason"]
+    )
 
     _fake_smi(tmp_path, monkeypatch, "exec /bin/sleep 2\n")
     timed_out = device_probe(timeout_s=0.05)
@@ -249,12 +293,21 @@ def test_device_probe_uses_first_gpu_and_reports_other_failures(
     assert gpu["available"] is True and gpu["gpu"] == "NVIDIA Example"
     assert (gpu["total_vram_mb"], gpu["free_vram_mb"]) == (12000, 9000)
 
-    _fake_smi(tmp_path, monkeypatch, "printf '%s\\n' 'permission denied by driver' >&2\nexit 7\n")
+    _fake_smi(
+        tmp_path,
+        monkeypatch,
+        "printf '%s\\n' 'permission denied by driver' >&2\nexit 7\n",
+    )
     failed = device_probe()
-    assert failed["available"] is False and "permission denied by driver" in failed["reason"]
+    assert (
+        failed["available"] is False
+        and "permission denied by driver" in failed["reason"]
+    )
 
 
-def test_kernel_module_version_skips_architecture_text(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_kernel_module_version_skips_architecture_text(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     version_file = tmp_path / "version"
     version_file.write_text(
         "NVRM version: NVIDIA UNIX Open Kernel Module for x86_64  595.99.02  Release Build\n",
@@ -264,7 +317,9 @@ def test_kernel_module_version_skips_architecture_text(tmp_path: Path, monkeypat
     assert probe_module._kernel_module_version() == "595.99.02"
 
 
-def test_probe_returns_stopped_and_error_health_without_raising(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_probe_returns_stopped_and_error_health_without_raising(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     def unavailable(*args: object, **kwargs: object) -> None:
         raise TideError("WORKER_UNAVAILABLE", "sock", "refused", "start it")
 

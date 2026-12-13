@@ -9,6 +9,12 @@ from tide.music.transport import MusicTransport
 from tide.music.validate import validate_score
 
 __all__ = [
-    "MusicTransport", "compile_score", "music_layers", "render_stem", "schedule",
-    "state_at", "tick_to_frame", "validate_score",
+    "MusicTransport",
+    "compile_score",
+    "music_layers",
+    "render_stem",
+    "schedule",
+    "state_at",
+    "tick_to_frame",
+    "validate_score",
 ]

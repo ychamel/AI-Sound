@@ -16,10 +16,10 @@ from time import monotonic
 from typing import Any
 
 from scipy.signal import resample_poly
+
 from tide import store
 from tide.common import SAMPLE_RATE, TideError, write_wav
 from tide.worker import protocol
-
 from tide_inference.backend import Backend, Cancelled, GenerationSpec
 from tide_inference.catalog import ModelEntry, catalog, validate_request
 from tide_inference.jobs import JobQueue

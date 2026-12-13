@@ -96,9 +96,13 @@ def device_probe(timeout_s: float = 10.0) -> Doc:
     except subprocess.TimeoutExpired:
         return _unavailable("nvidia-smi timed out", kernel_module=kernel_module)
     except OSError as exc:
-        return _unavailable(f"Could not run nvidia-smi: {exc}", kernel_module=kernel_module)
+        return _unavailable(
+            f"Could not run nvidia-smi: {exc}", kernel_module=kernel_module
+        )
     except (OverflowError, TypeError, ValueError) as exc:
-        return _unavailable(f"Could not run nvidia-smi: {exc}", kernel_module=kernel_module)
+        return _unavailable(
+            f"Could not run nvidia-smi: {exc}", kernel_module=kernel_module
+        )
 
     stdout = completed.stdout or ""
     stderr = completed.stderr or ""
@@ -108,7 +112,9 @@ def device_probe(timeout_s: float = 10.0) -> Doc:
 
     if completed.returncode != 0:
         lowered = output.lower()
-        if "driver/library version mismatch" in lowered or ("nvml" in lowered and "mismatch" in lowered):
+        if "driver/library version mismatch" in lowered or (
+            "nvml" in lowered and "mismatch" in lowered
+        ):
             module_label = kernel_module or "unknown"
             nvml_label = nvml or "unknown"
             return _unavailable(
@@ -125,7 +131,9 @@ def device_probe(timeout_s: float = 10.0) -> Doc:
 
     first_record = _first_line(stdout)
     if not first_record:
-        return _unavailable("nvidia-smi returned no GPU records", kernel_module=kernel_module)
+        return _unavailable(
+            "nvidia-smi returned no GPU records", kernel_module=kernel_module
+        )
     try:
         fields = next(csv.reader([first_record], skipinitialspace=True))
     except (csv.Error, StopIteration):
@@ -155,7 +163,9 @@ def device_probe(timeout_s: float = 10.0) -> Doc:
     }
 
 
-def _empty_health(reason: str, *, service: str, next_action: str | None = None, gpu: Doc | None = None) -> Doc:
+def _empty_health(
+    reason: str, *, service: str, next_action: str | None = None, gpu: Doc | None = None
+) -> Doc:
     return {
         "available": False,
         "reason": reason,
@@ -179,7 +189,7 @@ def probe(timeout_s: float = 10.0) -> Doc:
         result = dict(health)
         result["service"] = "running"
         return result
-    except Exception as exc:
+    except Exception as exc:  # noqa: BLE001 - any failure must become a health report
         code = getattr(exc, "code", None)
         if code != "WORKER_UNAVAILABLE":
             message = getattr(exc, "message", str(exc))
@@ -192,12 +202,15 @@ def probe(timeout_s: float = 10.0) -> Doc:
 
     try:
         gpu = device_probe(timeout_s=timeout_s)
-    except Exception as exc:  # Keep health probing safe even if the local probe itself fails.
+    except Exception as exc:  # noqa: BLE001 - health probing must never raise
         gpu = _unavailable(f"GPU probe failed: {exc}", kernel_module=None)
 
     device_reason = gpu.get("reason")
     if not device_reason:
         device_reason = f"{gpu.get('gpu') or 'GPU'} detected"
     reason = f"worker not running; device: {device_reason}"
-    next_action = gpu.get("next_action") or "Start the worker with inference/serve.sh --model <id>."
+    next_action = (
+        gpu.get("next_action")
+        or "Start the worker with inference/serve.sh --model <id>."
+    )
     return _empty_health(reason, service="stopped", next_action=next_action, gpu=gpu)
