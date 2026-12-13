@@ -69,7 +69,11 @@ def test_device_probe(snapshot, monkeypatch):
     assert err.value.code == "MODEL_UNAVAILABLE"
 
 
-def test_local_encoder_and_checkpoint(snapshot, monkeypatch):
+@pytest.mark.parametrize(
+    ("device", "precision", "half"),
+    [("cpu", None, False), ("cuda", None, True), ("cuda", "fp32", False)],
+)
+def test_local_encoder_and_checkpoint(snapshot, monkeypatch, device, precision, half):
     item = {"type": "t5gemma", "config": {"repo_id": "gated", "subfolder": "encoder"}}
     config = {"model": {"conditioning": {"configs": [item]}}}
     (snapshot / "model_config.json").write_text(json.dumps(config))
@@ -77,17 +81,27 @@ def test_local_encoder_and_checkpoint(snapshot, monkeypatch):
 
     def load(name):
         assert os.environ["HF_HUB_OFFLINE"] == "1"
+        if name == "torch":
+            return SimpleNamespace(
+                cuda=SimpleNamespace(
+                    is_available=lambda: True, synchronize=lambda: None
+                )
+            )
         assert name in {"stable_audio_3", "stable_audio_3.loading_utils"}
         return library
 
     monkeypatch.setattr(sa3_backend, "import_module", load)
     backend = StableAudio3Backend(
-        ENTRY.model_id, ENTRY.revision, "cpu", str(snapshot.parent)
+        ENTRY.model_id,
+        ENTRY.revision,
+        device,
+        str(snapshot.parent),
+        precision=precision,
     )
     assert backend.load() >= 0
     item["config"]["model_path"] = str(snapshot.resolve())
     library.load_diffusion_cond.assert_called_once_with(
-        config, str(snapshot / "model.safetensors"), device="cpu", model_half=False
+        config, str(snapshot / "model.safetensors"), device=device, model_half=half
     )
     library.StableAudioModel.from_pretrained.assert_not_called()
 
@@ -149,6 +163,7 @@ def test_generation(loaded, edit):
     assert rate == 48000 and source.dtype == np.float32
     np.testing.assert_array_equal(source, audio)
     assert result.rate == 44100 and result.audio.dtype == np.float32
+    assert result.settings["precision"] == "fp32"
     np.testing.assert_array_equal(result.audio, [[1, 0], [0, 1], [0, 0]])
     assert result.peak_vram_mb is None and not result.warm and result.inference_s > 0
     assert backend.memory() == {"free_vram_mb": None, "total_vram_mb": None}

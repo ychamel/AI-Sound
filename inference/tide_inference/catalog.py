@@ -47,6 +47,7 @@ _SETTINGS = {
     "inpaint_start_s",
     "inpaint_end_s",
 }
+PRECISIONS = ("fp16", "fp32")
 
 
 def catalog() -> dict[str, ModelEntry]:
