@@ -49,9 +49,9 @@ def stem_notes(score: Doc, stem_id: str) -> list[Doc]:
         for note_index, motif_note in enumerate(motifs[motif_id].get("notes", [])):
             tick = placement_tick + motif_note["tick"]
             frame = tick_to_frame(score, tick)
-            duration_frames = tick_to_frame(
-                score, tick + motif_note["duration_ticks"]
-            ) - frame
+            duration_frames = (
+                tick_to_frame(score, tick + motif_note["duration_ticks"]) - frame
+            )
             notes.append(
                 {
                     "frame": frame,

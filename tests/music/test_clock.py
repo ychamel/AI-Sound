@@ -7,11 +7,11 @@ import math
 from fractions import Fraction
 
 import pytest
-
 from music_fixtures import BAR, BAR_TICKS, BEAT, base_score
+
 from tide.common import TideError
-from tide.music.clock import bar_ticks, beat_ticks, grid_ticks
 from tide.music import tick_to_frame
+from tide.music.clock import bar_ticks, beat_ticks, grid_ticks
 
 
 def reference_frame(tempo: list[dict], tick: int) -> int:
@@ -21,7 +21,12 @@ def reference_frame(tempo: list[dict], tick: int) -> int:
         end = tempo[i + 1]["tick"] if i + 1 < len(tempo) else None
         stop = tick if end is None else min(tick, end)
         if stop > seg["tick"]:
-            total += Fraction(stop - seg["tick"]) * 48000 * 60 / (960 * Fraction(str(seg["bpm"])))
+            total += (
+                Fraction(stop - seg["tick"])
+                * 48000
+                * 60
+                / (960 * Fraction(str(seg["bpm"])))
+            )
     return math.floor(total + Fraction(1, 2))
 
 
@@ -41,9 +46,13 @@ def test_96_bpm_is_31_and_a_quarter_frames_per_tick():
 
 def test_rounding_happens_once_on_the_absolute_position_ties_up():
     score = with_tempo([{"tick": 0, "bpm": 90}])
-    assert [tick_to_frame(score, t) for t in (1, 2, 3)] == [33, 67, 100]   # repeated rounding would give 66 at tick 2
+    assert [tick_to_frame(score, t) for t in (1, 2, 3)] == [
+        33,
+        67,
+        100,
+    ]  # repeated rounding would give 66 at tick 2
     score = with_tempo([{"tick": 0, "bpm": 128}])
-    assert tick_to_frame(score, 24) == 563                                    # 562.5 rounds up, not to even
+    assert tick_to_frame(score, 24) == 563  # 562.5 rounds up, not to even
 
 
 def test_tempo_changes_integrate_segments():
@@ -53,7 +62,11 @@ def test_tempo_changes_integrate_segments():
 
 
 def test_decimal_bpm_is_exact_rational_from_its_spelling():
-    tempo = [{"tick": 0, "bpm": 133.3}, {"tick": 1000, "bpm": 71.7}, {"tick": 5001, "bpm": 90}]
+    tempo = [
+        {"tick": 0, "bpm": 133.3},
+        {"tick": 1000, "bpm": 71.7},
+        {"tick": 5001, "bpm": 90},
+    ]
     score = with_tempo(tempo)
     for tick in (1, 999, 1000, 1001, 4321, 5001, 7777, 46080):
         assert tick_to_frame(score, tick) == reference_frame(tempo, tick)
@@ -75,7 +88,15 @@ def test_grid_ticks_include_zero_and_the_end_boundary():
     assert len(beats) == 49 and beats[1] == 960
 
 
-@pytest.mark.parametrize("meter,beat,bar", [([3, 4], 960, 2880), ([6, 8], 480, 2880), ([7, 8], 480, 3360), ([2, 2], 1920, 3840)])
+@pytest.mark.parametrize(
+    "meter,beat,bar",
+    [
+        ([3, 4], 960, 2880),
+        ([6, 8], 480, 2880),
+        ([7, 8], 480, 3360),
+        ([2, 2], 1920, 3840),
+    ],
+)
 def test_meters(meter, beat, bar):
     score = base_score()
     score["meter"] = meter

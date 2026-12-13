@@ -134,9 +134,7 @@ def _validate_motifs(score: Doc) -> None:
 
 def _validate_stem_notes(score: Doc, stem_id: str, stem: Doc) -> None:
     expanded = stem_notes(score, stem_id)
-    by_location = {
-        (note["part_index"], note["note_index"]): note for note in expanded
-    }
+    by_location = {(note["part_index"], note["note_index"]): note for note in expanded}
     sections = {section["id"]: section for section in score["sections"]}
     for part_index, part in enumerate(stem["parts"]):
         motif = score["motifs"][part["motif"]]
