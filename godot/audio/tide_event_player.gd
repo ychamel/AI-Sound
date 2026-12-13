@@ -18,6 +18,10 @@ class Slot extends AudioStreamPlayer:
 	var pan_bus: StringName
 	var panner: AudioEffectPanner
 
+	func apply_pause(paused: bool) -> void:
+		var immediate: bool = event.get("family") == "ui" and not event.spatial
+		stream_paused = paused and not immediate
+
 
 var _bank: TideBank
 var _mix: TideMix
@@ -70,6 +74,7 @@ func play(
 	if not merged.ok:
 		return _drop(row, merged.error)
 	row.params = merged.params
+	# Even UI uses transport time. Positive cooldowns cannot elapse during pause.
 	if _selection.in_cooldown(event, emitter, frame):
 		return _drop(row, "cooldown")
 	var take: Dictionary = _selection.peek(event, emitter, merged.params).take
@@ -160,7 +165,7 @@ func _start(slot: Slot, stream: AudioStreamWAV) -> void:
 	slot.stream = stream
 	_apply_take(slot)
 	slot.play()
-	slot.stream_paused = _paused
+	slot.apply_pause(_paused)
 
 
 func _apply_take(slot: Slot) -> void:
@@ -272,6 +277,7 @@ func _advance(frame: int) -> void:
 			_gain(slot, frame)
 
 
+## Mixer completion also retires UI voices while the transport frame is frozen.
 func _finished(slot: Slot) -> void:
 	if slot.voice_id >= 0 and not slot.playing:
 		_voices.end(slot.voice_id)
@@ -325,7 +331,7 @@ func cancel_sequence(beds: Dictionary) -> void:
 func set_paused(paused: bool) -> void:
 	_paused = paused
 	for slot: Slot in _live.values():
-		slot.stream_paused = paused
+		slot.apply_pause(paused)
 
 
 func stop_all() -> void:
