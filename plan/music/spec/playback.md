@@ -1,0 +1,11 @@
+## Playback of decisions (`tide.music.playback`)
+
+Inputs: the compiled `music`, `stems` = `{stem_id: (music.frames, 2) float32}` (a missing stem or a wrong length raises `INVALID_INPUT` naming the stem), `initial`, the decision rows from `schedule` and the output length `frames`. Only `applied` rows count, applied at `resolved_frame` (rows with `resolved_frame >= frames` do nothing).
+
+* `state_at(music, initial, decisions, frame) -> {section, level, score_frame}`: the section and level after every applied row with `resolved_frame <= frame`, and the loop-wrapped score position (same rule as the transport).
+* `music_layers(...) -> {stem_id: (frames, 2) float32}` on the transport timeline, `stem gain_db` NOT applied (the mixer applies static gains):
+  * Position: a section row starts a *voice* at `resolved_frame` reading `stem[pos]`, `pos = start + ((t - t0) mod length)` (loop) or clamped (non-loop). The initial voice starts at frame 0 in `initial.section`.
+  * Section crossfade: on a section row with `fade_frames = n > 0` every active voice keeps playing (loop wrap included) for `n` frames with its gain multiplied by `cos(pi/2 * u)`, the new voice rising with `sin(pi/2 * u)`, `u = (t - F) / n`; at `t >= F + n` old voices are dropped exactly. `n == 0` is a hard switch. A second section row during a fade multiplies the still-active voices' current gain into its own outgoing ramp.
+  * Level gate: per stem the target is 1 when `level >= min_level` else 0. A level row at `F` with `n` fade frames ramps linearly in amplitude from the stem's current gate value (not from 0 or 1) to the target over `n` frames; a later row restarts from the current value; `n == 0` switches instantly; after the ramp the gate is exactly 0.0 or 1.0 so a closed stem is exactly silent and an open one is sample-identical to the stem buffer. The gate starts at the target of `initial.level` (no fade).
+  * Layer = `gate(t) * sum(voice_gain(t) * stem[voice position(t)])`. Computing in float64 and casting to float32 at the end is fine; do not allocate per-frame Python loops (vectorize by segments).
+* The common performance never restarts: with no section row, the level-1 stem and the base stem read the same positions at the same frames.
