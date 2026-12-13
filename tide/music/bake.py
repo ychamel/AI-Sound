@@ -104,7 +104,9 @@ def _record(name: str, spec: Doc, source_id: str, frames: int) -> Doc:
         "channels": 1,
         "frames": frames,
         "duration_s": frames / _RATE,
-        "tags": [name, "bronze", "bell" if pitch else "performance"],
+        "tags": sorted(
+            {name.strip().lower(), "bronze", "bell" if pitch else "performance"}
+        ),
         "pitch_hz": pitch,
         "parents": [],
         "provenance": {
