@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://game/tide_gate.gd" id="1_game"]
+[ext_resource type="PackedScene" path="res://game/tide_gate_world.tscn" id="2_world"]
+[ext_resource type="Script" path="res://game/ui/tide_hud.gd" id="3_hud"]
+
+[node name="TideGate" type="Node"]
+script = ExtResource("1_game")
+
+[node name="World" parent="." instance=ExtResource("2_world")]
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("3_hud")
