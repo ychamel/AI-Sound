@@ -1,0 +1,63 @@
+{
+  "channels": 1,
+  "duration_s": 1.5,
+  "frames": 144000,
+  "parents": [],
+  "pitch_hz": 880.0,
+  "provenance": {
+    "input_hashes": [
+      "08e5e9d7310263fa7d1cf446d94c8eba0a27a1237f58e5fe8107c13f7b2509e6"
+    ],
+    "kind": "synthesis",
+    "origin": "tide/music/bake.py BAKES[tide_bell]",
+    "rights": {
+      "attribution": "",
+      "evidence": [
+        "The Tide music workstream agent created tide_bell with tide.music.bake from the committed bake spec for this project. Authorized for game and standalone pack use."
+      ],
+      "game": "allow",
+      "holder": "Tide Gate project",
+      "license": "Original work, project-owned",
+      "pack": "allow"
+    },
+    "seed": 153,
+    "settings": {
+      "bpm": 96,
+      "instrument": {
+        "patch": "bronze",
+        "settings": {
+          "decay_s": 1.35,
+          "strike": 0.8
+        }
+      },
+      "kind": "synthesis",
+      "notes": [
+        [
+          0,
+          81,
+          1.0
+        ]
+      ],
+      "partials_hz": [
+        26230,
+        31720,
+        38280
+      ],
+      "seed": 153,
+      "ticks": 2304
+    },
+    "tools": {
+      "numpy": "2.3.5",
+      "scipy": "1.16.3",
+      "tide.music": "0.1.0"
+    }
+  },
+  "sample_rate": 96000,
+  "source_id": "ea5b49499b9dff2bda1fe7cc7bf14483f4b7478e40d941b864022f3c3e28a214",
+  "tags": [
+    "bell",
+    "bronze",
+    "tide_bell"
+  ],
+  "version": 1
+}

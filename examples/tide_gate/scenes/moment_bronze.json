@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "kind": "scene",
+  "id": "moment_bronze",
+  "seed": 20260101,
+  "frames": 192000,
+  "listener": [
+    0,
+    1,
+    0
+  ],
+  "emitters": {
+    "gate": [
+      0,
+      1,
+      -1
+    ]
+  },
+  "actions": [
+    {
+      "frame": 48000,
+      "op": "play",
+      "event_id": "gate_unlock_bronze",
+      "layer": "gate",
+      "emitter": "gate"
+    }
+  ],
+  "markers": [
+    {
+      "frame": 48000,
+      "label": "Bolt clears"
+    }
+  ],
+  "expected": [
+    {
+      "frame": 48000,
+      "description": "A single bronze strike rings into silence."
+    }
+  ]
+}

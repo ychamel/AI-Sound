@@ -1,0 +1,545 @@
+{
+  "version": 1,
+  "kind": "scene",
+  "id": "replay_retreat",
+  "seed": 20260101,
+  "frames": 960000,
+  "listener": [
+    0,
+    1,
+    0
+  ],
+  "emitters": {
+    "player": [
+      0,
+      0,
+      0
+    ],
+    "shore": [
+      -4,
+      0,
+      -3
+    ],
+    "gate": [
+      0,
+      1,
+      -1
+    ]
+  },
+  "actions": [
+    {
+      "frame": 0,
+      "op": "play",
+      "event_id": "coast",
+      "layer": "ambience",
+      "emitter": "shore"
+    },
+    {
+      "frame": 0,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 26400,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 52800,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 79200,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 105600,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 132000,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 158400,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 184800,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 211200,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 237600,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 264000,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 290400,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 316800,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 330240,
+      "op": "level",
+      "level": 1
+    },
+    {
+      "frame": 343200,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 345000,
+      "op": "cancel",
+      "target": "level"
+    },
+    {
+      "frame": 369600,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 396000,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 422400,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 448800,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.42,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 480000,
+      "op": "play",
+      "event_id": "gate_unlock",
+      "layer": "gate",
+      "emitter": "gate"
+    },
+    {
+      "frame": 576000,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "wet_wood",
+        "speed": 0.42,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 602400,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "wet_wood",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 628800,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "wet_wood",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 655200,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "wet_wood",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 681600,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "wet_wood",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 700800,
+      "op": "level",
+      "level": 0
+    },
+    {
+      "frame": 708000,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 734400,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 760800,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 787200,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 813600,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 840000,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 866400,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 892800,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    },
+    {
+      "frame": 919200,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.46
+      }
+    },
+    {
+      "frame": 945600,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone",
+        "speed": 0.55,
+        "weight": 0.56
+      }
+    }
+  ],
+  "markers": [
+    {
+      "frame": 0,
+      "label": "First step"
+    },
+    {
+      "frame": 330240,
+      "label": "Approach"
+    },
+    {
+      "frame": 345000,
+      "label": "Turn back"
+    },
+    {
+      "frame": 360000,
+      "label": "Bar four"
+    },
+    {
+      "frame": 480000,
+      "label": "Bolt clears"
+    },
+    {
+      "frame": 481680,
+      "label": "Duck reaches depth"
+    },
+    {
+      "frame": 500640,
+      "label": "Hold ends"
+    },
+    {
+      "frame": 534720,
+      "label": "Unity"
+    },
+    {
+      "frame": 700800,
+      "label": "Leave"
+    },
+    {
+      "frame": 720000,
+      "label": "Bar seven"
+    }
+  ],
+  "expected": [
+    {
+      "frame": 0,
+      "description": "Coast, shore score at level zero and a stone step start together."
+    },
+    {
+      "frame": 330240,
+      "description": "Request level one at the next bar."
+    },
+    {
+      "frame": 345000,
+      "description": "Cancel the pending rise before bar four."
+    },
+    {
+      "frame": 360000,
+      "description": "Pulse stays silent."
+    },
+    {
+      "frame": 480000,
+      "description": "Glass rings immediately. Only B begins lowering music."
+    },
+    {
+      "frame": 481680,
+      "description": "Music in B reaches -5 dB relative to A."
+    },
+    {
+      "frame": 500640,
+      "description": "Music in B starts its return to unity."
+    },
+    {
+      "frame": 534720,
+      "description": "Dry mixes match again. Gate, steps and ambience stayed identical."
+    },
+    {
+      "frame": 700800,
+      "description": "Request level zero at the next bar."
+    },
+    {
+      "frame": 720000,
+      "description": "Level stays at zero with no pulse to release."
+    }
+  ],
+  "music": {
+    "score_id": "causeway",
+    "section": "shore",
+    "level": 0
+  }
+}

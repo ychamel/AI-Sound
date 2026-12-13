@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "kind": "scene",
+  "id": "stress",
+  "seed": 20260101,
+  "frames": 192000,
+  "listener": [
+    0,
+    1,
+    0
+  ],
+  "emitters": {
+    "player": [
+      0,
+      0,
+      0
+    ],
+    "gate": [
+      0,
+      1,
+      -1
+    ]
+  },
+  "actions": [
+    {
+      "frame": 0,
+      "op": "play",
+      "event_id": "gate_unlock",
+      "layer": "gate",
+      "emitter": "gate"
+    },
+    {
+      "frame": 0,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone"
+      }
+    },
+    {
+      "frame": 1200,
+      "op": "play",
+      "event_id": "gate_unlock",
+      "layer": "gate",
+      "emitter": "gate"
+    },
+    {
+      "frame": 4800,
+      "op": "play",
+      "event_id": "gate_unlock",
+      "layer": "gate",
+      "emitter": "gate"
+    },
+    {
+      "frame": 7200,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "wet_wood"
+      }
+    },
+    {
+      "frame": 14400,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone"
+      }
+    },
+    {
+      "frame": 21600,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "wet_wood"
+      }
+    },
+    {
+      "frame": 24000,
+      "op": "play",
+      "event_id": "gate_unlock",
+      "layer": "gate",
+      "emitter": "gate"
+    },
+    {
+      "frame": 28800,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone"
+      }
+    },
+    {
+      "frame": 36000,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "wet_wood"
+      }
+    },
+    {
+      "frame": 43200,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone"
+      }
+    },
+    {
+      "frame": 48000,
+      "op": "play",
+      "event_id": "ui_denied",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 49440,
+      "op": "play",
+      "event_id": "ui_denied",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 50400,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "wet_wood"
+      }
+    },
+    {
+      "frame": 50880,
+      "op": "play",
+      "event_id": "ui_denied",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 52320,
+      "op": "play",
+      "event_id": "ui_denied",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 53760,
+      "op": "play",
+      "event_id": "ui_denied",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 55200,
+      "op": "play",
+      "event_id": "ui_denied",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 56640,
+      "op": "play",
+      "event_id": "ui_denied",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 57600,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "stone"
+      }
+    },
+    {
+      "frame": 58080,
+      "op": "play",
+      "event_id": "ui_denied",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 59520,
+      "op": "play",
+      "event_id": "ui_accept",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 60960,
+      "op": "play",
+      "event_id": "ui_accept",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 62400,
+      "op": "play",
+      "event_id": "ui_accept",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 63840,
+      "op": "play",
+      "event_id": "ui_accept",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 64800,
+      "op": "play",
+      "event_id": "footstep",
+      "layer": "steps",
+      "emitter": "player",
+      "params": {
+        "surface": "wet_wood"
+      }
+    },
+    {
+      "frame": 65280,
+      "op": "play",
+      "event_id": "ui_accept",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 66720,
+      "op": "play",
+      "event_id": "ui_accept",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 68160,
+      "op": "play",
+      "event_id": "ui_accept",
+      "layer": "ui",
+      "emitter": "player"
+    },
+    {
+      "frame": 69600,
+      "op": "play",
+      "event_id": "ui_accept",
+      "layer": "ui",
+      "emitter": "player"
+    }
+  ],
+  "markers": [
+    {
+      "frame": 0,
+      "label": "Rapid retries"
+    },
+    {
+      "frame": 7200,
+      "label": "Surface changes"
+    },
+    {
+      "frame": 48000,
+      "label": "Repeated input"
+    }
+  ],
+  "expected": [
+    {
+      "frame": 0,
+      "description": "Only the first unlock and the retry at frame 24000 ring."
+    },
+    {
+      "frame": 7200,
+      "description": "Steps alternate between granite and wet planks."
+    },
+    {
+      "frame": 48000,
+      "description": "Each UI sound plays twice. Its cooldown suppresses the other taps."
+    }
+  ]
+}
