@@ -44,6 +44,9 @@ func request_section(section:String) -> Dictionary
 func set_paused(p:bool) -> void
 func frame() -> int                          # transport frame (sampled engine time)
 func stats() -> Dictionary                   # active voices, stems, cap, drops, steals
+func seek(frame:int) -> void                 # deterministic music/pending-state rebuild at transport frame
+func begin_sequence() -> void                # snapshot level/section/ducks/beds
+func skip_sequence() -> void                 # cancel pending scripted work + sustains, restore snapshot
 func close() -> void
 ```
 Emitter positions are metres, Y up; frames are int (cast after JSON parse).
