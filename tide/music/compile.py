@@ -10,7 +10,7 @@ from tide.music.clock import grid_ticks, tick_to_frame
 Doc = dict[str, Any]
 
 
-def _number(value: int | float) -> int | float:
+def _number(value: float) -> int | float:
     """Keep JSON numbers as plain Python primitives."""
     if isinstance(value, int):
         return int(value)
@@ -61,7 +61,9 @@ def compile_score(score: Doc) -> Doc:
         "ppq": PPQ,
         "meter": [int(value) for value in score["meter"]],
         "tempo": tempo,
-        "beats": [int(tick_to_frame(score, tick)) for tick in grid_ticks(score, "beat")],
+        "beats": [
+            int(tick_to_frame(score, tick)) for tick in grid_ticks(score, "beat")
+        ],
         "bars": [int(tick_to_frame(score, tick)) for tick in grid_ticks(score, "bar")],
         "sections": sections,
         "transitions": transitions,

@@ -12,7 +12,6 @@ from typing import cast
 
 from tide.common import TideError
 from tide.worker.protocol import socket_path
-
 from tide_inference.backend import Backend
 from tide_inference.catalog import catalog
 from tide_inference.rights import load_attestation

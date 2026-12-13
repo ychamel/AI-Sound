@@ -93,12 +93,44 @@ One worker holds one model warm. Start one worker per model when several kinds a
 
 Candidates `laion/clap-htsat-unfused` and `laion/larger_clap_general`: both Apache-2.0 and not gated (verified via HF API; revisions
 `8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a`, `ada0c23a36c4e8582805bb38fec3905903f18b41`). They need torch and transformers, so they could only run
-in the isolated environment. Baseline search is text and tags plus cheap spectral descriptors on CPU. Ranking results for the
-representative query set, with and without CLAP, are recorded in [sources.md](sources.md) once `inference/evaluate/clap_eval.py` has run. **Until then CLAP is not adopted.**
+in the isolated environment. Baseline search is text and tags plus cheap spectral descriptors on CPU.
+
+Result (S6, CPU, `laion/clap-htsat-unfused` at the pinned revision, weights SHA-256
+`1cd3c601bc4afe0fa87be3de4c13dd2cfadd249fac1e29acf74a9b296c3219bb`; 12 queries, 3 relevant of 47 candidates each, the query example excluded).
+This is a measurement on a synthetic corpus, not a listening result.
+
+| Ranker | Full P@3 / MRR | Sparse P@3 / MRR |
+| --- | --- | --- |
+| text | 0.917 / 0.917 | 0.750 / 0.917 |
+| tag filter | 1.000 / 1.000 | 0.333 / 1.000 |
+| descriptors (`like=`) | 0.944 / 0.958 | 0.944 / 0.958 |
+| CLAP | 0.833 / 0.856 | 0.833 / 0.856 |
+
+CLAP beats sparse text by 0.083 P@3 but loses 0.061 MRR and trails full text on both, so it is **not adopted** (SRC-012). It would need torch and
+transformers in the isolated environment. A larger set of unlabelled recordings with human relevance judgements is the evidence that would
+change this. Rerun: `python inference/evaluate/clap_eval.py --fetch` (prints sizes, then downloads) and without `--fetch` offline.
+
+## CPU smoke test (OBSERVATION, not AC3 evidence)
+
+Run by S5 on 2026-12-13 with `--device cpu` while the GPU was down (SRC-006). `stable-audio-3-small-sfx-base`, pinned revision
+`b332479a012f83c24c4381f331ce594284ec8a81`, seed 47, Euler 50 steps, CFG 7, prompt "A single clear struck brass bell, dry studio sound effect", 2 s.
+
+- Download: 18 files, 4,763,959,691 bytes, 21 min 34 s on a retry after a stalled transfer (completed files are reused, partial files restart).
+- Load 13.19 s; first inference 50.0 s on CPU (cold). Peak VRAM not applicable.
+- Output ingested through `store.ingest_audio` as 44.1 kHz stereo PCM24, 88,200 frames, peak 0.764, RMS 0.097; the store reopened it after the worker shut down.
+- Nobody listened to it. This shows the real API, load path and store integration work; it says nothing about GPU speed, VRAM or musical quality.
+
+API facts that differ from the vendor README (stable-audio-3 pinned at `4007b6f2987bcb760626c2b4ae3e3541753984e9`):
+
+- `torchaudio.load` returns `(tensor, rate)` but the model's conditioning input unpacks `(rate, audio)`; the adapter passes the rate, then frames x channels float32 NumPy.
+- `from_pretrained` accepts registered model names only and resolves over the Hub. For offline use the worker calls `load_diffusion_cond` with a local T5Gemma `model_path`,
+  because the base config names the gated post-trained repository.
+- `generate` takes `seed` (via `torch.manual_seed`), `sampler_type`, and a per-step `callback(info['i'])` through `**sampler_kwargs`; it returns `[batch, channels, frames]`, clamped float32.
+- On this host flash attention is unavailable, and inductor compilation needs `TORCHINDUCTOR_COMPILE_THREADS=1` because shared-memory semaphores are read-only (set in `inference/serve.sh`).
 
 ## Open items
 
-1. GPU unavailable: cold/warm latency, peak VRAM, the audible quality of dry, sustained and musical takes are all **OPEN**.
+1. GPU unavailable (CPU observation above does not close these): cold/warm latency, peak VRAM, the audible quality of dry, sustained and musical takes are all **OPEN**.
 2. Post-trained model access needs an account that accepted the terms and a token; its state is unknown to us.
 3. Whether the owner qualifies under the Community License and accepts Gemma terms is an owner attestation.
 4. The small-model parameter count differs between the card (0.6B) and README (433M).

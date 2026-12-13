@@ -4,9 +4,8 @@ from __future__ import annotations
 
 import copy
 
-import pytest
-
 import music_fixtures as fixtures
+import pytest
 
 
 @pytest.fixture()
