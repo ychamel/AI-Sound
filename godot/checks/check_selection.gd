@@ -51,6 +51,17 @@ func _vectors(c: TideCheck) -> void:
 	c.expect_eq(ps.peek(footstep, "player", merged["params"])["take"]["id"], "w1", "when filter selects wet_wood take")
 	c.expect(not ps.merge_params(footstep, {"surface": "sand"})["ok"], "rejects out-of-domain enum")
 	c.expect(not ps.merge_params(footstep, {"bogus": 1})["ok"], "rejects unknown parameter")
+	var flagged := {"id": "flagged", "selection": "first", "cooldown_frames": 0,
+		"parameters": {"wet": {"type": "boolean", "default": true}, "legacy": {"type": "bool", "default": true}},
+		"takes": [{"id": "t", "cue_id": "x"}]}
+	var flag_merged: Dictionary = ps.merge_params(flagged, {"wet": false})
+	c.expect(not flag_merged["ok"], "unknown parameter type 'bool' is still rejected")
+	flagged["parameters"].erase("legacy")
+	var flag_default: Dictionary = ps.merge_params(flagged, {})
+	c.expect(flag_default["ok"] and flag_default["params"]["wet"] == true, "boolean default is applied")
+	flag_merged = ps.merge_params(flagged, {"wet": false})
+	c.expect(flag_merged["ok"] and flag_merged["params"]["wet"] == false, "explicit boolean is accepted")
+	c.expect(not ps.merge_params(flagged, {"wet": "yes"})["ok"], "non-boolean value is rejected")
 
 func _parity(c: TideCheck) -> void:
 	var bank := TideBank.open(FIXTURE_BANK)

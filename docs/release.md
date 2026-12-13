@@ -8,7 +8,7 @@ Each export writes `bank.json`, `rights.json`, and `provenance.json` under `expo
 
 ## Brief to bank to export
 
-Run the documented CLI operations from the project root. `--json` accepts the same operation arguments as flags when a command is being scripted.
+Run the documented CLI operations from the project root, with the virtual environment activated (or `python` replaced by `.venv/bin/python`). Each command writes below its `--out` directory in its own subfolder, so one `--out build` serves audition, check and export. `--json` accepts the same operation arguments as flags when a command is being scripted.
 
 1. Check that the local CPU path and worker are visible:
 
@@ -35,22 +35,22 @@ Run the documented CLI operations from the project root. `--json` accepts the sa
 4. Materialize an A/B listening page from the replay bank:
 
    ```sh
-   python -m tide audition --bank build/replay/bank/bank.json --out build/review
+   python -m tide audition --bank build/replay/bank/bank.json --out build
    ```
 
    The review page and comparison data land in `build/review/`.
 
-5. Check the review and its decoded audio:
+5. Check the review and its decoded audio; the report lands in `build/check/report.json`:
 
    ```sh
-   python -m tide check --bank build/replay/bank/bank.json --out build/check --review build/review/review.json
+   python -m tide check --bank build/replay/bank/bank.json --out build --review build/review/review.json
    ```
 
 6. Export each intended use independently:
 
    ```sh
-   python -m tide export --bank build/replay/bank/bank.json --out build/exports --use game
-   python -m tide export --bank build/replay/bank/bank.json --out build/exports --use pack
+   python -m tide export --bank build/replay/bank/bank.json --out build --use game
+   python -m tide export --bank build/replay/bank/bank.json --out build --use pack
    ```
 
    The verified banks, rights reports, provenance records, traces, and allowed audio land under `build/exports/game/` and `build/exports/pack/`.

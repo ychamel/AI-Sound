@@ -67,3 +67,24 @@ def test_unknown_scene_id_has_target_path(tmp_path: Path):
 
     assert err.value.code == "BAD_REFERENCE"
     assert err.value.path == "target"
+
+
+@pytest.mark.parametrize("auxiliary", ["start", "release"])
+def test_scene_is_blocked_by_pack_denied_start_or_release_cue(
+    tmp_path: Path, auxiliary: str
+):
+    builder = BankBuilder(tmp_path)
+    body = builder.asset("body")
+    denied = builder.asset("pack-denied-aux", rights_=rights(pack="deny"))
+    builder.cue("body-cue", body)
+    builder.cue("aux-cue", denied)
+    builder.event("whoosh", ["body-cue"], **{auxiliary: "aux-cue"})
+    builder.scene("windy", [("whoosh", body)])
+    traces = _traces(tmp_path, builder.bank)
+
+    assert contributing_assets(builder.bank, traces, "scene:windy") == tuple(
+        sorted([body, denied])
+    )
+    clearance = pack_clearance(builder.bank, traces, "scene:windy")
+    assert not clearance.cleared
+    assert any(reason.startswith(f"{denied}: ") for reason in clearance.reasons)

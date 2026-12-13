@@ -151,3 +151,22 @@ def test_no_surviving_assets(tmp_path: Path, count: int) -> None:
     assert result.included == result.dropped["assets"] == ()
     assert result.bank["assets"] == result.bank["cues"] == {}
     assert [row["asset_id"] for row in result.excluded] == sorted(assets)
+
+
+@pytest.mark.parametrize("auxiliary", ["start", "release"])
+def test_pack_denied_start_or_release_cue_suppresses_event_and_scene(
+    tmp_path: Path, auxiliary: str
+) -> None:
+    b = BankBuilder(tmp_path)
+    body = b.asset("body")
+    denied = b.asset("denied")
+    b.cue("body-cue", body)
+    b.cue("aux-cue", denied)
+    b.event("whoosh", ["body-cue"], **{auxiliary: "aux-cue"})
+    b.scene("windy", [("whoosh", body)])
+    result = project(b.bank, traces(b), decisions(b, denied), "pack")
+    assert result.affected_events == ("whoosh",)
+    assert "whoosh" not in result.bank["events"]
+    assert "windy" not in result.bank["scenes"]
+    assert result.excluded[0]["event_ids"] == ["whoosh"]
+    assert result.excluded[0]["scene_ids"] == ["windy"]

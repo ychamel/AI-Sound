@@ -87,7 +87,7 @@ def contributing_assets(
             )
         return referenced_asset(cue.get("asset_id"))
 
-    def event_assets(event_id: Any) -> set[str]:
+    def event_assets(event_id: Any, auxiliary_only: bool = False) -> set[str]:
         event = (
             bank.get("events", {}).get(event_id) if isinstance(event_id, str) else None
         )
@@ -98,7 +98,11 @@ def contributing_assets(
                 f"Unknown event {event_id!r}",
                 "Repair the bank reference before rendering.",
             )
-        cue_ids = [take.get("cue_id") for take in event.get("takes", [])]
+        cue_ids = (
+            []
+            if auxiliary_only
+            else [take.get("cue_id") for take in event.get("takes", [])]
+        )
         cue_ids.extend(
             event.get(key)
             for key in ("start_cue_id", "release_cue_id")
@@ -162,6 +166,9 @@ def contributing_assets(
         for play in trace.get("plays", []):
             if "asset_id" in play and play["asset_id"] is not None:
                 assets.add(referenced_asset(play["asset_id"]))
+            # The mixer also renders the event's start and release cues around the take.
+            if play.get("event_id"):
+                assets.update(event_assets(play["event_id"], auxiliary_only=True))
 
         score_ids = {
             music.get("score_id")

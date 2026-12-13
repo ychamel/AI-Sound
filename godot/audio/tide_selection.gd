@@ -45,9 +45,9 @@ func _validate_parameter(definition: Dictionary, value: Variant) -> String:
 			var values: Variant = definition.get("values", [])
 			if typeof(values) != TYPE_ARRAY or value not in values:
 				return "is outside its enum domain"
-		"bool":
+		"boolean":
 			if typeof(value) != TYPE_BOOL:
-				return "must be a bool"
+				return "must be a boolean"
 		"number":
 			if typeof(value) != TYPE_INT and typeof(value) != TYPE_FLOAT:
 				return "must be a number"
