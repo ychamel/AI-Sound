@@ -1,0 +1,12 @@
+# GOD decisions
+
+| ID | Decision | Why / reversible |
+| --- | --- | --- |
+| GOD-001 | Pure scheduling logic (selection, voices, music schedule, duck, spatial) is RefCounted code taking explicit frames; Node bindings only translate to AudioServer. | Deterministic headless checks and parity with the offline trace; engine timing measured separately. |
+| GOD-002 | One transport clock: a silent looping AudioStreamWAV on a dedicated player; frame = loops·len + (playback position + time since last mix)·48000. Music stems/score offset advance with it; drift between predicted score offset and the deck position is logged. | One clock for all layers (brief). Dummy driver verified to advance in real time (spike, mix_rate must be 48000 in project.godot). |
+| GOD-003 | Spatial voices: TideSpatial gives distance gain (inverse law between authored reference_m and max_m, silent at max) and equal-power pan from listener yaw; applied as player volume + per-slot AudioEffectPanner bus (fallback: stereo balance via two-bus send). No engine attenuation. | Engine 3D path does not document stereo handling; explicit math is testable. Worker spikes panner approach first. |
+| GOD-004 | GDScript checks live in `godot/checks/` (res:// reachable, `-s res://checks/x.gd`), driven by `tests/godot/run.sh`; fixture generator + asserters in tests/godot/. | `-s` outside the project cannot resolve class_name. |
+| GOD-005 | Engine timing runs under Godot's Dummy audio driver (headless) and is labelled `driver:"Dummy"`; no physical latency claims. Visual captures run under xvfb with software GL. | No audio device / GPU required; honest labels (trace.v1). |
+| GOD-006 | Global overflow rank: key = (event priority, bus priority, start frame, request order) all descending = stronger. Weakest of active+incoming loses; incoming weakest ⇒ dropped (`voice_budget`), else weakest active stolen (`stolen:<id>`). Release-phase voices count toward the cap. | Reading of bank.v1 "newer start and request order"; flag to C/R if their offline rule differs. |
+| GOD-007 | Default bank path: `--bank` arg, else `<exe dir>/bank/bank.json`, else `<repo>/build/game/bank/bank.json` (from `res://../`). Godot `.godot/` ignored via `godot/.gitignore`. | Local play after `tide` game export; packaged layout beside executable. |
+| GOD-008 | Sustain = AudioStreamPlaylist[start_cue, body loop cue] (sample-accurate start→body); release = fade over release_frames then optional release cue on a separate counted voice. | No scheduling gap; no orphan loops. |

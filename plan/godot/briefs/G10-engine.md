@@ -1,0 +1,3 @@
+# G10 TideEngine facade (M)
+Scope: `godot/audio/tide_engine.gd`, `godot/checks/check_engine_smoke.gd`. Implements ARCHITECTURE.md API exactly by composing G2–G9; `open()` parses nothing about CLI (static helper `TideEngine.bank_path_from_args(args)` implements GOD-007 default search). Profile default "B". Emits Play/Decision rows, forwards to observer with `frame()` and `wall_us`. `stats()` merges event + music counts, music stem players reported separately. `close()` leaves no nodes/buses/players.
+Done: smoke check: open fixture, start, replay `replay` scene actions in real time for 3 s of transport (skip-ahead not allowed), assert rows' take_ids equal trace plays for those frames, stats cap respected, close leaves AudioServer bus count 1.

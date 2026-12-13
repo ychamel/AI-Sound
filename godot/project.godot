@@ -1,0 +1,10 @@
+; Engine configuration for the Tide Gate example. Audio runs at the bank's 48 kHz.
+config_version=5
+
+[application]
+config/name="The Tide Gate"
+config/features=PackedStringArray("4.7")
+
+[audio]
+driver/mix_rate=48000
+buses/default_bus_layout=""
