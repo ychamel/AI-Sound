@@ -297,7 +297,8 @@ class _Proof:
             return
         files.append(str(trace))
         try:
-            decisions = _document(trace)["decisions"]
+            schedule = _document(trace)
+            decisions = schedule["decisions"]
             attack = _fade(decisions, 1, SPEC.entry)
             release = _fade(decisions, 0, SPEC.release)
             pulse = self.audio["A"]["pulse"]
@@ -319,11 +320,12 @@ class _Proof:
                 and observed["active"] > 0
                 and not observed["late"]
             )
-            stem = _stem(bank) if bank else None
+            stem = _stem(bank, schedule) if bank else None
             if stem is None:
                 self.evidence["release_evidence"] = "decoded silence after fade only"
             else:
-                files.append(str(stem))
+                files.append(str(stem.path))
+                observed["static_gain_db"] = stem.gain_db
                 error = _release_error(stem, pulse, release, tail)
                 observed["max_error_lsb"] = error
                 ok = ok and error <= 1.5
@@ -377,19 +379,41 @@ def _fade(decisions: list[Doc], value: int, frame: int) -> int:
     return fade
 
 
-def _stem(bank: Path) -> Path | None:
+@dataclass(frozen=True)
+class _PulseStem:
+    path: Path
+    gain_db: float
+
+
+def _stem(bank: Path, trace: Doc) -> _PulseStem | None:
     data = _document(bank)
-    if not isinstance(data["scores"], dict):
+    scores = data["scores"]
+    if not isinstance(scores, dict):
         raise TypeError("Expected a score map")
-    for score in data["scores"].values():
-        if "pulse" in score["stems"]:
-            asset = score["stems"]["pulse"]["asset_id"]
-            return bank.parent / data["assets"][asset]["path"]
+    if "music" in trace:
+        scores = {trace["music"]["score_id"]: scores[trace["music"]["score_id"]]}
+    for score in scores.values():
+        if "pulse" not in score["stems"]:
+            continue
+        stem = score["stems"]["pulse"]
+        path = bank.parent / data["assets"][stem["asset_id"]]["path"]
+        # The review layer includes static routing gain even in unducked profile A.
+        gain_db = stem["gain_db"]
+        buses = data["mix"]["buses"]
+        bus = stem["bus"]
+        seen = set()
+        while bus is not None:
+            if bus in seen:
+                raise ValueError(f"Cycle in pulse bus route at {bus}")
+            seen.add(bus)
+            gain_db += buses[bus]["gain_db"]
+            bus = buses[bus]["parent"]
+        return _PulseStem(path, gain_db)
     return None
 
 
-def _release_error(path: Path, pulse: np.ndarray, fade: int, tail: int) -> float:
-    pcm = read_pcm16(path)
+def _release_error(stem: _PulseStem, pulse: np.ndarray, fade: int, tail: int) -> float:
+    pcm = read_pcm16(stem.path)
     if (
         pcm.header.sample_rate != SAMPLE_RATE
         or pcm.header.channels != CHANNELS
@@ -402,7 +426,8 @@ def _release_error(path: Path, pulse: np.ndarray, fade: int, tail: int) -> float
         if fade
         else np.zeros(frames.size)
     )
-    expected = pcm.samples[frames % pcm.header.frames] * gain[:, None]
+    static_gain = 10 ** (stem.gain_db / 20)
+    expected = pcm.samples[frames % pcm.header.frames] * static_gain * gain[:, None]
     return float(np.abs(pulse[frames] - expected).max(initial=0))
 
 

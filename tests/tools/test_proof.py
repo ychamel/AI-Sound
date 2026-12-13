@@ -114,27 +114,49 @@ def test_decision_frame_and_status(tmp_path):
     rejected(run(tmp_path), "pulse_timing")
 
 
-def test_bank_release(tmp_path: Path):
-    make_replay_review(tmp_path)
-    bank = tmp_path / "bank.json"
-    for scale in (1, 0):
-        stem = tmp_path / "pulse.wav"
-        key = write_wave(stem, np.rint(scale * pulse_stem(960000)))
-        bank.write_text(
-            json.dumps(
-                {
-                    "assets": {
-                        key: {"path": stem.name, "sha256": key, "frames": 960000}
-                    },
-                    "scores": {"coast": {"stems": {"pulse": {"asset_id": key}}}},
-                }
-            )
+def make_pulse_bank(root: Path, scale: float = 1.0) -> Path:
+    """Back the fixture's post-gain pulse with a louder, dry bank stem."""
+    stem = root / "pulse.wav"
+    dry = pulse_stem(960000) * 10 ** (15 / 20)
+    key = write_wave(stem, np.rint(scale * dry))
+    pulse = {"asset_id": key, "bus": "music", "gain_db": -6}
+    buses = {
+        "music": {"gain_db": -7, "parent": "master"},
+        "master": {"gain_db": -2, "parent": None},
+    }
+    bank = root / "bank.json"
+    bank.write_text(
+        json.dumps(
+            {
+                "assets": {key: {"path": stem.name, "sha256": key, "frames": 960000}},
+                "scores": {"coast": {"stems": {"pulse": pulse}}},
+                "mix": {"buses": buses},
+            }
         )
-        report = run(tmp_path, bank=bank)
+    )
+    return bank
+
+
+def test_bank_release(tmp_path: Path) -> None:
+    make_replay_review(tmp_path)
+    for scale in (1, 0):
+        report = run(tmp_path, bank=make_pulse_bank(tmp_path, scale))
         if scale:
             assert report["passed"], report["issues"]
         else:
             rejected(report, "pulse_timing")
+
+
+def test_wrong_bus_gain(tmp_path: Path) -> None:
+    make_replay_review(tmp_path)
+    bank = make_pulse_bank(tmp_path)
+    data = json.loads(bank.read_text())
+    data["mix"]["buses"]["music"]["gain_db"] += 1
+    bank.write_text(json.dumps(data))
+    report = run(tmp_path, bank=bank)
+    rejected(report, "pulse_timing")
+    issue = next(i for i in report["issues"] if i["id"] == "pulse_timing")
+    assert issue["observed"]["max_error_lsb"] > 1.5
 
 
 def test_pulse_silence_boundaries(tmp_path: Path) -> None:
