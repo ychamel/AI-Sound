@@ -7,3 +7,4 @@ Dispatch log: (none)
 Dispatch log: wave A spawned g1-fixture, g4-voices, g6-math, g11-world (base ffc5daa). Next: when g1 lands → g2-bank, g3-selection, g5-schedule (M). Then wave B (G7,G8,G9).
 g4 merged (fd51ad2, 18/18). XDG note added.
 Merged: g4 voices, g5 schedule+stem gains, g6 math, g11 world (renders OK: build/godot/world/*.png), g1 fixture. Next: g2-bank, g3-selection (then wave B).
+Merged g2 bank, g3 selection, g7 bindings; all 7 checks green. Spawning G8 events, G9 music. TODO G10: transport silent stream is 1 s loop (wraps tracked per process) → make 60 s.
