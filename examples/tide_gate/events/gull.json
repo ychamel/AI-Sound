@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "kind": "event",
+  "id": "gull",
+  "family": "creature",
+  "behavior": "one_shot",
+  "bus": "ambience",
+  "gain_db": 0,
+  "priority": 36,
+  "spatial": true,
+  "polyphony": 3,
+  "cooldown_frames": 24000,
+  "release_frames": 0,
+  "selection": "no_repeat",
+  "parameters": {},
+  "takes": [
+    {
+      "id": "gull_a",
+      "cue_id": "gull_a"
+    },
+    {
+      "id": "gull_b",
+      "cue_id": "gull_b"
+    }
+  ]
+}

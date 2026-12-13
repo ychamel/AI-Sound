@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "kind": "cue",
+  "id": "ui_denied",
+  "intent": "A blocked latch gives a blunt descending double knock.",
+  "seed": 73,
+  "frames": 9110,
+  "layers": [
+    {
+      "type": "osc",
+      "wave": "triangle",
+      "hz": 260,
+      "offset_frame": 0,
+      "frames": 3510,
+      "gain_db": -10,
+      "attack_frames": 36,
+      "release_frames": 610,
+      "decay_frames": 6400,
+      "end_hz": 198
+    },
+    {
+      "type": "osc",
+      "wave": "triangle",
+      "hz": 178,
+      "offset_frame": 4210,
+      "frames": 4900,
+      "gain_db": -12,
+      "attack_frames": 67,
+      "release_frames": 940,
+      "decay_frames": 7900,
+      "end_hz": 124
+    },
+    {
+      "type": "noise",
+      "color": "white",
+      "offset_frame": 0,
+      "frames": 900,
+      "gain_db": -17,
+      "attack_frames": 12,
+      "release_frames": 100,
+      "decay_frames": 1500,
+      "lowpass_hz": 2800
+    }
+  ]
+}

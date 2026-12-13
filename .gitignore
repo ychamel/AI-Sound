@@ -10,3 +10,4 @@ build/
 *.import
 inference/.venv/
 tests/tools/browser/out/
+.pylib/
