@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "kind": "cue",
+  "id": "gate_chime",
+  "intent": "A glass float struck once as the bolt clears. Let the rim shimmer above the pulse.",
+  "seed": 73,
+  "frames": 72000,
+  "layers": [
+    {
+      "type": "noise",
+      "color": "white",
+      "offset_frame": 0,
+      "frames": 1300,
+      "gain_db": -18,
+      "attack_frames": 12,
+      "release_frames": 220,
+      "decay_frames": 1750,
+      "lowpass_hz": 7200
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 784,
+      "offset_frame": 0,
+      "frames": 72000,
+      "gain_db": -10,
+      "attack_frames": 72,
+      "release_frames": 7200,
+      "decay_frames": 95000
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 789,
+      "offset_frame": 0,
+      "frames": 72000,
+      "gain_db": -19,
+      "attack_frames": 125,
+      "release_frames": 7200,
+      "decay_frames": 77000,
+      "pan": 0.36
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 1203,
+      "offset_frame": 0,
+      "frames": 72000,
+      "gain_db": -15,
+      "attack_frames": 62,
+      "release_frames": 7200,
+      "decay_frames": 58000,
+      "pan": -0.24
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 2095,
+      "offset_frame": 0,
+      "frames": 72000,
+      "gain_db": -17,
+      "attack_frames": 48,
+      "release_frames": 7200,
+      "decay_frames": 38000,
+      "pan": 0.18
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 3290,
+      "offset_frame": 0,
+      "frames": 72000,
+      "gain_db": -21,
+      "attack_frames": 36,
+      "release_frames": 7200,
+      "decay_frames": 21200,
+      "pan": -0.38
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 4821,
+      "offset_frame": 0,
+      "frames": 72000,
+      "gain_db": -24,
+      "attack_frames": 24,
+      "release_frames": 7200,
+      "decay_frames": 10400,
+      "pan": 0.28
+    }
+  ]
+}

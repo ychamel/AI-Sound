@@ -1,0 +1,3 @@
+# G14 Captures + docs (S)
+Scope (sole owner): `godot/driver/capture.gd`, `docs/godot.md`, `tests/godot/capture.sh`. `capture.sh` runs the autowalk under `xvfb-run` software GL and saves ≥4 PNGs (shore, approach, unlock, inside) plus the engine.json to `build/godot/captures/`; PNG sizes ≤1280x720. `docs/godot.md`: how to run (play, autowalk, stress, tests), bank location, controls, runtime API summary, timing methodology and limits (Dummy driver, process-interval granularity, no physical latency), file map. View each PNG at reduced size and describe/fix composition issues with G11/G12 owners via lead.
+Done: capture.sh succeeds from clean build dir; docs commands copy-paste verified.

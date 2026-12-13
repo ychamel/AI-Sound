@@ -1,0 +1,14 @@
+[
+  {"text":"bright metal chime","tag":"chime","example":"bell0","relevant":["bell1","bell2","bell3"]},
+  {"text":"low sea rumble","tag":"rumble","example":"sea0","relevant":["sea1","sea2","sea3"]},
+  {"text":"wet footstep","tag":"footstep","example":"step0","relevant":["step1","step2","step3"]},
+  {"text":"wooden knock","tag":"wood","example":"wood0","relevant":["wood1","wood2","wood3"]},
+  {"text":"steam escaping","tag":"hiss","example":"steam0","relevant":["steam1","steam2","steam3"]},
+  {"text":"deep drum hit","tag":"drum","example":"kick0","relevant":["kick1","kick2","kick3"]},
+  {"text":"rising electronic sweep","tag":"sweep","example":"rise0","relevant":["rise1","rise2","rise3"]},
+  {"text":"falling whistle","tag":"whistle","example":"fall0","relevant":["fall1","fall2","fall3"]},
+  {"text":"alarm beeping","tag":"alarm","example":"alert0","relevant":["alert1","alert2","alert3"]},
+  {"text":"electrical buzzing","tag":"buzz","example":"buzz0","relevant":["buzz1","buzz2","buzz3"]},
+  {"text":"wind gust","tag":"wind","example":"air0","relevant":["air1","air2","air3"]},
+  {"text":"ticking clock","tag":"tick","example":"tick0","relevant":["tick1","tick2","tick3"]}
+]

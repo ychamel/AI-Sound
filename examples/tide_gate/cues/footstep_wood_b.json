@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "kind": "cue",
+  "id": "footstep_wood_b",
+  "intent": "A damp plank bends under the heel. A fastener creaks as the foot rolls forward.",
+  "seed": 73,
+  "frames": 8700,
+  "layers": [
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 91,
+      "offset_frame": 0,
+      "frames": 6816,
+      "gain_db": -10,
+      "attack_frames": 144,
+      "release_frames": 720,
+      "decay_frames": 8510,
+      "end_hz": 61
+    },
+    {
+      "type": "noise",
+      "color": "pink",
+      "offset_frame": 0,
+      "frames": 4272,
+      "gain_db": -15,
+      "attack_frames": 79,
+      "release_frames": 450,
+      "decay_frames": 5900,
+      "lowpass_hz": 1230
+    },
+    {
+      "type": "noise",
+      "color": "white",
+      "offset_frame": 2880,
+      "frames": 4020,
+      "gain_db": -16,
+      "attack_frames": 290,
+      "release_frames": 1010,
+      "decay_frames": 7110,
+      "lowpass_hz": 1280
+    },
+    {
+      "type": "osc",
+      "wave": "triangle",
+      "hz": 322,
+      "offset_frame": 2580,
+      "frames": 6120,
+      "gain_db": -23,
+      "attack_frames": 720,
+      "release_frames": 1810,
+      "decay_frames": 11800,
+      "end_hz": 247
+    }
+  ]
+}

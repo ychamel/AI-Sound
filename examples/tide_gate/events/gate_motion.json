@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "kind": "event",
+  "id": "gate_motion",
+  "family": "machine",
+  "behavior": "sustain",
+  "bus": "foley",
+  "gain_db": 0,
+  "priority": 115,
+  "spatial": false,
+  "polyphony": 1,
+  "cooldown_frames": 0,
+  "release_frames": 12000,
+  "selection": "first",
+  "parameters": {
+    "speed": {
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    }
+  },
+  "takes": [
+    {
+      "id": "gate_motion_loop",
+      "cue_id": "gate_motion_loop"
+    }
+  ],
+  "start_cue_id": "gate_motion_start",
+  "release_cue_id": "gate_motion_release",
+  "modulation": [
+    {
+      "parameter": "speed",
+      "target": "gain_db",
+      "range": [
+        -9,
+        2
+      ]
+    }
+  ]
+}

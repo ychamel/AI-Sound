@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "kind": "cue",
+  "id": "inside_bed",
+  "intent": "Wind through a narrow sluice excites two vault modes behind the gate.",
+  "seed": 73,
+  "frames": 192000,
+  "layers": [
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 73,
+      "offset_frame": 0,
+      "frames": 192000,
+      "gain_db": -21,
+      "attack_frames": 1920,
+      "release_frames": 0
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 151,
+      "offset_frame": 0,
+      "frames": 192000,
+      "gain_db": -27,
+      "attack_frames": 1920,
+      "release_frames": 0,
+      "pan": -0.41
+    },
+    {
+      "type": "noise",
+      "color": "pink",
+      "offset_frame": 0,
+      "frames": 192000,
+      "gain_db": -26,
+      "attack_frames": 1100,
+      "release_frames": 0,
+      "lowpass_hz": 870
+    },
+    {
+      "type": "noise",
+      "color": "white",
+      "offset_frame": 21730,
+      "frames": 147000,
+      "gain_db": -22,
+      "attack_frames": 53900,
+      "release_frames": 88000,
+      "pan": 0.55,
+      "lowpass_hz": 1320
+    }
+  ],
+  "loop": [
+    2400,
+    192000
+  ]
+}

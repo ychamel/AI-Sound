@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "kind": "cue",
+  "id": "gate_motion_release",
+  "intent": "Chain settles into the stop with a dying iron ring.",
+  "seed": 73,
+  "frames": 12000,
+  "layers": [
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 122,
+      "offset_frame": 0,
+      "frames": 10000,
+      "gain_db": -10,
+      "attack_frames": 83,
+      "release_frames": 1100,
+      "decay_frames": 12300,
+      "end_hz": 49
+    },
+    {
+      "type": "noise",
+      "color": "pink",
+      "offset_frame": 0,
+      "frames": 3610,
+      "gain_db": -15,
+      "attack_frames": 36,
+      "release_frames": 510,
+      "decay_frames": 5100,
+      "lowpass_hz": 3300
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 618,
+      "offset_frame": 2400,
+      "frames": 9600,
+      "gain_db": -18,
+      "attack_frames": 48,
+      "release_frames": 720,
+      "decay_frames": 14200
+    }
+  ]
+}
