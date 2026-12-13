@@ -3,7 +3,7 @@ extends RefCounted
 class_name TideWalk
 
 const WALK_MPS := 3.2
-const STRIDE_M := 0.84
+const STRIDE_M := 1.0
 const HOLD_SECONDS := 1.8
 const LOOK_SCALE := 0.0025
 
