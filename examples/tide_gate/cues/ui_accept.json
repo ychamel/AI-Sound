@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "kind": "cue",
+  "id": "ui_accept",
+  "intent": "Two rising taps on a glass rim.",
+  "seed": 73,
+  "frames": 9000,
+  "layers": [
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 784,
+      "offset_frame": 0,
+      "frames": 4300,
+      "gain_db": -10,
+      "attack_frames": 48,
+      "release_frames": 400,
+      "decay_frames": 6100
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 1175,
+      "offset_frame": 3100,
+      "frames": 5900,
+      "gain_db": -12,
+      "attack_frames": 55,
+      "release_frames": 840,
+      "decay_frames": 8900
+    }
+  ]
+}

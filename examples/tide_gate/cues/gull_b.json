@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "kind": "cue",
+  "id": "gull_b",
+  "intent": "A gull catches the wind, climbing into a falling cry.",
+  "seed": 73,
+  "frames": 23260,
+  "layers": [
+    {
+      "type": "osc",
+      "wave": "triangle",
+      "hz": 793,
+      "offset_frame": 0,
+      "frames": 8840,
+      "gain_db": -13,
+      "attack_frames": 1810,
+      "release_frames": 1300,
+      "end_hz": 1126.06
+    },
+    {
+      "type": "osc",
+      "wave": "triangle",
+      "hz": 1126.06,
+      "offset_frame": 8140,
+      "frames": 15120,
+      "gain_db": -12,
+      "attack_frames": 910,
+      "release_frames": 8100,
+      "end_hz": 570.9599999999999
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 2291.77,
+      "offset_frame": 8140,
+      "frames": 11520,
+      "gain_db": -23,
+      "attack_frames": 870,
+      "release_frames": 6500,
+      "end_hz": 1363.96
+    },
+    {
+      "type": "noise",
+      "color": "white",
+      "offset_frame": 0,
+      "frames": 20400,
+      "gain_db": -30,
+      "attack_frames": 3900,
+      "release_frames": 10100,
+      "lowpass_hz": 3300
+    }
+  ]
+}

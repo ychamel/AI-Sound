@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "kind": "event",
+  "id": "arrival",
+  "family": "stinger",
+  "behavior": "one_shot",
+  "bus": "music",
+  "gain_db": 0,
+  "priority": 180,
+  "spatial": false,
+  "polyphony": 1,
+  "cooldown_frames": 0,
+  "release_frames": 0,
+  "selection": "first",
+  "parameters": {},
+  "takes": [
+    {
+      "id": "arrival_hit",
+      "cue_id": "arrival_hit"
+    }
+  ]
+}

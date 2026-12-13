@@ -1,0 +1,99 @@
+{
+  "version": 1,
+  "kind": "event",
+  "id": "footstep",
+  "family": "foley",
+  "behavior": "one_shot",
+  "bus": "foley",
+  "gain_db": 0,
+  "priority": 90,
+  "spatial": false,
+  "polyphony": 4,
+  "cooldown_frames": 6000,
+  "release_frames": 0,
+  "selection": "no_repeat",
+  "parameters": {
+    "surface": {
+      "type": "enum",
+      "values": [
+        "stone",
+        "wet_wood"
+      ],
+      "default": "stone"
+    },
+    "speed": {
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    },
+    "weight": {
+      "type": "number",
+      "min": 0,
+      "max": 1,
+      "default": 0.5
+    }
+  },
+  "takes": [
+    {
+      "id": "stone_a",
+      "cue_id": "footstep_stone_a",
+      "when": {
+        "surface": "stone"
+      }
+    },
+    {
+      "id": "stone_b",
+      "cue_id": "footstep_stone_b",
+      "when": {
+        "surface": "stone"
+      }
+    },
+    {
+      "id": "stone_c",
+      "cue_id": "footstep_stone_c",
+      "when": {
+        "surface": "stone"
+      }
+    },
+    {
+      "id": "wood_a",
+      "cue_id": "footstep_wood_a",
+      "when": {
+        "surface": "wet_wood"
+      }
+    },
+    {
+      "id": "wood_b",
+      "cue_id": "footstep_wood_b",
+      "when": {
+        "surface": "wet_wood"
+      }
+    },
+    {
+      "id": "wood_c",
+      "cue_id": "footstep_wood_c",
+      "when": {
+        "surface": "wet_wood"
+      }
+    }
+  ],
+  "modulation": [
+    {
+      "parameter": "speed",
+      "target": "gain_db",
+      "range": [
+        -4,
+        2
+      ]
+    },
+    {
+      "parameter": "weight",
+      "target": "pitch_st",
+      "range": [
+        2,
+        -3
+      ]
+    }
+  ]
+}

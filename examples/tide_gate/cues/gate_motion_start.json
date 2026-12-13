@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "kind": "cue",
+  "id": "gate_motion_start",
+  "intent": "A pawl snaps up and the winch takes the load.",
+  "seed": 73,
+  "frames": 7800,
+  "layers": [
+    {
+      "type": "noise",
+      "color": "white",
+      "offset_frame": 0,
+      "frames": 4210,
+      "gain_db": -12,
+      "attack_frames": 20,
+      "release_frames": 410,
+      "decay_frames": 6200,
+      "lowpass_hz": 5110
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 198,
+      "offset_frame": 0,
+      "frames": 7800,
+      "gain_db": -11,
+      "attack_frames": 72,
+      "release_frames": 1210,
+      "decay_frames": 9200,
+      "end_hz": 92
+    },
+    {
+      "type": "osc",
+      "wave": "sine",
+      "hz": 863,
+      "offset_frame": 1310,
+      "frames": 5100,
+      "gain_db": -18,
+      "attack_frames": 46,
+      "release_frames": 510,
+      "decay_frames": 7100
+    }
+  ]
+}
