@@ -1,4 +1,4 @@
-"""Build compact waveform, spectrogram and stereo phase review diagnostics."""
+"""Build review diagnostics; audio paths use review.json's base and image paths use diagnostics.json's base."""
 
 from __future__ import annotations
 
@@ -172,8 +172,8 @@ def _relative_path(path: Path, base: Path) -> str:
     return Path(os.path.relpath(path.resolve(), base.resolve())).as_posix()
 
 
-def _audio_entries(document: dict[str, Any], review_path: Path) -> list[tuple[str, str, Path]]:
-    result: list[tuple[str, str, Path]] = []
+def _audio_entries(document: dict[str, Any], review_path: Path) -> list[tuple[str, str, Path, str]]:
+    result: list[tuple[str, str, Path, str]] = []
     for profile_name, profile in sorted(document["profiles"].items()):
         if not isinstance(profile_name, str) or not isinstance(profile, dict):
             raise _error("INVALID_DOCUMENT", review_path, "profile entries must be named objects", "Check profiles in review.json.")
@@ -187,7 +187,10 @@ def _audio_entries(document: dict[str, Any], review_path: Path) -> list[tuple[st
                 raise _error("INVALID_DOCUMENT", review_path, f"profile {profile_name} has a non-path audio reference", "Use relative WAV paths in review.json.")
             if "/" in profile_name or "\\" in profile_name or "/" in layer_name or "\\" in layer_name:
                 raise _error("INVALID_DOCUMENT", review_path, "profile and layer names cannot contain path separators", "Use stable profile and layer identifiers.")
-            result.append((f"{profile_name}.{layer_name}", f"{profile_name}_{layer_name}", (review_path.parent / reference).resolve()))
+            reference_path = Path(reference)
+            if reference_path.is_absolute():
+                raise _error("INVALID_DOCUMENT", review_path, f"profile {profile_name} has an absolute audio reference", "Use a path relative to review.json.")
+            result.append((f"{profile_name}.{layer_name}", f"{profile_name}_{layer_name}", (review_path.parent / reference_path).resolve(), reference_path.as_posix()))
     return result
 
 
@@ -207,7 +210,7 @@ def write_diagnostics(review: Path, out_dir: Path | None = None, *, columns: int
     entries: dict[str, dict[str, Any]] = {}
     expected_frames = document.get("frames")
     expected_sample_rate = document.get("sample_rate")
-    for key, filename, audio_path in _audio_entries(document, review_path):
+    for key, filename, audio_path, file_reference in _audio_entries(document, review_path):
         decoded = read_pcm16(audio_path)
         header = decoded.header
         if header.channels != CHANNELS or header.sample_rate != SAMPLE_RATE:
@@ -236,7 +239,7 @@ def write_diagnostics(review: Path, out_dir: Path | None = None, *, columns: int
             image_refs[kind] = image_path.name
 
         entries[key] = {
-            "file": _relative_path(audio_path, diagnostics_dir),
+            "file": file_reference,
             "sha256": hashlib.sha256(audio_path.read_bytes()).hexdigest(),
             "frames": header.frames,
             "sample_rate": header.sample_rate,
