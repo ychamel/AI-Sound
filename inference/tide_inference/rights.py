@@ -8,7 +8,6 @@ from pathlib import Path
 from typing import Any
 
 from tide.common import TideError
-
 from tide_inference.backend import GenerationSpec
 from tide_inference.catalog import ModelEntry
 

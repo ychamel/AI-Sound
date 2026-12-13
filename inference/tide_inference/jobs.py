@@ -9,7 +9,6 @@ from threading import Condition, Thread
 from typing import Any
 
 from tide.common import TideError
-
 from tide_inference.backend import Cancelled
 
 Doc = dict[str, Any]

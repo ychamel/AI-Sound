@@ -12,16 +12,16 @@ from time import monotonic, sleep
 import pytest
 from conftest import metadata
 from fakes import FakeBackend
-from tide import store
-from tide.common import TideError, read_wav
-from tide.worker.protocol import TERMINAL_STATES, decode
-
 from tide_inference import serve
 from tide_inference.backend import GenerationSpec
 from tide_inference.catalog import catalog, validate_request
 from tide_inference.jobs import JobQueue
 from tide_inference.rights import load_attestation, model_contribution
 from tide_inference.server import WorkerServer
+
+from tide import store
+from tide.common import TideError, read_wav
+from tide.worker.protocol import TERMINAL_STATES, decode
 
 MODEL = "stable-audio-3-small-sfx"
 PARAMS = {"kind": "ingredient", "prompt": "tap", "seed": 9, "duration_s": 0.25}

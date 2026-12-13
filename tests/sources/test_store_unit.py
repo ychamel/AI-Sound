@@ -16,7 +16,6 @@ from tide.common import TideError
 from tide.store import ingest, lineage, read_native, record
 from tide.store.native_wav import wav_format
 
-
 _PCM_GUID = bytes.fromhex("0100000000001000800000aa00389b71")
 
 
@@ -43,10 +42,7 @@ def _write_extensible_pcm(path: Path) -> Path:
     fmt += struct.pack("<HI", bit_depth, 3) + _PCM_GUID
     data = b"\x00\x00\x00\xff\xff\x7f"
     body = (
-        b"WAVE"
-        + _chunk(b"JUNK", b"abc")
-        + _chunk(b"fmt ", fmt)
-        + _chunk(b"data", data)
+        b"WAVE" + _chunk(b"JUNK", b"abc") + _chunk(b"fmt ", fmt) + _chunk(b"data", data)
     )
     path.write_bytes(b"RIFF" + struct.pack("<I", len(body)) + body)
     return path

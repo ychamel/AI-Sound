@@ -5,7 +5,6 @@ from __future__ import annotations
 import shutil
 import stat
 import time
-from pathlib import Path
 
 import pytest
 
@@ -22,12 +21,20 @@ def fake_smi(tmp_path, monkeypatch):
         bin_dir = tmp_path / "bin"
         bin_dir.mkdir(exist_ok=True)
         script = bin_dir / "nvidia-smi"
-        sleep_bin, cat_bin = shutil.which("sleep", path=SYSTEM_PATH), shutil.which("cat", path=SYSTEM_PATH)
-        script.write_text(f"#!/bin/sh\n{sleep_bin} {sleep}\n{cat_bin} <<'EOF'\n{stdout}EOF\nexit {code}\n")
+        sleep_bin, cat_bin = (
+            shutil.which("sleep", path=SYSTEM_PATH),
+            shutil.which("cat", path=SYSTEM_PATH),
+        )
+        script.write_text(
+            f"#!/bin/sh\n{sleep_bin} {sleep}\n{cat_bin} <<'EOF'\n{stdout}EOF\nexit {code}\n"
+        )
         script.chmod(script.stat().st_mode | stat.S_IXUSR)
         monkeypatch.setenv("PATH", str(bin_dir))
+
     monkeypatch.setenv("PATH", str(tmp_path / "empty"))
-    monkeypatch.chdir(tmp_path)  # relative socket paths keep clear of the AF_UNIX length limit
+    monkeypatch.chdir(
+        tmp_path
+    )  # relative socket paths keep clear of the AF_UNIX length limit
     monkeypatch.setenv("TIDE_WORKER_SOCKET", "none.sock")
     return install
 
@@ -53,7 +60,11 @@ def test_missing_tool_and_hanging_tool_are_bounded(fake_smi):
     fake_smi("", sleep=30)
     started = time.monotonic()
     state = device_probe(timeout_s=1.0)
-    assert time.monotonic() - started < 5 and state["available"] is False and "timed out" in state["reason"]
+    assert (
+        time.monotonic() - started < 5
+        and state["available"] is False
+        and "timed out" in state["reason"]
+    )
 
 
 def test_overlong_socket_path_is_reported_not_raised(fake_smi, monkeypatch):
@@ -66,7 +77,17 @@ def test_overlong_socket_path_is_reported_not_raised(fake_smi, monkeypatch):
 def test_probe_without_service_returns_health_shape(fake_smi):
     fake_smi(MISMATCH, code=18)
     health = probe()
-    for key in ("available", "reason", "device", "total_vram_mb", "free_vram_mb", "model", "revision", "warm", "queue_depth"):
+    for key in (
+        "available",
+        "reason",
+        "device",
+        "total_vram_mb",
+        "free_vram_mb",
+        "model",
+        "revision",
+        "warm",
+        "queue_depth",
+    ):
         assert key in health
     assert health["available"] is False and health["service"] == "stopped"
     assert health["gpu"]["nvml"] == "595.112" and health["next_action"]

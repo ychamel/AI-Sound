@@ -33,7 +33,9 @@ def _socket_path(value: str, path: str = "TIDE_WORKER_SOCKET") -> Path:
     try:
         path_length = len(os.fsencode(value))
     except (TypeError, UnicodeError):
-        _raise_error("INVALID_INPUT", path, "Socket path cannot be encoded for the filesystem.")
+        _raise_error(
+            "INVALID_INPUT", path, "Socket path cannot be encoded for the filesystem."
+        )
     if path_length > MAX_SOCKET_PATH_BYTES:
         _raise_error(
             "INVALID_INPUT",
@@ -64,7 +66,10 @@ def socket_path(env: dict[str, str] | None = None) -> Path:
 
 def encode(message: Doc) -> bytes:
     """Serialize one compact UTF-8 JSON message terminated by a newline."""
-    return (json.dumps(message, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode("utf-8")
+    return (
+        json.dumps(message, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+        + "\n"
+    ).encode("utf-8")
 
 
 def _invalid_json_constant(value: str) -> NoReturn:
@@ -80,7 +85,9 @@ def decode(line: bytes) -> Doc:
     if not isinstance(line, bytes):
         _invalid("message", "Protocol message must be bytes.")
     try:
-        message = json.loads(line.decode("utf-8"), parse_constant=_invalid_json_constant)
+        message = json.loads(
+            line.decode("utf-8"), parse_constant=_invalid_json_constant
+        )
     except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as exc:
         _invalid("message", f"Malformed JSON protocol message: {exc}")
 
@@ -107,7 +114,9 @@ def decode(line: bytes) -> Doc:
     is_request = "op" in message
     is_reply = "ok" in message
     if is_request == is_reply:
-        _invalid("op", "Protocol message must contain either a request op or a reply status.")
+        _invalid(
+            "op", "Protocol message must contain either a request op or a reply status."
+        )
 
     if is_request:
         if not isinstance(message["op"], str) or not message["op"]:
@@ -126,7 +135,10 @@ def decode(line: bytes) -> Doc:
                 _invalid("error", "Failed reply error must be a JSON object.")
             for field in ("code", "path", "message"):
                 if not isinstance(error.get(field), str):
-                    _invalid(f"error.{field}", f"Failed reply error is missing string {field}.")
+                    _invalid(
+                        f"error.{field}",
+                        f"Failed reply error is missing string {field}.",
+                    )
             if "hint" in error and not isinstance(error["hint"], str):
                 _invalid("error.hint", "Failed reply hint must be a string.")
 
@@ -162,7 +174,16 @@ def check_params(op: str, params: Doc) -> Doc:
         return params
 
     if op == "submit":
-        allowed = {"project", "kind", "prompt", "seed", "duration_s", "tags", "conditioning_id", "settings"}
+        allowed = {
+            "project",
+            "kind",
+            "prompt",
+            "seed",
+            "duration_s",
+            "tags",
+            "conditioning_id",
+            "settings",
+        }
         _reject_unknown(params, allowed)
         required = ("project", "kind", "prompt", "seed", "duration_s")
         for name in required:
@@ -179,8 +200,14 @@ def check_params(op: str, params: Doc) -> Doc:
         if not isinstance(prompt, str) or not prompt.strip():
             _invalid("params.prompt", "Prompt must be a non-empty string.")
         seed = params["seed"]
-        if isinstance(seed, bool) or not isinstance(seed, int) or not 0 <= seed <= MAX_SEED:
-            _invalid("params.seed", f"Seed must be an integer from 0 through {MAX_SEED}.")
+        if (
+            isinstance(seed, bool)
+            or not isinstance(seed, int)
+            or not 0 <= seed <= MAX_SEED
+        ):
+            _invalid(
+                "params.seed", f"Seed must be an integer from 0 through {MAX_SEED}."
+            )
         duration = params["duration_s"]
         if isinstance(duration, bool) or not isinstance(duration, (int, float)):
             _invalid("params.duration_s", "Duration must be a finite positive number.")
@@ -193,12 +220,19 @@ def check_params(op: str, params: Doc) -> Doc:
 
         if "tags" in params:
             tags = params["tags"]
-            if not isinstance(tags, list) or any(not isinstance(tag, str) or not tag.strip() for tag in tags):
+            if not isinstance(tags, list) or any(
+                not isinstance(tag, str) or not tag.strip() for tag in tags
+            ):
                 _invalid("params.tags", "Tags must be a list of non-empty strings.")
         if "conditioning_id" in params:
             conditioning_id = params["conditioning_id"]
-            if not isinstance(conditioning_id, str) or not _SOURCE_ID.fullmatch(conditioning_id):
-                _invalid("params.conditioning_id", "Conditioning id must be a 64-character hexadecimal source id.")
+            if not isinstance(conditioning_id, str) or not _SOURCE_ID.fullmatch(
+                conditioning_id
+            ):
+                _invalid(
+                    "params.conditioning_id",
+                    "Conditioning id must be a 64-character hexadecimal source id.",
+                )
         if "settings" in params and not isinstance(params["settings"], dict):
             _invalid("params.settings", "Settings must be an object.")
         return params
