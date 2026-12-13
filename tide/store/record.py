@@ -241,6 +241,7 @@ def validate_metadata(metadata: Doc) -> Doc:
                 [*rights_path, "evidence", index], "must be a nonempty string"
             )
         normalized_evidence.append(item.strip())
+    normalized_rights["evidence"] = normalized_evidence
     if "allow" in (normalized_rights["game"], normalized_rights["pack"]):
         for field in ("holder", "license", "evidence"):
             value = normalized_rights[field]
@@ -248,7 +249,6 @@ def validate_metadata(metadata: Doc) -> Doc:
                 raise _invalid(
                     [*rights_path, field], "must be nonempty when a right is allowed"
                 )
-    normalized_rights["evidence"] = normalized_evidence
 
     normalized_provenance: Doc = {
         "kind": kind,
