@@ -64,6 +64,8 @@ inference/serve.sh --model <id> [--device cuda|cpu] [--socket PATH] [--attestati
 python -m tide.worker probe                                           # one JSON line, see below
 ```
 
+Run `setup.sh` from the final checkout: it installs `tide` into the worker environment as an editable path, which breaks if that checkout is removed.
+
 `TIDE_INFERENCE_HOME` defaults to `${XDG_DATA_HOME:-~/.local/share}/tide/inference`. The server never
 downloads (SRC-013) and loads only a pinned, size-verified snapshot offline.
 
