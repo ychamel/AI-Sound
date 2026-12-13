@@ -63,3 +63,10 @@ def run_driver(*argv: str, cwd: Path | None = None) -> subprocess.CompletedProce
         timeout=60,
         check=False,
     )
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    """Register the marker used by the real-library integration tests."""
+    config.addinivalue_line(
+        "markers", "integration: runs against the real core, store and worker"
+    )
