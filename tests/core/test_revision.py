@@ -46,7 +46,7 @@ def ports(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Ports:
     def tone(cue: Doc, read_source: Callable[[str], Native]) -> np.ndarray:
         return np.full((cue["frames"], 2), cue["layers"][0]["hz"] / 1000, np.float32)
 
-    monkeypatch.setattr("tide.core.build.render_cue", tone)
+    monkeypatch.setattr(sys.modules["tide.core.build"], "render_cue", tone)
     make_project(
         tmp_path, scene={"music": {"score_id": "song", "section": "intro", "level": 0}}
     )

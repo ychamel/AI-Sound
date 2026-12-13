@@ -2,6 +2,7 @@
 
 import json
 import shutil
+import sys
 from importlib.util import find_spec
 from pathlib import Path
 from typing import Any
@@ -32,7 +33,7 @@ def renderer(monkeypatch: pytest.MonkeyPatch) -> None:
                 (cue["frames"], 2), cue["layers"][0]["hz"] / 1000, np.float32
             )
 
-        monkeypatch.setattr("tide.core.build.render_cue", fake)
+        monkeypatch.setattr(sys.modules["tide.core.build"], "render_cue", fake)
 
 
 def read(path: str | Path) -> Doc:
