@@ -8,7 +8,11 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from tide.common import TideError, canonical_json, digest
-from tide.core.ports import Doc
+from tide.core.deps import closure, score_sources
+from tide.core.ports import Doc, Native, SourcePort
+from tide.core.project import Project, filename, read_document
+from tide.core.stemkeys import stem_inputs
+from tide.schemas.documents import KINDS, validate_document
 
 
 @dataclass(frozen=True)
@@ -66,6 +70,8 @@ def save_pin(project: Path, name: str, view: PinView) -> Path:
                     canonical_json(items), encoding="utf-8"
                 )
             manifest = dict(view.manifest, version=1, name=name, hashes=hashes)
+            manifest.setdefault("refs", {})
+            manifest.setdefault("categories", {})
             (root / "manifest.json").write_text(
                 canonical_json(manifest), encoding="utf-8"
             )
@@ -118,3 +124,194 @@ def resolve_pin(project: Path, name: str) -> PinView:
         return PinView(manifest, read_group("docs"), audio, read_group("traces"))
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise conflict(name, f"Cannot resolve pin: {exc}") from exc
+
+
+@dataclass(frozen=True)
+class PinnedSources:
+    """Native masters stay content addressed in the store."""
+
+    view: PinView
+    working: SourcePort
+
+    def record(self, source_id: str) -> Doc:
+        records = self.view.manifest.get("sources", {})
+        if source_id in records and selected(self.view, "source", source_id):
+            return records[source_id]
+        return self.working.record(source_id)
+
+    def read_native(self, source_id: str) -> Native:
+        return self.working.read_native(source_id)
+
+
+def selected(view: PinView, category: str, key: str) -> bool:
+    return view.manifest.get("all", False) or key in view.manifest["categories"].get(
+        category, {}
+    )
+
+
+def saved_audio(view: PinView, stage: str, key: str) -> bytes | None:
+    if stage == "cue":
+        pinned = selected(view, "source", key)
+    else:
+        pinned = selected(view, "performance", key) or selected(
+            view, "performance", key.split("/")[1]
+        )
+    if not pinned:
+        return None
+    try:
+        return view.audio[view.manifest["refs"][stage][key]]
+    except KeyError as exc:
+        raise conflict(key, "Missing approved WAV reference") from exc
+
+
+def _mix(view: PinView, current: Doc) -> Doc:
+    saved = view.docs["mix"]["mix"]
+    selectors = view.manifest["categories"].get("mix", {})
+    if "mix" in selectors:
+        return saved
+    for key in selectors:
+        if key.startswith("profile:"):
+            profile = key.split(":")[1]
+            current["profiles"][profile] = saved["profiles"][profile]
+        else:
+            current["buses"][key] = saved["buses"][key]
+            for profile, rules in current["profiles"].items():
+                current["profiles"][profile] = [r for r in rules if r["bus"] != key] + [
+                    r for r in saved["profiles"][profile] if r["bus"] == key
+                ]
+    return current
+
+
+def _masters(view: PinView, doc: Doc, saved: Doc) -> None:
+    """Rebind only approved source slots, preserving editable processing."""
+    if saved["kind"] == "score":
+        slots = list(score_sources(saved))
+    else:
+        slots = [
+            (f"/layers/{index}/source_id", layer["source_id"])
+            for index, layer in enumerate(saved["layers"])
+            if layer["type"] == "source"
+        ]
+    for pointer, source in slots:
+        if not selected(view, "source", source):
+            continue
+        row = doc
+        for part in pointer.strip("/").split("/")[:-1]:
+            row = row[int(part)] if isinstance(row, list) else row[part]
+        if "source_id" not in row:
+            raise conflict(pointer, "Approved source slot no longer exists")
+        row["source_id"] = source
+
+
+def performance_events(view: PinView) -> set[str]:
+    return set(view.manifest["categories"].get("performance", {})).intersection(
+        view.docs.get("event", {})
+    )
+
+
+def _overlay(view: PinView, root: Path, kind: str, key: str) -> Doc:
+    group = view.docs.get(kind, {})
+    category = {"score": "composition", "cue": "source", "event": "performance"}.get(
+        kind
+    )
+    if view.manifest.get("all") or (category and selected(view, category, key)):
+        return group[key]
+    doc = read_document(root, filename(kind, key), kind)
+    if kind == "mix" and view.manifest["categories"].get("mix"):
+        return _mix(view, doc)
+    if kind in ("cue", "score") and key in group:
+        _masters(view, doc, group[key])
+    if kind == "score" and key in group:
+        saved = group[key]
+        for stem, row in saved["stems"].items():
+            if selected(view, "performance", stem) or selected(
+                view, "performance", f"{key}/{stem}"
+            ):
+                doc["stems"][stem] = row
+                if stem_inputs(doc, stem) != stem_inputs(saved, stem):
+                    raise conflict(
+                        f"{key}/{stem}",
+                        "Restore the matching composition before reusing this performance",
+                    )
+    if kind == "scene" and key in group:
+        saved = group[key]
+        events = performance_events(view)
+        if events and doc["actions"] != saved["actions"]:
+            doc["actions"] = [
+                a for a in doc["actions"] if a.get("event_id") not in events
+            ] + [a for a in saved["actions"] if a.get("event_id") in events]
+            doc["actions"].sort(key=lambda a: a["frame"])
+    return doc
+
+
+@dataclass(frozen=True)
+class _Overlay(Project):
+    """Resolve pinned substitutions before walking edges, even for deleted files."""
+
+    view: PinView
+
+    def doc(self, kind: str, id: str) -> Doc:
+        if (kind, id) in self.files:
+            return super().doc(kind, id)
+        file = filename(kind, id)
+        doc = _overlay(self.view, self.root, kind, id)
+        validate_document(doc, file)
+        if kind != "palette" and doc.get("id", "mix") != id:
+            raise conflict(file, "Mismatched document ID")
+        name = doc.get("id", "mix")
+        self.files[kind, name] = file
+        self.docs[kind][name] = doc
+        return doc
+
+
+def pinned_project(root: Path, target: str, view: PinView) -> Project:
+    """Load only reachable documents, using the same closure walker as build."""
+    project = _Overlay(root, {kind: {} for kind in KINDS}, {}, view)
+    try:
+        if view.manifest.get("all"):
+            project.doc("palette", next(iter(view.docs["palette"])))
+        else:
+            project.doc("palette", "palette")
+        project.doc("mix", "mix")
+        if target.startswith("scene:"):
+            names = set(view.docs.get("event", {}))
+            if not view.manifest.get("all"):
+                names = {path.stem for path in (root / "events").glob("*.json")} | {
+                    name for name in names if selected(view, "performance", name)
+                }
+            for name in sorted(names):
+                project.doc("event", name)
+        closure(project, target)
+    except (KeyError, IndexError, StopIteration, TypeError) as exc:
+        raise conflict(target, f"Missing pinned dependency: {exc}") from exc
+    return Project(root, project.docs, project.files)
+
+
+def pinned_plays(view: PinView, scene: str, trace: Doc, assets: Doc) -> Doc:
+    """Preserve selected decisions without freezing unrelated scene requests."""
+    events = performance_events(view)
+    if not events or scene not in view.docs.get("scene", {}):
+        return trace
+    if scene not in view.traces:
+        raise conflict(scene, "Missing approved event trace")
+    saved = [row for row in view.traces[scene]["plays"] if row["event_id"] in events]
+    plays = trace["plays"].copy()
+    indices = [i for i, row in enumerate(plays) if row["event_id"] in events]
+    if len(indices) != len(saved):
+        raise conflict(scene, "Approved play count conflicts with this timeline")
+    for index, row in zip(indices, saved, strict=True):
+        current = plays[index]
+        if any(
+            row.get(k) != current.get(k)
+            for k in ("frame", "event_id", "emitter", "status", "stolen", "interrupted")
+        ):
+            raise conflict(
+                scene, "Approved performance conflicts with current voice decisions"
+            )
+        approved = row.copy()
+        if row["status"] == "played":
+            if row["cue_id"] not in assets:
+                raise conflict(scene, "Approved take needs a missing cue")
+            approved["asset_id"] = assets[row["cue_id"]]["asset_id"]
+        plays[index] = approved
+    return dict(trace, plays=plays)
