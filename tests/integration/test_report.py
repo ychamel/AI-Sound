@@ -107,7 +107,7 @@ def test_report_is_deterministic_and_lists_open_first(tmp_path: Path) -> None:
         for line in table.splitlines()
         if line.startswith("| AC")
     ]
-    assert criterion_order[:3] == ["AC3", "AC4", "AC7"]
+    assert criterion_order[:2] == ["AC3", "AC7"]
     assert criterion_order.index("AC6") > criterion_order.index("AC7")
     assert "| AC6 | failed |" in table
     assert "| AC3 | OPEN |" in table

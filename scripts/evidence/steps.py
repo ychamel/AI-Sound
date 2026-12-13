@@ -176,6 +176,19 @@ class Step:
                 if path.is_file() and path != Path(result["report"]):
                     self.artifact(path)
 
+    def music(self) -> None:
+        script = ROOT / "tests/music/ac4_evidence.py"
+        if not script.is_file():
+            raise Unavailable(f"missing {script.relative_to(ROOT)}")
+        self.env["PYTHONPATH"] = str(ROOT)
+        output = self.process([sys.executable, str(script.relative_to(ROOT))])
+        lines = [line for line in output.splitlines() if line.strip()]
+        failed = [line for line in lines if not line.startswith("PASS")]
+        self.observed["checks"] = len(lines)
+        self.observed["failed"] = failed
+        if not lines or failed:
+            raise ValueError(f"AC4 replay checks failed: {failed or 'no output'}")
+
     def offline(self) -> None:
         root = self.work / "offline"
         runtime = root / "runtime"
@@ -314,9 +327,7 @@ class Step:
                     worker.get("reason") or "no real model generation evidence"
                 )
         elif name == "music":
-            raise Unavailable(
-                "covered by tests/music + tests/core suites, not re-run by runner"
-            )
+            self.music()
         else:
             raise ValueError(name)
         if "target" in self.row:

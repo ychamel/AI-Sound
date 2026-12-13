@@ -88,7 +88,7 @@ def test_full_flow(tmp_path: Path) -> None:
         "--godot-command",
         FAKE + " godot --bank {bank} --out {out}",
     )
-    assert rows.pop("music")["status"] == "OPEN"
+    assert rows.pop("music")["status"] == "verified"
     assert set(rows) == {
         "health",
         "validate",
