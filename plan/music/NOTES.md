@@ -1,6 +1,6 @@
 # Music workstream notes (keep current)
 
-State: W1+W2 merged (T1-T5; tests/music 201 pass, only T6 example tests red). T6 (mus-t6-example, codex mid) dispatched from 094bb0b. Next: merge T6, dispatch T7 docs, AC4 evidence run, listening review, WORKSTREAM_DONE.
+State: ALL MERGED (T1-T7). tests/music 213 pass + AC4 evidence script (tests/music/ac4_evidence.py, 12 PASS) + Core examples green against real build. No listening review done (no sfx-specialist in team). Next: WORKSTREAM_DONE.
 
 Next: on APPROVED spawn T1, T2, T3 (worktree: true), merge each after its tests pass, then T4+T5, T6, T7.
 
