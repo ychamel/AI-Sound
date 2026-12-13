@@ -21,5 +21,5 @@ Tiers: **S** = tiered-worker-v2, **M** = tiered-mid-worker-v2. Every worker gets
 
 Waves: **0** lead stubs+checks → **A** G1,G4,G6,G11 (then G2,G3,G5 when G1 lands) → **B** G7,G8,G9 → **C** G10 → **D** G12,G13 → **E** G14, swap fixture for real bank, final run.
 
-Stress cases (G13): `sched_quantize`, `sched_supersede_retreat`, `sched_late_request`, `sched_section_wrap`, `sel_parity_replay`, `voices_polyphony_steal`, `voices_global_overflow`, `scene_replay_live` (20 s real-time vs offline decisions), `rapid_unlock_spam`, `rapid_surface_toggle`, `quick_retreat`, `pause_resume`, `zone_reversal`, `sustain_interrupt`, `moving_emitter`.
-Gate rules: asserter checks no orphan loops, voices ≤ cap, no avoidable immediate repeats, error_frames reported honestly (observed ≠ planned), engine label Dummy.
+Stress cases (G13): `sched_quantize`, `sched_supersede_retreat`, `sched_late_request`, `sched_section_wrap`, `sel_parity_replay`, `voices_polyphony_steal`, `voices_global_overflow`, `scene_replay_live` (20 s real-time vs offline decisions), `rapid_unlock_spam`, `rapid_surface_toggle`, `quick_retreat`, `pause_resume`, `zone_reversal`, `sustain_interrupt`, `moving_emitter`, `seek_skip_restore`.
+Gate rules: asserter checks no orphan loops, voices ≤ cap, no avoidable immediate repeats, `measured` transitions sampled from the engine clock (equality allowed), engine label Dummy, summary fields per ARC-009. `godot/driver/capture.gd` is G14 only.
