@@ -19,6 +19,7 @@ from tide.common import sha256_file
 from tide.release import verify_export
 
 from . import ac6, engine, exports, hashes, mcpclient
+from .workdir import copy_project
 
 Doc = dict[str, Any]
 ROOT = Path(__file__).resolve().parents[2]
@@ -179,6 +180,7 @@ class Step:
         root = self.work / "offline"
         runtime = root / "runtime"
         runtime.mkdir(parents=True, mode=0o700)
+        self.project = copy_project(self.project, root / "project")
         self.env = {
             k: v for k, v in self.env.items() if not k.startswith("TIDE_WORKER")
         }
@@ -238,6 +240,8 @@ class Step:
             ("STATE", "s"),
         ):
             self.env[f"XDG_{key}_HOME"] = str(xdg / name)
+        if not command:
+            self.process([argv[0], "--headless", "--path", "godot", "--import"])
         self.process(argv)
         report = out / "engine.json"
         if not report.is_file():
@@ -339,6 +343,7 @@ def run(
     logs = out / "logs"
     logs.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(dir=out, prefix="run-"))
+    project = copy_project(project, work / "project")
     head = subprocess.run(
         ["git", "rev-parse", "HEAD"],
         cwd=ROOT,

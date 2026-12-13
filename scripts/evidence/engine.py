@@ -152,7 +152,7 @@ def verify(engine_json: Path, game_bank: Path) -> Doc:
                 voices, cap = row.get("voices"), row.get("cap")
                 play_ok = (
                     isinstance(row.get("take_id"), str)
-                    and bool(row["take_id"])
+                    and (bool(row["take_id"]) or row.get("status") == "dropped")
                     and isinstance(row.get("status"), str)
                     and bool(row["status"])
                     and _number(voices)

@@ -38,6 +38,29 @@ def _number(value: object) -> TypeGuard[int | float]:
     )
 
 
+def _breakpoint_nodes(nodes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Expand parallel `frames`/`db` lists (attack end, hold end, release end) into point nodes."""
+    derived: list[dict[str, Any]] = []
+    for node in nodes:
+        frames, db = node.get("frames"), node.get("db")
+        if not (
+            isinstance(frames, list)
+            and isinstance(db, list)
+            and len(frames) == len(db) == 4
+            and all(_number(v) for v in (*frames, *db))
+        ):
+            continue
+        derived.append({"frame": frames[1], "db": db[1]})
+        if db[1] == db[2] == -5 and db[3] == 0:
+            derived.append(
+                {
+                    "hold_frames": frames[2] - frames[1],
+                    "release_frames": frames[3] - frames[2],
+                }
+            )
+    return derived
+
+
 def _gain_evidence(gain: object, attack_frame: int) -> tuple[object, bool]:
     """Find the required gain point and durations in either keyed or point-list evidence."""
     if not isinstance(gain, (dict, list)):
@@ -55,6 +78,7 @@ def _gain_evidence(gain: object, attack_frame: int) -> tuple[object, bool]:
                 visit(child)
 
     visit(gain)
+    nodes.extend(_breakpoint_nodes(nodes))
     point_ok = False
     for node in nodes:
         frame = node.get("frame", node.get("at_frame"))
@@ -515,7 +539,7 @@ def prove(review_json: Path, trace: Path | None = None) -> Doc:
 
     gain_source = (
         {
-            "gain": metrics.get("gain"),
+            "gain": metrics.get("gain", metrics.get("gain_observations")),
             "hold_frames": metrics.get("hold_frames"),
             "release_frames": metrics.get("release_frames"),
         }
@@ -525,7 +549,7 @@ def prove(review_json: Path, trace: Path | None = None) -> Doc:
     attack_frame = gate_frame + 1_680 if isinstance(gate_frame, int) else -1
     gain_observed, gain_ok = _gain_evidence(gain_source, attack_frame)
     required_metrics_ok = (
-        isinstance(metrics, dict) and "peak" in metrics and "tail" in metrics
+        isinstance(metrics, dict) and "peak_dbfs" in metrics and "wet_tails" in metrics
     )
     _add(
         checks,

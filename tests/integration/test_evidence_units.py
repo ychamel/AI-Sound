@@ -216,8 +216,8 @@ def _refresh_metrics(root: Path) -> None:
             "hold_frames": 18_960,
             "release_frames": 34_080,
         },
-        "peak": peak,
-        "tail": {"summary": "none"},
+        "peak_dbfs": peak,
+        "wet_tails": "none",
     }
     _write_json(review_path.parent / review["metrics"], metrics)
 

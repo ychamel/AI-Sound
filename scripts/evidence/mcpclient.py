@@ -10,6 +10,8 @@ from pathlib import Path
 from threading import Timer
 from typing import Any
 
+from .workdir import copy_project
+
 Doc = dict[str, Any]
 
 
@@ -145,30 +147,35 @@ def compare(
     cwd: Path,
     log: Path,
 ) -> Doc:
-    """Use independent, initially empty caches and repeat both builds in place."""
-    cli_out, mcp_out = root / "cli", root / "mcp"
-    for path in (cli_out, mcp_out):
-        path.mkdir(parents=True)
-    build = {"project": project, "target": target}
+    """Use independent project copies, so both caches start empty, and repeat both builds."""
+    cli_root, mcp_root = root / "cli", root / "mcp"
+    projects = {}
+    for path in (cli_root, mcp_root):
+        projects[path] = copy_project(project, path / "project")
+        (path / "out").mkdir()
     cases = {
-        "validate": ("validate", {"project": project}),
+        "validate": ("validate", {"project": None}),
         "health": ("health", {}),
         "invalid": ("validate", {}),
-        "cold": ("build", build),
-        "warm": ("build", build),
+        "cold": ("build", {"project": None, "target": target}),
+        "warm": ("build", {"project": None, "target": target}),
     }
 
-    def calls(out: Path) -> list[tuple[str, Doc]]:
-        return [
-            (op, dict(args, out=str(out)) if op == "build" else args)
-            for op, args in cases.values()
-        ]
+    def calls(path: Path) -> list[tuple[str, Doc]]:
+        def fill(op: str, args: Doc) -> Doc:
+            filled = {
+                key: projects[path] if key == "project" else value
+                for key, value in args.items()
+            }
+            return {**filled, "out": str(path / "out")} if op == "build" else filled
+
+        return [(op, fill(op, args)) for op, args in cases.values()]
 
     local = [
         cli(op, args, label != "invalid")
-        for label, (op, args) in zip(cases, calls(cli_out), strict=True)
+        for label, (op, args) in zip(cases, calls(cli_root), strict=True)
     ]
-    remote = _session(argv, cwd, log, calls(mcp_out))
+    remote = _session(argv, cwd, log, calls(mcp_root))
     observed: Doc = {"catalog_matches": True, "operations": []}
     for label, left, right in zip(cases, local, remote, strict=True):
         if left["op"] == "build":
@@ -183,7 +190,7 @@ def compare(
                         f"unexpected CLI/MCP {label} cache state: {counters}"
                     )
                 del cache["hits"], cache["misses"]
-        if _normalize(left, cli_out) != _normalize(right, mcp_out):
+        if _normalize(left, cli_root) != _normalize(right, mcp_root):
             raise ValueError(f"CLI/MCP mismatch for {label}: {left} vs {right}")
         observed["operations"].append(label)
     return observed

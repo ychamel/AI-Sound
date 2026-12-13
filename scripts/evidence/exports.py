@@ -354,6 +354,11 @@ def demonstrate(bank: Path, work: Path) -> Doc:
                     run["verification_error"] = error.as_dict()
                     run["verification"] = None
                     run["verification_ok"] = False
+                    # A game export that dropped assets leaves its scene incomplete: a
+                    # designed refusal (ARC-010), recorded as blocked.
+                    if error.path.endswith("#/incomplete_scenes") and use == "game":
+                        blocked = True
+                        run["blocked"] = "INCOMPLETE_SCENES"
 
             report = _json(report_path) if report_path is not None else {}
             included = report.get("included", []) if isinstance(report, dict) else []
@@ -392,7 +397,7 @@ def demonstrate(bank: Path, work: Path) -> Doc:
                 checks,
                 f"{scenario_name}_{use}_verify",
                 run["verification"],
-                "verified export or expected RIGHTS_BLOCKED report",
+                "verified export, RIGHTS_BLOCKED or INCOMPLETE_SCENES refusal",
                 run["verification_ok"] or blocked,
             )
             _add(
