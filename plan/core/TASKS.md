@@ -10,7 +10,7 @@ Waves (dependency-aware). Lead = lead-core. Each worker runs in its own worktree
 | 1 | T4 selection + trace | briefs/T4-trace.md | tide/core/{selection,trace}.py, tests | tiered-mid-worker-v2 | 0 |
 | 1 | T5 mixer | briefs/T5-mixer.md | tide/core/{mixer,spatial,ducking}.py, tests | tiered-mid-worker-v2 | 0 |
 | 2 | T3 example documents | briefs/T3-examples.md | examples/tide_gate/{palette,mix,cues,events,scenes} | tiered-mid-worker-v2 | T1,T2 |
-| 2 | T6 cache + bank + build | briefs/T6-build.md | tide/core/{cache,bank,build,stemkeys}.py | tiered-mid-worker-v2 | T1,T2,T4 |
+| 2 | T6 cache + bank + build | briefs/T6-build.md | tide/core/{cache,bank,build,stemkeys,pins}.py | tiered-mid-worker-v2 | T1,T2,T4 |
 | 3 | T7 compare | briefs/T7-compare.md | tide/core/compare.py | tiered-worker-v2 | T5,T6 |
 | 3 | T8 revision | briefs/T8-revision.md | tide/core/revision.py | tiered-mid-worker-v2 | T6 |
 | 4 | Integration (lead) | - | tide/core/__init__.py, docs/authoring.md, tests/core/test_acceptance_scene.py | lead | all, M, S |

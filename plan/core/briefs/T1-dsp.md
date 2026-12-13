@@ -14,3 +14,7 @@ Layers (offset_frame, frames, gain_db, attack_frames, release_frames, optional p
 * `make_loopable(audio, loop, fade_frames=2400)` per COR-012 applied by render_cue when cue has "loop"; raise BAD_LOOP (path "cue:<id>#/loop") if end>frames, start>=end, or start < fade length.
 Acceptance tests: determinism (two renders bit-equal); different cue ids/seeds differ; changing layer 1 does not change layer 0's noise (compare renders of cue with/without second layer, first layer frames equal); source layer pitch: a native 96 kHz 1 kHz sine pitched +12 st gives 2 kHz within 0.5 %; native 96 kHz source keeps content above 24 kHz? (no: just assert it was cropped and resampled from the native, not from a pre-resampled copy: a 40 kHz tone in a 96 kHz file pitched -12 st appears at 20 kHz); envelope exactness (attack ramp values at frame indexes); loop seam: for a noise bed with loop, |x[end-1]-x[start-1]| and next-sample step are within 3x the median sample-to-sample step; BAD_LOOP cases; no NaN; peak <= expected analytic bound.
 Done = tests pass, ruff-free readable code, commit hash.
+
+## AMENDMENTS (ARC-007 binding, override text above)
+* Loop start 0 is valid; no 2400 minimum. make_loopable fade = min(2400, loop_start, (end-start)//4); fade 0 = no treatment. BAD_LOOP only for end>frames or start>=end.
+* Reject (INVALID_DOCUMENT with pointer) layers whose offset_frame+frames exceeds the cue frames (placement must fit the cue), instead of cropping.

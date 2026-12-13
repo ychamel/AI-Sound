@@ -64,6 +64,7 @@ render_scene(trace: Doc, bank_view: BankView, profile: str, *, resolve_cache...)
 #   scores: dict[str,Doc]; mix: Doc; emitters/listener come from the trace.
 duck_envelope(frames:int, triggers:list[int], duck: Doc) -> np.ndarray  # dB-linear per trace.v1.md fixed proof
 
+# pins.py (T6) pin store + resolve_pin
 # cache.py              (T6)
 class Cache: __init__(root: Path); get_audio(key)->Audio|None; put_audio(key,audio); metrics: hits/misses by stage
 # bank.py               (T6) assemble bank dict + write audio/<hash>.wav, lineage, sources, rights contribution

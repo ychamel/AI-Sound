@@ -10,3 +10,8 @@ Implement INTERFACES.md selection.py and trace.py:
 * Independence: adding an unrelated emitter/event never changes another (event,emitter)'s take sequence (test it; this is the "adding wildlife" test).
 * The trace depends on mix only via max_voices and bus priority/parent.
 Acceptance tests: documented hash example computed independently in the test with hashlib; no immediate repeats for no_repeat with 3 takes over 200 requests; cooldown drop doesn't consume a take; steal vs reject cases under global cap with priorities; sustain release counting; wildlife independence; trace JSON roundtrips and is deterministic (equal bytes via canonical_json) across two runs; unresolved decisions beyond end preserved as returned by FakeMusic.
+
+## AMENDMENTS (ARC-007 binding)
+* no_repeat uses the hash at count zero too (only `first` mode picks the first eligible take unconditionally); with one eligible take no hash is needed.
+* A sustain/bed stop keeps the voice counted toward the cap for release_frames, plus the time of the optional release cue after the fade (voice ends = stop frame + release_frames + release cue frames). Interruption (stop before the start cue ended) cancels unfinished start/body: record that in the play row ("interrupted": true) .
+* Retain update actions' effect: Play rows are unchanged; updates stay in `actions`.

@@ -15,3 +15,7 @@ Rules to implement in validate_project (all collected, each a TideError with pat
 `closure(project, target)` as in INTERFACES.md.
 Fixtures: tests/core/fixtures.py exposes `make_project(tmp_path, **overrides) -> Path` writing a small valid project (palette, mix with master/music/ambience/foley/signal/ui, cue tone, event footstep with enum surface + two takes per surface, scene) plus FakeMusic/FakeSources implementing ports Protocols (FakeMusic.validate_score no-op, compile_score returns a minimal compiled score, schedule returns [], render_stem returns zeros).
 Acceptance tests: valid fixture passes; one test per failure rule above asserting code, pointer path and non-empty hint; duplicate/cyclic buses; wildlife-free closure checks; closure of event/cue/scene/score; ValidationFailed.errors lists >1 when two defects exist.
+
+## AMENDMENTS (ARC-007 binding)
+* Loop rule is 0 <= start < end <= frames; NO minimum start. Layer offset_frame+frames <= cue frames (BAD_REFERENCE... use INVALID_DOCUMENT) .
+* load_project(root, *, only: set[tuple[str,str]] | None = None): targeted builds load ONLY closure documents; a schema-failing unrelated file must not fail a targeted build (test it). closure() must therefore find documents lazily: implement the closure by reading raw JSON of referenced files on demand. Whole-project validate loads everything and reports every schema failure (collected in ValidationFailed.errors).
