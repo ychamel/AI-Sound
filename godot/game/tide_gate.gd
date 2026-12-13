@@ -9,6 +9,7 @@ var _engine := TideEngine.new()
 var _walk: TideWalk
 var _gulls: TideGulls
 var _auto: TideAutowalk
+var _capture: TideCapture
 var _observer: TideObserver
 var _log_path := ""
 var _level := 0
@@ -22,6 +23,10 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.has("--autowalk"):
 		_auto = TideAutowalk.new()
+		var directory := _option(args, "--capture-dir", "")
+		if not directory.is_empty():
+			_capture = TideCapture.new(directory)
+			add_child(_capture)
 	var bank := TideEngine.bank_path_from_args(args)
 	var profile := _option(args, "--profile", "B")
 	_log_path = _option(args, "--engine-log", "build/godot/engine.json" if _auto else "")
@@ -102,7 +107,10 @@ func _physics_process(delta: float) -> void:
 	_walk.advance(direction, hold, delta)
 	_gulls.tick(_walk.camera.position, delta, _call_gull)
 	_call_gull = false
-	_hud.refresh(_walk, _level, _engine.stats(), _engine.frame())
+	var stats := _engine.stats()
+	_hud.refresh(_walk, _level, stats, _engine.frame())
+	if _capture:
+		_capture.sample(_walk, stats)
 	if _auto and _auto.finished:
 		_finish()
 
