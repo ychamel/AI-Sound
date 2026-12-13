@@ -93,8 +93,22 @@ One worker holds one model warm. Start one worker per model when several kinds a
 
 Candidates `laion/clap-htsat-unfused` and `laion/larger_clap_general`: both Apache-2.0 and not gated (verified via HF API; revisions
 `8fa0f1c6d0433df6e97c127f64b2a1d6c0dcda8a`, `ada0c23a36c4e8582805bb38fec3905903f18b41`). They need torch and transformers, so they could only run
-in the isolated environment. Baseline search is text and tags plus cheap spectral descriptors on CPU. Ranking results for the
-representative query set, with and without CLAP, are recorded in [sources.md](sources.md) once `inference/evaluate/clap_eval.py` has run. **Until then CLAP is not adopted.**
+in the isolated environment. Baseline search is text and tags plus cheap spectral descriptors on CPU.
+
+Result (S6, CPU, `laion/clap-htsat-unfused` at the pinned revision, weights SHA-256
+`1cd3c601bc4afe0fa87be3de4c13dd2cfadd249fac1e29acf74a9b296c3219bb`; 12 queries, 3 relevant of 47 candidates each, the query example excluded).
+This is a measurement on a synthetic corpus, not a listening result.
+
+| Ranker | Full P@3 / MRR | Sparse P@3 / MRR |
+| --- | --- | --- |
+| text | 0.917 / 0.917 | 0.750 / 0.917 |
+| tag filter | 1.000 / 1.000 | 0.333 / 1.000 |
+| descriptors (`like=`) | 0.944 / 0.958 | 0.944 / 0.958 |
+| CLAP | 0.833 / 0.856 | 0.833 / 0.856 |
+
+CLAP beats sparse text by 0.083 P@3 but loses 0.061 MRR and trails full text on both, so it is **not adopted** (SRC-012). It would need torch and
+transformers in the isolated environment. A larger set of unlabelled recordings with human relevance judgements is the evidence that would
+change this. Rerun: `python inference/evaluate/clap_eval.py --fetch` (prints sizes, then downloads) and without `--fetch` offline.
 
 ## Open items
 

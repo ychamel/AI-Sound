@@ -49,7 +49,7 @@ Fixed cases pass in both: "bright metal chime" ranks bell1 in the top 3; tag fil
 return sea1 and step1; bell1 ranks ahead of sea1 for `like=bell0`. Descriptor similarity is the only ranker
 that does not degrade when metadata is sparse, which is why it is kept alongside text.
 
-CLAP (`inference/evaluate/clap_eval.py`) is **not adopted** (SRC-012): see the verdict in `docs/models.md`.
+CLAP (`inference/evaluate/clap_eval.py`, CPU) scored 0.833 / 0.856 in both settings: better than sparse text on P@3, worse on MRR and worse than full text. It is **not adopted** (SRC-012); details in `docs/models.md`.
 
 ## Inference worker
 
