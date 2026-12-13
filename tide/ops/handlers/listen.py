@@ -69,7 +69,7 @@ def audition(args: dict[str, Any]) -> dict[str, Any]:
     metrics = Path(compared["metrics"]).resolve()
 
     diagnostics = import_module("tide.review.diagnostics").write_diagnostics(
-        review, args["out"]
+        review, review.parent
     )
     notes = import_module("tide.review.notes").ensure_notes(review)
     return {

@@ -70,7 +70,9 @@ def _browser(url: str, script: str, *options: str) -> dict[str, Any]:
         *options,
     ]
     try:
-        run = subprocess.run(command, check=False, capture_output=True, text=True, timeout=60)
+        run = subprocess.run(
+            command, check=False, capture_output=True, text=True, timeout=60
+        )
     except (OSError, subprocess.TimeoutExpired) as exc:
         _blocked(str(exc))
     if not run.stdout.strip() and run.returncode:

@@ -265,7 +265,9 @@ def _make_handler(
                 elif route == "/api/notes":
                     self._send_json(load_notes(review.parent / "notes.json"), head=head)
                 elif route == "/api/diagnostics":
-                    self._send_review_json(review.parent, "diagnostics.json", head=head)
+                    self._send_review_json(
+                        review.parent, "diagnostics/diagnostics.json", head=head
+                    )
                 elif route == "/api/metrics":
                     self._send_metrics(head=head)
                 elif route == "/":
@@ -559,7 +561,7 @@ def _make_handler(
 
             has_diagnostics = False
             try:
-                _safe_file(review.parent, "diagnostics.json")
+                _safe_file(review.parent, "diagnostics/diagnostics.json")
                 has_diagnostics = True
             except TideError:
                 pass

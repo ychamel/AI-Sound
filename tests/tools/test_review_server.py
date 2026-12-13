@@ -485,7 +485,8 @@ def test_diagnostics_and_metrics_are_missing_then_served_when_present(
 
         diagnostics = {"version": 1, "source": "diagnostics"}
         metrics = {"version": 1, "source": "metrics"}
-        (review.parent / "diagnostics.json").write_text(
+        (review.parent / "diagnostics").mkdir()
+        (review.parent / "diagnostics" / "diagnostics.json").write_text(
             json.dumps(diagnostics), encoding="utf-8"
         )
         (review.parent / "comparison.json").write_text(

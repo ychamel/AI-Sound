@@ -176,12 +176,12 @@ def test_audition_writes_artifacts_and_returns_serve_command(
     assert envelope["result"] == {
         "review": str(review),
         "metrics": str(review.parent / "comparison.json"),
-        "diagnostics": str(tmp_path / "out" / "diagnostics" / "diagnostics.json"),
+        "diagnostics": str(review.parent / "diagnostics" / "diagnostics.json"),
         "notes": str(review.parent / "notes.json"),
         "serve_command": f"python -m tide serve --review {review}",
     }
     assert calls == {
-        "diagnostics": (review, tmp_path / "out"),
+        "diagnostics": (review, review.parent),
         "notes": review,
     }
 
