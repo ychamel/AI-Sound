@@ -1,5 +1,7 @@
 """Reject corrupted engine evidence without relying on the Godot writer."""
 
+import hashlib
+import json
 import unittest
 from copy import deepcopy
 
@@ -88,6 +90,37 @@ class EngineChecks(unittest.TestCase):
                               p95_error_frames=5000, misses=1)
         with self.assertRaisesRegex(ValueError, "outside"):
             verify(doc, case="pause_resume")
+
+    def test_wrap_evidence(self):
+        doc = document()
+        wrap = dict(doc["observations"][-1], case="clock_wrap", before_wrap=39,
+                    after_wrap=41, loop_frames=40, regressions=0)
+        doc["observations"] = [wrap]
+        doc["summary"].update(counts={"clock_wrap": 1}, peak_voices=0, transitions=0)
+        verify(doc, case="clock_wrap")
+        for bad in ({"before_wrap": 42}, {"loop_frames": 51}, {"regressions": 1}):
+            with self.subTest(bad=bad):
+                doc["observations"] = [wrap | bad]
+                with self.assertRaisesRegex(ValueError, "wrap"):
+                    verify(doc, case="clock_wrap")
+
+    def test_repeat_depends_on_eligible_takes(self):
+        doc = document()
+        for row in doc["observations"][:2]:
+            row.update(take_id="a", params={"surface": "stone"})
+        event = {"selection": "no_repeat", "takes": [
+            {"id": "a"}, {"id": "b", "when": {"surface": "wet_wood"}},
+        ]}
+        bank = json.dumps({"events": {"footstep": event}}).encode()
+        doc["bank_sha256"] = hashlib.sha256(bank).hexdigest()
+        verify(doc, bank, "pause_resume")
+        second = doc["observations"][1]
+        second["params"]["surface"] = "wet_wood"
+        with self.assertRaisesRegex(ValueError, "avoidable"):
+            verify(doc, bank, "pause_resume")
+        second["take_id"] = "missing"
+        with self.assertRaisesRegex(ValueError, "ineligible"):
+            verify(doc, bank, "pause_resume")
 
     def test_vectors_excluded(self):
         doc = document()

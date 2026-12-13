@@ -4,14 +4,33 @@ extends SceneTree
 class Evidence extends TideObserver:
 	# Engines are reopened per case. Preserve the longest measured update across them.
 	var longest := 0
+	var intervals: Array[int] = []
+	var last_tick := 0
+	var latest: Dictionary
+
+	func sample_interval() -> void:
+		var now := Time.get_ticks_usec()
+		if last_tick > 0:
+			intervals.append(ceili((now - last_tick) * TideClock.RATE / 1e6))
+		last_tick = now
 
 	func configure(meta: Dictionary) -> void:
 		longest = maxi(longest, int(meta.clock.get("process_interval_frames", 0)))
-		meta.clock.process_interval_frames = longest
+		latest = meta.duplicate(true)
 		super(meta)
 
+	func finalize_intervals() -> void:
+		if intervals.is_empty():
+			return
+		# Keep stalls visible without letting a single hitch widen the timing gate.
+		intervals.sort()
+		latest.clock.process_interval_frames = intervals[intervals.size() / 2]
+		latest.clock.process_interval_statistic = "median live process interval"
+		latest.clock.max_process_interval_frames = maxi(longest, intervals.back())
+		super.configure(latest)
 
-var observer: TideObserver
+
+var observer: Evidence
 var failed := false
 
 
@@ -80,7 +99,11 @@ func _run() -> void:
 			var live := TideStressLive.new()
 			live.bank = bank
 			live.observer = observer
+			observer.last_tick = 0
+			process_frame.connect(observer.sample_interval)
 			_result(name, await live.run(self, name, path))
+			process_frame.disconnect(observer.sample_interval)
+	observer.finalize_intervals()
 	wrap.free()
 	await create_timer(0.2).timeout
 	var error := observer.write(out.path_join("engine.json"))
