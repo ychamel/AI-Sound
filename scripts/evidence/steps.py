@@ -162,9 +162,9 @@ class Step:
     def check(self, root: Path, bank: Path) -> None:
         for use in (*USES, "review"):
             out = root / "checks" / use
-            args: Doc = {"out": str(out)}
+            args: Doc = {"out": str(out), "review": str(root / "review/review.json")}
             if use == "review":
-                args.update(bank=str(bank), review=str(root / "review/review.json"))
+                args["bank"] = str(bank)
             else:
                 args.update(bank=str(root / "exports" / use / "bank.json"), use=use)
             result = self.invoke("check", args)["result"]
