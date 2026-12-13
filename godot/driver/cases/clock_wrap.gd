@@ -27,7 +27,7 @@ func _process(delta: float) -> void:
 
 func finish() -> Dictionary:
 	var deadline := Time.get_ticks_msec() + 75000
-	while (before == 0 or previous <= LOOP_FRAMES + audio_buffer_frames()) and Time.get_ticks_msec() < deadline:
+	while (before == 0 or previous <= after or previous <= LOOP_FRAMES) and Time.get_ticks_msec() < deadline:
 		await get_tree().process_frame
 	return {"ok": regressions == 0 and before > 0 and before <= after
 			and previous > LOOP_FRAMES and previous > after,

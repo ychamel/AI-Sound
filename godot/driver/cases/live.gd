@@ -21,6 +21,7 @@ func run(tree: SceneTree, id: String, path: String) -> Dictionary:
 		var error := engine.last_error
 		engine.free()
 		return {"ok": false, "frame": 0, "error": error}
+	await tree.process_frame
 	engine.start()
 	deadline = Time.get_ticks_msec() + 35000
 	var result: Dictionary = await call(id)
@@ -31,7 +32,7 @@ func run(tree: SceneTree, id: String, path: String) -> Dictionary:
 	var stats := engine.stats()
 	result.merge({"frame": engine.frame(), "orphans": stats.orphans, "voices": stats.active,
 			"cap": stats.cap, "stems": stats.stems, "timed_out": timed_out})
-	engine.close()
+	await engine.close()
 	result.ok = result.ok and not timed_out and stats.orphans == 0 and stats.active == 0 \
 			and engine.get_child_count() == 0
 	engine.free()

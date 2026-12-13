@@ -58,8 +58,8 @@ func _run() -> void:
 		quit(1)
 		return
 	var wrap := TideStressWrap.new()
-	root.add_child(wrap)
 	if id in ["clock_wrap", "all"]:
+		root.add_child(wrap)
 		wrap.start()
 	await create_timer(0.12).timeout
 	observer = Evidence.new({"engine": "Godot " + Engine.get_version_info().string,
@@ -82,6 +82,7 @@ func _run() -> void:
 			live.observer = observer
 			_result(name, await live.run(self, name, path))
 	wrap.free()
+	await create_timer(0.2).timeout
 	var error := observer.write(out.path_join("engine.json"))
 	if error != OK:
 		push_error("Cannot write engine.json in %s: %s" % [out, error_string(error)])
