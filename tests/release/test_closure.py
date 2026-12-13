@@ -3,11 +3,19 @@
 from pathlib import Path
 
 import pytest
-
 from bankfx import BankBuilder, contribution, rights
+
 from tide.common import TideError
-from tide.release.closure import (EVIDENCE_MISSING, INPUT_EXCLUDED, LINEAGE_MISSING, LINEAGE_UNRESOLVED,
-                                  MODEL_UNVERIFIED, RIGHTS_DENY, RIGHTS_UNKNOWN, decide_assets)
+from tide.release.closure import (
+    EVIDENCE_MISSING,
+    INPUT_EXCLUDED,
+    LINEAGE_MISSING,
+    LINEAGE_UNRESOLVED,
+    MODEL_UNVERIFIED,
+    RIGHTS_DENY,
+    RIGHTS_UNKNOWN,
+    decide_assets,
+)
 
 
 def codes(decision):

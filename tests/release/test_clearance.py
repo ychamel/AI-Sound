@@ -3,8 +3,8 @@
 from pathlib import Path
 
 import pytest
-
 from bankfx import BankBuilder, rights
+
 from tide.common import TideError
 from tide.release.clearance import contributing_assets, pack_clearance
 
@@ -23,7 +23,7 @@ def world(tmp_path: Path):
     b.write()
     traces = {s: __import__("json").loads((tmp_path / b.bank["scenes"][s]["trace"]).read_text())
               for s in b.bank["scenes"]}
-    return b.bank, traces, dict(ok=ok, stem=stem, g=gameonly, u=unknown)
+    return b.bank, traces, {"ok": ok, "stem": stem, "g": gameonly, "u": unknown}
 
 
 def test_contributing_assets_per_target_kind(world):

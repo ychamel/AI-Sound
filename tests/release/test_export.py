@@ -5,13 +5,13 @@ import json
 from pathlib import Path
 
 import pytest
-
 from bankfx import BankBuilder, rights, tree_files
+
 from tide.common import TideError
 from tide.release import export_bank, verify_export
 
-GAME_ONLY = dict(game="allow", pack="deny", license="Game distribution only, no sample redistribution")
-UNKNOWN = dict(game="unknown", pack="unknown")
+GAME_ONLY = {"game": "allow", "pack": "deny", "license": "Game distribution only, no sample redistribution"}
+UNKNOWN = {"game": "unknown", "pack": "unknown"}
 
 
 def build_world(root: Path) -> dict:

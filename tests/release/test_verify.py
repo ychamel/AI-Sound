@@ -1,12 +1,11 @@
 """verify_export must catch every way an export tree can be wrong."""
 
 import json
-import shutil
 from pathlib import Path
 
 import pytest
-
 from bankfx import BankBuilder, rights
+
 from tide.common import TideError
 from tide.release import export_bank, verify_export
 
@@ -36,7 +35,7 @@ def edit_bank(root: Path, fn) -> None:
 
 
 def test_clean_export_verifies(export):
-    root, a, loop = export
+    root, *_ = export
     assert verify_export(root / "bank.json", "game") == {"valid": True, "assets": 2, "use": "game"}
 
 
@@ -67,7 +66,7 @@ def test_dangling_references_fail(export):
 
 
 def test_loop_out_of_bounds_fails(export):
-    root, a, loop = export
+    root, *_ = export
     edit_bank(root, lambda d: d["cues"]["loop"].update(loop=[0, 4801]))
     assert "cues/loop" in fails(root).path
 
