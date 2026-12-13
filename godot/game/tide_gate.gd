@@ -121,7 +121,7 @@ func _finish() -> void:
 	_running = false
 	if _observer:
 		_observer.record("walk", "finish", _engine.frame(), _engine.stats())
-	_engine.close()
+	await _engine.close()
 	if _observer:
 		var error := DirAccess.make_dir_recursive_absolute(_log_path.get_base_dir())
 		if error == OK:
@@ -131,8 +131,6 @@ func _finish() -> void:
 				_log_path, error_string(error)
 			])
 			return
-	# Let the mixer release stopped streams before Godot tears down the audio server.
-	await get_tree().create_timer(0.3).timeout
 	get_tree().quit()
 
 
