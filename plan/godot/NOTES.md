@@ -5,3 +5,4 @@ Findings: Godot 4.7.1 headless Dummy audio driver advances playback in real time
 Next: on APPROVED → wave 0 (stubs + failing checks for G2–G5, G6 check by worker), then dispatch wave A.
 Dispatch log: (none)
 Dispatch log: wave A spawned g1-fixture, g4-voices, g6-math, g11-world (base ffc5daa). Next: when g1 lands → g2-bank, g3-selection, g5-schedule (M). Then wave B (G7,G8,G9).
+g4 merged (fd51ad2, 18/18). XDG note added.
